@@ -2263,7 +2263,32 @@ window.APP_DATA = {"meta":{"title":"2026—2027学年第一学期《习近平新
   ALLQ.forEach(q => { QMAP[q.id] = q; });
   const VARIANT_BY = {};   // 原题 id -> 变式题
   VARIANTS.forEach(v => { if(v.variantOf) VARIANT_BY[v.variantOf] = v; });
-  const KEY = customBank ? ('xigai_2026_v1_bank_' + bankId) : 'xigai_2026_v1';
+  const legacyKey = 'xigai_2026_v1';
+  const personalKey = 'xigai_personal_v2';
+  function hasOldBaseline(record){
+    if(!record || record.totalAns<920 || record.totalRight<698 || !record.seen)return false;
+    const order=Object.keys(record.seen).slice(0,277);
+    if(order.length!==277)return false;
+    let check=2166136261;
+    for(const ch of JSON.stringify(order))check=Math.imul(check^ch.charCodeAt(0),16777619)>>>0;
+    return check===212114597;
+  }
+  function localProgressKey(){
+    if(customBank)return legacyKey+'_bank_'+bankId;
+    try{
+      if(localStorage.getItem(personalKey)!==null)return personalKey;
+      const prior=JSON.parse(localStorage.getItem(legacyKey)||'null');
+      if(prior && !hasOldBaseline(prior))return legacyKey;
+      if(prior){
+        const backup=JSON.parse(localStorage.getItem(legacyKey+'_backup_before_real270')||'null');
+        if(backup && backup.seen && !hasOldBaseline(backup)){
+          localStorage.setItem(personalKey,JSON.stringify(backup));
+        }
+      }
+    }catch(e){}
+    return personalKey;
+  }
+  const KEY = localProgressKey();
   const SESS_KEY = KEY + '_session';
   const PARK_KEY = KEY + '_park';
   const UI_KEY = 'xigai_ui_v1';
@@ -11909,6 +11934,23 @@ window.APP_DATA = {"meta":{"title":"2026—2027学年第一学期《习近平新
 
   const exportBtn = document.getElementById('exportBtn');
   if(exportBtn) exportBtn.addEventListener('click', exportProgress);
+  if(exportBtn && KEY===personalKey){
+    try{
+      const old=JSON.parse(localStorage.getItem(legacyKey)||'null');
+      if(hasOldBaseline(old)){
+        const btn=document.createElement('button');
+        btn.className='link-btn';btn.type='button';btn.textContent='导出旧版混合记录';
+        btn.onclick=()=>{
+          const link=document.createElement('a');
+          link.href=URL.createObjectURL(new Blob([JSON.stringify({app:'xigai-2026-opt',version:1,store:old})],{type:'application/json'}));
+          link.download='习概旧版记录_含预置进度.json';
+          document.body.appendChild(link);link.click();link.remove();
+          setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+        };
+        exportBtn.after(document.createTextNode(' · '),btn);
+      }
+    }catch(e){}
+  }
   const importBtn = document.getElementById('importBtn');
   const importFile = document.getElementById('importFile');
   if(importBtn && importFile){
