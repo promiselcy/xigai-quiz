@@ -21,6 +21,7 @@ const OLD_DIFF=[1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 1
 let Q=[],state={log:{},star:{},pos:0,ch:0,diff:0},mode=0,list=[],at=0,answered=false
 
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+state.annotations=state.annotations||{};
 if(typeof state.diff!=='number')state.diff=0;
 
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('tip').textContent='浏览器禁止保存，进度仅在本次有效'}}
@@ -59,6 +60,14 @@ $('bar').max=Q.length;$('bar').value=total
 $('sel').value=state.ch;$('chap').replaceChildren();names.forEach((n,j)=>button('chap',(j?'0'+j+'　':'')+n,()=>chapter(j),j===state.ch?'on':''))
 
 $('modes').replaceChildren();['顺序','随机','错题本','收藏','未练'].forEach((n,j)=>button('modes',n,()=>start(j),j===mode?'on':''))
+if(mode===2){
+ const wrong=Q.filter(o=>state.log[o.id]===false&&(!state.ch||state.ch===o.ch));
+ const kinds=['概念理解','公式/定理记忆','计算失误','方法选择','审题偏差','粗心/符号','其他'];
+ const counts=kinds.map(k=>[k,wrong.filter(o=>state.annotations[o.id]?.kind===k).length]);
+ const box=document.createElement('section');box.className='error-analysis';box.style.cssText='margin:12px 0;padding:14px;border:1px solid #dce3ef;border-radius:14px;background:#f8faff';
+ box.innerHTML='<h3 style="margin:0 0 8px">错因分析</h3><p style="margin:4px 0 10px">当前 '+wrong.length+' 道错题 · 已归因 '+wrong.filter(o=>state.annotations[o.id]?.kind).length+' 道</p>'+counts.map(([k,n])=>'<div style="display:flex;justify-content:space-between;padding:4px 0"><span>'+k+'</span><b>'+n+'</b></div>').join('')+'<p style="font-size:12px;color:#68758a;margin:8px 0 0">每道错题可标注错因并写个人批注；分析会随订正记录更新。</p>';
+ $('modes').after(box);
+}
 $('diffbar').replaceChildren();[[0,'全部难度'],[1,'★☆☆ 简单'],[2,'★★☆ 中档'],[3,'★★★ 困难']].forEach(([v,n])=>button('diffbar',n+' '+Q.filter(o=>(!state.ch||state.ch===o.ch)&&(!v||o.diff===v)).length,()=>{state.diff=v;save();start(mode)},state.diff===v?'on':''))
 
 $('grid').replaceChildren();list.forEach((o,j)=>{let b=button('grid',j+1,()=>go(j),j===at?'on':state.log[o.id]===undefined?'':state.log[o.id]?'ok':'bad');b.title='第'+(j+1)+'题 · '+names[o.ch]+' · '+DS[o.diff||1]+' '+DL[o.diff||1]});}
@@ -95,7 +104,16 @@ answered=true;let o=list[at],right=o.ans===k;state.log[o.id]=right;save()
 
 Array.from($('answers').children).forEach((b,n)=>{b.disabled=true;if(n===o.ans)b.classList.add('ok');else if(n===k)b.classList.add('bad')})
 
-let t=$('note');t.hidden=false;t.className=right?'ok':'bad';t.textContent=(right?'正确！':'正确答案为 '+'ABCD'[o.ans]+'。 ')+o.why;summary()}
+let t=$('note');t.hidden=false;t.className=right?'ok':'bad';t.textContent=(right?'正确！':'正确答案为 '+'ABCD'[o.ans]+'。 ')+o.why;
+if(!right){
+ state.annotations=state.annotations||{};
+ const a=state.annotations[o.id]||{kind:'',note:''};
+ const wrap=document.createElement('div');wrap.style.cssText='margin-top:12px;padding:12px;border:1px solid #e5c8c4;border-radius:12px;background:#fff9f7';
+ wrap.innerHTML='<b>错因归类与个人批注</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><select id="err-kind" aria-label="错因类型"><option value="">选择错误类型</option>'+['概念理解','公式/定理记忆','计算失误','方法选择','审题偏差','粗心/符号','其他'].map(k=>'<option>'+k+'</option>').join('')+'</select></div><textarea id="err-note" rows="3" placeholder="写下自己的理解、正确思路、易错提醒或复习计划" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #ccd3df;border-radius:9px;font:inherit"></textarea><button id="err-save" style="margin-top:8px">保存批注</button><small id="err-saved" style="margin-left:8px"></small>';
+ t.append(wrap);wrap.querySelector('#err-kind').value=a.kind||'';wrap.querySelector('#err-note').value=a.note||'';
+ wrap.querySelector('#err-save').onclick=()=>{state.annotations[o.id]={kind:wrap.querySelector('#err-kind').value,note:wrap.querySelector('#err-note').value};save();wrap.querySelector('#err-saved').textContent='已保存';};
+}
+summary()}
 
 function next(){if(at+1<list.length)return go(at+1)
 
