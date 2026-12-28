@@ -1,45 +1,20 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUC 期末刷题器 · 主观题自测</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CUC 期末刷题器</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f6f6f0;color:#142e32;padding:clamp(18px,4vw,46px);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:1160px;margin:0 auto}
-header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 0;border-bottom:1px solid #cad4cc}
-header b{font-size:20px}small,footer{font-size:13px;color:#546763;letter-spacing:1px}
-h1{font-size:clamp(30px,5vw,50px);margin:36px 0 10px;letter-spacing:-1px}
-.sub{margin:0;color:#526569}
-main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:30px 0}
-article{border-radius:24px;padding:20px;background:#fff;display:flex;flex-direction:column;border:1px solid #e7ebe6;box-shadow:0 6px 22px rgba(20,46,50,.04)}
-figure{position:relative;overflow:hidden;margin:0;border-radius:15px;background:var(--bg);color:var(--ink);height:136px;display:grid;place-items:center;font:bold 64px Georgia,serif}
-figure:before,figure:after{content:"";position:absolute;width:220px;height:90px;border:1px solid;border-radius:50%;transform:rotate(-26deg);opacity:.35}
-figure:after{transform:rotate(26deg)}
-h2{font-size:21px;margin:20px 0 8px;line-height:1.35}
-p{color:#526569;margin:0 0 22px;font-size:14px}
-a.go{display:flex;justify-content:space-between;align-items:center;margin-top:auto;height:58px;padding:0 20px;border-radius:14px;background:#722953;color:#fff;font:700 17px/1 system-ui,sans-serif;text-decoration:none;letter-spacing:.5px}
-a.go span{font-size:22px;font-weight:400}
-a.go:hover{filter:brightness(1.14)}
-#last{margin-top:10px;color:#19645d;font-size:14px;min-height:24px}
-#last a{color:#19645d;font-weight:700}
-footer{margin-top:30px}
-@media(max-width:1030px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){main{grid-template-columns:1fr}figure{height:100px}h1{margin-top:24px}}
-</style></head><body><div class="wrap">
-<header><b>◈ CUC 期末刷题器</b><small>主观题自测专版</small></header>
-<h1>今天背哪一科主观题？</h1>
-<p class="sub">只保留主观题自测功能，点击大按钮直接进入。</p>
-<div id="last"></div>
+*{box-sizing:border-box}body{background:#f6f6f0;color:#142e32;margin:auto;max-width:1090px;padding:4vw;font:16px/1.65 system-ui}header,footer{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #cad4cc}b{font-size:20px}small,footer{font:13px monospace;letter-spacing:1px}h1{font-size:clamp(32px,5vw,56px);margin:46px 0 18px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:18px;margin:32px 0}article{border-radius:23px;padding:24px;background:white;display:flex;flex-direction:column}figure{position:relative;overflow:hidden;margin:0;border-radius:14px;background:var(--bg);color:var(--ink);height:144px;display:grid;place-items:center;font:bold 66px Georgia}figure:before,figure:after{content:"";position:absolute;width:230px;height:95px;border:1px solid;border-radius:100%;transform:rotate(-26deg);opacity:.38}figure:after{transform:rotate(26deg)}h2{font-size:21px;margin:22px 0 4px}p{color:#526569;margin:0 0 24px}a{color:inherit;text-underline-offset:5px}article a{margin-top:auto;background:#163b39;color:white;border-radius:12px;padding:13px 16px;text-decoration:none}article a:hover{background:#246655}span{float:right}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}footer{margin-top:36px;color:#546763}#last{color:#19645d}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}.split a{padding:14px 2px;text-align:center;font-size:14px;white-space:nowrap}.split a:last-child{background:#722953}article:last-child{background:#fff9f6}</style>
+<header><b>◈ CUC 期末刷题器</b><small>STUDY HUB</small></header>
+<h1>今天复习哪一科？</h1><div id="last">选择一门课，开始练习。</div>
 <main>
-<article><figure style="--bg:#c9f0e4;--ink:#146455">∿</figure><h2>智能传媒技术导论</h2><p>7 份课件 · 84 道主观题 · 附得分要点与页码</p><a class="go" href="./media-room.html">主观题自测 <span>→</span></a></article>
-<article><figure style="--bg:#ffe2cd;--ink:#ac4528">习</figure><h2>习概</h2><p>93 道主观题 · 关键词自测与解析</p><a class="go" href="./xigai.html">主观题自测 <span>→</span></a></article>
-<article><figure style="--bg:#e1eaff;--ink:#2742ac">∫</figure><h2>高数刷题器</h2><p>12 道主观解答题 · 附详细推导步骤</p><a class="go" href="./gaoshu.html">主观题自测 <span>→</span></a></article>
-<article><figure style="--bg:#ffe2ce;--ink:#722953">λ</figure><h2>线代刷题器</h2><p>10 道主观题 · 附参考答案与步骤</p><a class="go" href="./xiandai.html">主观题自测 <span>→</span></a></article>
-</main>
-<footer>CUC 期末刷题器 · 主观题自测专版</footer>
-</div>
+<article><figure style="--bg:#c9f0e4;--ink:#146455">∿</figure><h2>智能传媒技术导论</h2><p>7 份课件 · 140 道选择题 · 附解析与页码</p><a href="./media-room.html">选择题练习 <span>→</span></a></article>
+<article><figure style="--bg:#ffe2cd;--ink:#ac4528">习</figure><h2>习概</h2><p>期末题库与主观题自测</p><div class="split"><a href="./xigai.html#choice">选择题 →</a><a href="./xigai.html#written">主观题 →</a></div></article>
+<article><figure style="--bg:#e1eaff;--ink:#2742ac">∫</figure><h2>高数刷题器</h2><p>6 章 · 192 道选择 · 12 道解答</p><a href="./gaoshu.html" rel="noopener">高数练习 <span>↗</span></a><a style="background:#edf1f4;color:#182d45;margin-top:9px;text-align:center;padding:10px 4px;font-size:14px" href="./gaoshu.html#exam">模拟考试 · 打印</a></article>
+<article><figure style="--bg:#ffe2ce;--ink:#722953">λ</figure><h2>线代刷题器</h2><p>5 章 · 160 道选择 · 10 道主观</p><div class="split"><a href="./xiandai.html">选择题 →</a><a href="./xiandai.html#written">主观题 →</a></div><a style="background:#edf1f4;color:#182d45;margin-top:9px;text-align:center;padding:10px 4px;font-size:14px" href="./xiandai.html#exam">模拟考试 · 打印</a></article></main>
+
+<footer>CUC 期末刷题器 · 最近访问保存在当前浏览器</footer>
 <script>
-const links=[...document.querySelectorAll('a.go')],key='cuc.written.last.v1';
-function recent(){try{const h=localStorage.getItem(key);const a=links.find(x=>x.getAttribute('href')===h);if(a){const b=a.cloneNode(true);b.textContent='继续练习 →';const box=document.getElementById('last');box.replaceChildren('上次练习：',b.cloneNode(true));const node=box.querySelector('a');node.href=a.getAttribute('href');node.style.textDecoration='none'}}catch(e){}}
-links.forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem(key,a.getAttribute('href'))}catch(e){}}));
-addEventListener('pageshow',recent);recent();
-</script></body></html>
+const links=[...document.querySelectorAll('a')];
+function recent(){try{let i=localStorage.getItem("cuc.route.v4");let a=i===null?null:links[i==1?2:i==2?1:i];if(a){let l=a.cloneNode(true);l.textContent=a.closest('article').querySelector('h2').textContent+(a.closest('.split')?' · '+a.textContent:'');document.querySelector('#last').replaceChildren('上次打开 · ',l)}}catch{}}
+links.forEach((a,i)=>a.onclick=()=>{try{localStorage.setItem('cuc.route.v4',i===1?2:i===2?1:i);recent()}catch{}});
+addEventListener('pageshow',recent)
+</script></html>
+
