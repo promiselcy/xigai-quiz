@@ -1,139 +1,32 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>智能传媒技术导论 · 刷题自习室</title>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
+<meta http-equiv="refresh" content="0; url=./media-room.html">
+<link rel="canonical" href="./media-room.html">
+<title>智能传媒技术导论 · 已移至主观题自测</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7f7;color:#18343a;font:15px/1.65 "Microsoft YaHei",sans-serif}main,header{width:min(1080px,93%);margin:auto}header,.row,nav,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row,header{justify-content:space-between}header{padding:20px 0}.brand{font-weight:750;font-size:18px}.logo{background:#007e78;border-radius:11px;padding:6px;color:white}button,select,input{font:inherit;color:inherit;border:1px solid #dbe5e5;background:white;padding:9px 15px;border-radius:11px;cursor:pointer}button:hover:not(:disabled),select:hover{border-color:#008078;color:#00796f;background:#effaf7}button:disabled{cursor:default}nav{gap:3px}nav button,.link{border-color:transparent;background:transparent;color:#546a70;font-size:14px}nav .on,.tag{background:#dcf4ed;color:#006c62;font-weight:bold}.hero{position:relative;overflow:hidden;background:#103b40;color:white;padding:26px 32px;border-radius:21px;margin-bottom:20px}.hero svg{position:absolute;right:0;top:0;height:100%;width:54%}.hero div{position:relative}.hero small{color:#92e5cf;letter-spacing:2px}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,4vw,32px);margin:3px 0 10px}small,footer,.muted{font-size:13px;color:#637b80}.hero b{color:#b4f7de;font-size:18px;margin:0 6px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:18px;align-items:start}section,aside,article{background:white;border:1px solid #e0e9e9;border-radius:18px;padding:25px;box-shadow:0 4px 15px #103b4004}aside{padding:20px}select{max-width:100%;padding:8px;font-size:14px}hr{border:0;border-top:1px solid #e5ebeb;margin:20px 0}.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:7px}h2{font-size:21px;margin:16px 0 20px;line-height:1.6}h3{font-size:17px}.opt{width:100%;text-align:left;display:flex;gap:14px;align-items:center;margin:11px 0;padding:13px 16px;font-size:16px}.opt b,.nums button{background:#f1f5f6;text-align:center;border-radius:8px;font:600 14px/32px Arial;min-width:32px}.ok{color:#08765d!important;background:#e2f8ef!important;border-color:#7ad3b9}.bad{color:#b93a36!important;background:#fff0ee!important;border-color:#efa29e}.opt:is(.ok,.bad) b{background:white}.primary{background:#007e74;color:white;border-color:#007e74;font-weight:bold}.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0;max-height:315px;overflow:auto;padding:3px}.nums button{padding:2px;border:1px solid transparent}.nums .now{outline:2px solid #00877a}.bar{height:6px;border-radius:9px;background:#e8efef;margin:12px 0}.bar div{height:100%;background:#15ab94;border-radius:8px}.note{padding:16px;background:#f2f8f8;border-radius:12px;margin:15px 0}.note p,article p{margin:7px 0;line-height:1.9}aside>button{width:100%;margin-top:10px}article{margin-top:14px}footer{text-align:center;padding:24px 0 32px}.link{color:#00786e;padding:5px}.wide{width:100%}input{width:min(100%,320px);cursor:text}button:disabled:not(.opt){opacity:.45}button:focus-visible{outline:3px solid #eaaf4c}
-@media(max-width:780px){.grid{grid-template-columns:1fr}header{padding:12px 0}nav{width:100%;justify-content:space-between}nav button{padding:7px 6px;font-size:13px}.hero{padding:17px 18px;font-size:13px}.hero svg{opacity:.35}.hero b{margin:0 3px}.hero small{font-size:11px}section,aside,article{padding:16px}h2{font-size:18px}.opt{font-size:15px;padding:11px}select{flex:1;min-width:110px}.nums{grid-template-columns:repeat(6,1fr)}.row{gap:7px}}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f0e4;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#1c2740}
+.box{background:#fffdf8;border:1px solid #e6ddc9;border-radius:16px;padding:32px 36px;text-align:center;max-width:90vw}
+h2{margin:0 0 12px;color:#8f2a21;font-size:20px}
+p{margin:0 0 20px;color:#6b6455;font-size:14px}
+a{display:inline-block;text-decoration:none;background:#8f2a21;color:#fff;padding:11px 22px;border-radius:10px;font-weight:600}
 </style>
-<header><div class="brand"><svg class="logo" width="35" height="35" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4"/></svg>刷题自习室</div><nav id="nav"></nav></header>
-<main><div class="hero"><svg viewBox="0 0 560 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 C110 95,125 20,215 85 S335 -80,435 86 S540 210,590 58" stroke="hsl(158,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 94,125 25,215 87 S335 -72,435 85 S540 205,590 58" stroke="hsl(159,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 93,125 30,215 89 S335 -64,435 84 S540 200,590 58" stroke="hsl(160,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 92,125 35,215 91 S335 -56,435 83 S540 195,590 58" stroke="hsl(161,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 91,125 40,215 93 S335 -48,435 82 S540 190,590 58" stroke="hsl(162,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 90,125 45,215 95 S335 -40,435 81 S540 185,590 58" stroke="hsl(163,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 89,125 50,215 97 S335 -32,435 80 S540 180,590 58" stroke="hsl(164,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 88,125 55,215 99 S335 -24,435 79 S540 175,590 58" stroke="hsl(165,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 87,125 60,215 101 S335 -16,435 78 S540 170,590 58" stroke="hsl(166,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 86,125 65,215 103 S335 -8,435 77 S540 165,590 58" stroke="hsl(167,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 85,125 70,215 105 S335 0,435 76 S540 160,590 58" stroke="hsl(168,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 84,125 75,215 107 S335 8,435 75 S540 155,590 58" stroke="hsl(169,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 83,125 80,215 109 S335 16,435 74 S540 150,590 58" stroke="hsl(170,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 82,125 85,215 111 S335 24,435 73 S540 145,590 58" stroke="hsl(171,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 81,125 90,215 113 S335 32,435 72 S540 140,590 58" stroke="hsl(172,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 80,125 95,215 115 S335 40,435 71 S540 135,590 58" stroke="hsl(173,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 79,125 100,215 117 S335 48,435 70 S540 130,590 58" stroke="hsl(174,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 78,125 105,215 119 S335 56,435 69 S540 125,590 58" stroke="hsl(175,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 77,125 110,215 121 S335 64,435 68 S540 120,590 58" stroke="hsl(176,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 76,125 115,215 123 S335 72,435 67 S540 115,590 58" stroke="hsl(177,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 75,125 120,215 125 S335 80,435 66 S540 110,590 58" stroke="hsl(178,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 74,125 125,215 127 S335 88,435 65 S540 105,590 58" stroke="hsl(179,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 73,125 130,215 129 S335 96,435 64 S540 100,590 58" stroke="hsl(180,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 72,125 135,215 131 S335 104,435 63 S540 95,590 58" stroke="hsl(181,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 71,125 140,215 133 S335 112,435 62 S540 90,590 58" stroke="hsl(182,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 70,125 145,215 135 S335 120,435 61 S540 85,590 58" stroke="hsl(183,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 69,125 150,215 137 S335 128,435 60 S540 80,590 58" stroke="hsl(184,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 68,125 155,215 139 S335 136,435 59 S540 75,590 58" stroke="hsl(185,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 67,125 160,215 141 S335 144,435 58 S540 70,590 58" stroke="hsl(186,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 66,125 165,215 143 S335 152,435 57 S540 65,590 58" stroke="hsl(187,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 65,125 170,215 145 S335 160,435 56 S540 60,590 58" stroke="hsl(188,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 64,125 175,215 147 S335 168,435 55 S540 55,590 58" stroke="hsl(189,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 63,125 180,215 149 S335 176,435 54 S540 50,590 58" stroke="hsl(190,85%,72%)" stroke-width="1" opacity=".48" fill="none"/><path d="M0 100 C110 62,125 185,215 151 S335 184,435 53 S540 45,590 58" stroke="hsl(191,85%,72%)" stroke-width="1" opacity=".48" fill="none"/></svg><div><small>期末复习　 /　 7 份课件　·　70 道单选</small><h1>智能传媒技术导论</h1><div id="stats"></div></div></div><div id="app"></div><footer id="foot"></footer></main>
+</head>
+<body>
+<div class="box">
+<h2>正在跳转到「智能传媒 · 主观题自测」…</h2>
+<p>本页面已升级为纯主观题自测版，马上自动进入新页面。</p>
+<a id="go" href="./media-room.html">如果没自动跳转，点击这里进入</a>
+</div>
 <script>
-const raw=`#0 绪论
-8 智能的特征|推荐系统根据用户反馈调整下一轮推荐，最直接体现了什么能力？|学习|感知|存储|执行|感知负责获取信息，学习利用经验改变后续判断。课件还列出记忆与思维、行为能力。
-5–7 智能理论|把领域知识积累到一定程度视为解决复杂问题的关键，属于哪种观点？|知识阈值理论|进化理论|思维理论|三基色理论|知识阈值理论强调知识储备，思维理论强调推理，进化理论关注适应过程。
-22–23 传播过程|校报编辑部通过电台向同学发布通知。谁是受传者？|收听通知的同学|发布通知的编辑部|播出的通知|承载节目的电波|传播者发起传播，受传者接收信息。区分谁在说、说什么、通过什么、说给谁。
-27 感觉媒体|在视频播放链路中，哪一项直接作用于人的视觉？|屏幕发出的光|视频编码规则|显示器硬件|存放视频的硬盘|感觉媒体直接作用于感官，例如可见光和声波。设备本身另归表现媒体。
-32 表示媒体|下列哪项属于表示媒体？|H.265 视频编码|液晶显示器|固态硬盘|光纤|表示媒体规定信息怎样编码。H.265 是编码标准，MP4 通常是封装容器。
-36 表现媒体|把编码后的声音还原成可听声波的扬声器属于哪类媒体？|表现媒体|感觉媒体|表示媒体|存储媒体|表现媒体包括输入和输出设备。扬声器是设备，它发出的声波才直接作用于听觉。
-43–50 存储与传输|将节目保存在硬盘，再通过光纤发出。两者依次属于什么？|存储、传输|传输、存储|表示、表现|感觉、表示|存储媒体负责保留数据，传输媒体负责把数据送往另一端。
-68 广播演进|从 AM 广播到 FM 广播，承载消息的载波参数如何改变？|由振幅变为频率|由频率变为振幅|由振幅变为相位|由相位变为频率|AM 是调幅，FM 是调频。记住字母 A 对应 amplitude，F 对应 frequency。
-76 传播革命|按课件的传播史划分，紧接印刷传播的是哪个阶段？|电子传播|书写传播|网络传播|智能传播|语言、书写、印刷、电子、网络依次发展，电报和广播属于电子传播阶段。
-76 技术与时代|下面哪种技术最能代表课件所说的第五次传播革命？|互联网|印刷术|无线电报|机械电视|第五次的标志是计算机与互联网。课件将当前的智能传播单独列出。
-#2 好声音是如何制作出来的
-13–14 乐音三要素|钢琴和小提琴演奏同一音高，响度也相近，仍能分辨乐器主要靠什么？|音色|音调|响度|方位角|音调主要随基频变化，响度是强弱感觉，音色与频谱结构和时间包络等有关。
-16–21 声压级|有效声压变为原来的 2 倍，参考声压不变，声压级约增加多少？|6 dB|3 dB|10 dB|20 dB|声压级差为 20 log₁₀(p₂/p₁)，代入 2 得 6.02 dB。声强翻倍才约增加 3 dB。
-23–24 听觉定位|声源偏向左侧时，双耳定位常用哪一组线索？|到达时间差和声级差|音调和节拍|混响时间和码率|采样率和位深|两耳距离声源不同，头部还有遮挡作用，于是形成耳间时间差和声级差。
-25–26 掩蔽效应|音乐响起后，原本听得见的微弱底噪变得难以察觉，这是什么现象？|听觉掩蔽|哈斯效应|混响|声反馈|较强声音使弱声音的听阈升高，弱声仍然存在。感知音频编码可以利用这一现象。
-27–28 哈斯效应|按课件简化模型，声速为 340 m/s，反射声比直达声多走 10.2 m，通常会怎样？|融合为一个声音|形成明显独立回声|两声完全抵消|音调提高一倍|10.2÷340＝0.03 秒，即 30 ms，低于课件采用的约 50 ms 界限。实际还受声级与信号影响。
-29 混响时间|声源停止后，T60 衡量声级衰减多少所需的时间？|60 dB|6 dB|30 dB|60%|声能降到原来的百万分之一，对应 10 log₁₀(10⁻⁶)＝−60 dB。
-39–40 动圈扬声器|动圈扬声器中直接带动振膜运动的部件是什么？|磁场中的通电音圈|调音台推子|话筒前置放大器|吸声层|音频电流通过音圈，在磁场中产生随电流变化的力，带动振膜辐射声音。
-48–53 传声器|要比较一支话筒对正前方和背后声音的拾取差异，应看什么？|指向性图|最大输出电压|接口尺寸|录音时长|指向性描述不同入射方向的拾音灵敏度。心形话筒通常对后方声音衰减较大。
-73–74 多声道|5.1 声道中的“.1”表示什么？|低频效果声道|中置声道|右环绕声道|顶部声道|五个主声道为左、中、右和左右环绕，另有一个带宽受限的低频效果声道 LFE。
-75–76 立体声拾音|两支定向话筒的振膜尽量靠近，轴线交叉，属于哪种拾音方式？|X-Y|A-B|单话筒全向|人工头双耳|X-Y 重合式主要利用声级差，A-B 间隔式利用两话筒之间的到达时间差等线索。
-#3 云游国家大剧院
-24 厅堂混响|按国家大剧院案例，戏剧场、歌剧院、音乐厅的混响时间依次是多少？|1.2、1.6、2.2 秒|2.2、1.6、1.2 秒|1.6、1.2、2.2 秒|1.2、2.2、1.6 秒|台词需要清晰，交响乐需要丰满，歌剧兼顾二者。这组数是课件案例值。
-27–29 舞台返送|演员在台上听不清伴奏，应优先调整哪套系统？|舞台返送|观众席补声|大厅广播|声闸|返送把伴奏或人声送给表演者监听，观众席扩声主要服务听众。
-38–40 视距设计|按课件给出的一般剧院参考值，为看清厘米级细节，最远视距约为多少？|33 m|12 m|80 m|120 m|细节越远，张角越小。课件以约 1 角分为分辨限，给出一般剧院约 33 m、话剧院不超过 28 m 的参考值。
-43 视线遮挡|后排观众总被前排头部遮挡，首先应检查什么？|地面坡度和座位排列|墙面吸声系数|舞台混响时间|背景噪声级|看得清还需要视线无遮挡，逐排抬高或错位排座能改善视线。
-50–53 吸声与隔声|排练室内声音拖尾过长，主要希望减少室内反射，应优先采用什么？|布置多孔吸声材料|加厚外墙阻断街道噪声|提高音箱增益|提高门的密封性|吸声减少室内反射能量，隔声减少声音穿过围护结构。两个问题的处理目标不同。
-55–57 通风消声|既要保持空气流通，又要降低风管传来的噪声，适合采用什么？|管道消声器|封死风口|增加舞台返送|安装追光灯|消声器让气流通过，同时衰减沿通道传播的声音。
-59–61 舞台布光|希望从观众席方向照亮演员面部，主要使用哪种光？|面光|逆光|顶光|脚下地排光|面光从舞台前上方投向演员，侧光偏重塑形，逆光有助于勾勒轮廓。
-63–65 鞋盒式音乐厅|鞋盒式音乐厅的两侧墙面有助于提供哪类声音？|早期侧向反射声|仅有直达声|电子返送声|室外环境声|相对较近的侧墙让反射声较早到达听众，增强空间感和包围感。
-68 楼座出挑|以自然声为主，楼座下开口净高 H＝5 m。按课件 D＜1.2H，哪项符合要求？|5.5 m|6 m|7 m|7.5 m|1.2×5＝6 m，严格小于 6 m 才符合该条件。扩声演出为主时课件给出 1.5H 的参考值。
-69 声闸|剧场入口设置前后两道门，中间留出缓冲区，主要为了什么？|减少进出时的声音泄漏|增强舞台低频|延长厅内混响|扩大观众视角|声闸利用两道门及中间空间，减少开门时室内外直接连通造成的串声。
-#4 谁在欺骗你的眼睛
-11–16 视觉分辨力|同一块屏幕上的像素间距不变，观众坐得更远，单个像素的视角如何变化？|变小|变大|不变|先大后小|视角近似等于尺寸除以距离。低于分辨限后，继续增加像素带来的可见改善有限。
-20–24 明暗适应|从阳光下进入昏暗影厅，逐渐看清座位属于什么？|暗适应|明适应|视觉暂留|双眼视差|暗适应使视觉系统对弱光更敏感，通常比从暗处到亮处的明适应慢。
-22–23 感光细胞|在很暗的环境下，主要承担弱光视觉的是哪种细胞？|视杆细胞|视锥细胞|神经节细胞|双极细胞|视杆细胞对弱光敏感，视锥细胞在明亮条件下负责精细视觉与颜色辨别。
-34–37 生理盲点|视盘位置产生生理盲点的直接原因是什么？|缺少感光细胞|视锥过于密集|晶状体无法变焦|瞳孔太小|视神经纤维从视盘汇出，该处没有视杆和视锥。双眼互补与大脑填补使盲点不易察觉。
-38–42 注视点渲染|VR 设备算力有限，眼动追踪后优先提升哪部分清晰度？|视线注视区域|整个画面最外圈|仅画面四角|固定左半屏|中央凹分辨力高，周边视觉对细节较不敏感。注视点渲染据此动态分配算力。
-54 色度抽样|4:2:0 格式的一个 2×2 亮度块通常对应几个 Cb 和几个 Cr 样本？|各 1 个|各 2 个|各 4 个|均为 0 个|保留 4 个亮度样本，水平和垂直方向的色度采样密度都减半。人眼对亮度细节更敏感。
-57–63 对比感知|两个亮度相同的灰块放在黑白背景上却看起来不同，说明什么？|亮度感觉受周围环境影响|灰块的物理亮度必然不同|视盘能感光|两眼视差增大|视觉系统会利用相邻区域的相对亮度判断边界与明暗，侧抑制能增强局部对比。
-73–82 视觉暂留|快速转动两面分别画有鸟与笼的圆片，看起来鸟在笼中，主要演示什么？|视觉暂留|暗适应|运动视差|色度抽样|刺激消失后视觉印象短时保留，使交替图案叠合。电影的连续运动感还涉及似动知觉。
-85–90 运动模糊|拍摄快速移动的球，其他条件相同，怎样减轻曝光期间的拖影？|缩短曝光时间|延长曝光时间|增大像素尺寸但保持曝光时长|降低色度采样率|单帧曝光期间物体在像面上移动越远，拖影越长。缩短曝光可减少这段位移。
-92–97 深度线索|坐车时闭上一只眼，近处树木比远山移动得快，这属于什么？|运动视差|双眼视差|色彩恒常|视觉盲点|运动视差是单眼可用的深度线索。双眼视差依赖左右眼观察位置不同。
-#5 看见“看不见的光”
-7–11 视频传像|传统模拟电视接收端依靠什么恢复扫描位置和节奏？|行同步和场同步信号|音频响度|量子点薄膜|视频文件扩展名|模拟电视按扫描顺序传送图像，需要行、场同步。数字视频可以压缩、打包后再解码重建。
-17 色彩属性|同一红色逐渐掺入白光，颜色变淡，主要是哪项下降？|饱和度|屏幕分辨率|帧率|像素数量|色调区分颜色类别，饱和度描述颜色纯度，亮度描述明暗。加入白光会降低饱和度。
-18–22 加色混合|理想 RGB 显示屏打开红、绿两通道至最大，关闭蓝通道，显示什么颜色？|黄|青|品红|蓝|色光相加时红加绿为黄、绿加蓝为青、红加蓝为品红，三通道适当配比可得白。
-23–25 减色混合|白纸上叠印理想青色和黄色油墨，主要反射什么色光？|绿|红|蓝|品红|青墨吸收红光，黄墨吸收蓝光，剩下绿光。印刷用 CMYK，K 为黑色。
-37–41 液晶显示|常规透射式 LCD 中液晶层的主要功能是什么？|调节背光透过量|产生电子束|将音频变成电流|自行发出全部显示光|电场改变液晶取向，配合偏振片调光。采用 LED 背光的 LCD 仍需液晶层。
-45–54 自发光显示|OLED 显示纯黑时可以关闭对应像素，关键原因是什么？|像素能够独立发光|依赖整面恒亮背光|采用机械扫描|必须使用偏振眼镜|OLED 用有机发光材料，像素可独立控制。Micro-LED 也可自发光，但采用无机微型发光二极管。
-56 DLP 投影|DLP 投影中控制光线反射方向的核心器件是什么？|数字微镜器件 DMD|液晶背光板|拾音振膜|光栅眼镜|DMD 由大量可偏转的微镜组成，控制光线是否进入投影镜头以及进入的时长。
-60–64 立体视差|按课件的立体显示约定，物体看起来突出到屏幕前方，对应哪种视差？|负视差|正视差|零视差|没有左右眼图像|负视差呈现出屏，正视差呈现入屏，零视差的像位于屏幕平面。
-68–71 立体分像|哪种方案让眼镜左右镜片与交替显示的画面同步开闭？|主动快门式|偏振式|红青互补色式|光栅裸眼式|快门式靠时间分离左右眼图像，偏振式靠偏振方向，红青眼镜靠颜色滤光。
-76–84 扩展现实|手机镜头保留真实校园画面，并在路面叠加导航箭头，最典型的技术是什么？|AR|VR|DLP|OLED|AR 增强真实场景，VR 侧重沉浸于虚拟世界，MR 强调虚实空间融合与交互，XR 是相关技术的统称。
-#6 信号的奇妙旅程
-5–6 通信模型|直播中，接收节目的观众终端在简化模型中属于什么？|信宿|信源|信道|干扰源|信源产生消息，信道承载信号，信宿接收消息。传输中可能引入噪声与干扰。
-9 码率计算|一段恒定码率 8 Mbit/s 的视频持续 60 秒，忽略额外开销，约占多少 MB？|60 MB|480 MB|8 MB|7.5 MB|数据量＝码率×时间。8×60＝480 Mbit，再除以 8 得 60 MB，按十进制计算。
-11–18 信源编码|为减少直播所需带宽而压缩视频，属于哪一环节？|信源编码|信道编码|载波调制|天线接收|信源编码减少冗余以提高效率，信道编码引入有规则的冗余以增强可靠性。
-16–24 接收流程|接收端完成解调后，应按什么次序处理编码数据？|先信道译码，再信源译码|先信源译码，再信道译码|先调制，再压缩|先压缩，再纠错|先利用冗余检测或纠正传输错误，再按压缩规则重建内容。接收顺序与发端相反。
-25–28 调制|保持载波振幅不变，让瞬时频率随消息变化，属于什么调制？|FM|AM|单纯调相|信源压缩|调制把消息加载到适合信道传输的载波上，调频改变频率，调幅改变振幅。
-29–32 立体声广播|为兼容单声道接收机，调频立体声广播的主信号传递什么？|左右声道之和|左右声道之差|只有左声道|只有右声道|和信号让单声道设备也能收听。立体声设备结合和、差信号，通过加减恢复左右声道。
-43–48 网络分层|在课件的五层网络模型里，跨网络选择路由主要由哪层负责？|网络层|传输层|数据链路层|物理层|自上而下是应用、传输、网络、数据链路、物理层。网络层管寻址与路由，传输层提供端到端传输。
-62–64 波束赋形|基站调整多根天线的信号相位，使能量集中到用户方向，称为什么？|波束赋形|信源压缩|时分双工|色度抽样|多个天线信号在目标方向相干叠加，增强该方向覆盖。空间复用则侧重并行传送多路数据。
-65 双工方式|同一频段内，基站和手机分时轮流发送，采用哪种双工方式？|TDD|FDD|AM|FM|TDD 分时间，FDD 分频段。演出现场若上行业务增多，TDD 可调整上下行时段配比。
-66–72 5G 场景|大量低速传感器同时接入，最对应哪类 5G 应用场景？|mMTC|eMBB|URLLC|FDD|mMTC 面向海量机器连接，eMBB 面向增强移动宽带，URLLC 面向高可靠低时延通信。
-#7 AI · 会思考的机器
-38–41 图灵测试|经典图灵测试主要通过什么判断机器的表现？|对话中能否让人难以区分机器与人|外形像人的程度|机械臂运动速度|处理器的功耗|测试关注交互行为能否表现出类似人的智能，不能据此直接证明机器有意识。
-43–49 符号主义|给出“所有人都会死”和“苏格拉底是人”，机器据此推出结论，属于哪条路线？|符号主义|进化计算|连接主义|无监督聚类|符号主义用显式事实和规则推理。进化计算搜索候选方案，连接主义从数据调整连接权重。
-54–72 遗传算法|用遗传算法安排演出日程，衡量每份候选排期好坏的函数叫什么？|适应度函数|激活函数|采样函数|调制函数|适应度决定方案的评价与选择倾向，交叉重组已有信息，变异引入新的可能。
-74–85 特征与标签|用画作的色彩、纹理预测画派，已知的画派名称在训练中是什么？|标签|输入特征|学习率|神经元偏置|特征是用来预测的输入，标签是期望输出。画派是离散类别，属于分类任务。
-84–88 学习方式|没有预先给定的类别，按相似性把新闻分组，属于哪种任务？|无监督聚类|监督分类|监督回归|规则演绎|聚类从无标签样本中寻找结构。监督分类有已知类别，回归预测连续数值。
-91–94 图像数据|一幅 100×80 像素的 RGB 图像，每个通道存一个数值，共有多少个通道数值？|24000|8000|18000|64000|图像可表示为高×宽×通道数的数组。RGB 有三个通道，因此 100×80×3＝24000。
-114–119 人工神经元|输入为 2、3，权重为 0.5、−1，偏置为 1。激活前的加权和是多少？|−1|−2|0|5|先算 z＝Σwᵢxᵢ＋b，代入得 2×0.5＋3×(−1)＋1＝−1，再把 z 送入激活函数。
-134–143 激活函数|在多层神经网络中引入非线性激活函数，主要目的是什么？|表达更复杂的非线性关系|让所有权重相等|直接生成训练标签|减少输入样本数|只叠加线性变换与偏置，整体仍可合并为一个仿射变换。非线性激活提升表达能力。
-152–159 前向与反向传播|训练时，反向传播主要计算什么？|损失对各参数的梯度|原始数据的文件大小|硬件的发热量|人工标注的类别数|前向传播计算预测与损失，反向传播用链式法则求梯度，优化器再据此更新参数。
-164–176 AI 里程碑|哪一项事件与围棋人工智能的突破直接相关？|AlphaGo 对弈李世石|深蓝对弈卡斯帕罗夫|ELIZA 模拟对话|达特茅斯会议|AlphaGo 对应围棋，深蓝对应国际象棋，ELIZA 是早期对话程序，达特茅斯会议是人工智能学科发展中的重要节点。`,chap=[],bank=[],el=id=>document.getElementById(id)
-for(let line of raw.split('\n')){
- if(line.startsWith('#')){chap.push(line.slice(1));continue}
- let [meta,q,a,b,c,d,e]=line.split('|'),[page,title]=meta.split(' ')
- bank.push({id:bank.length,ch:chap.length-1,page,title,q,a,o:[a,b,c,d],e})
-}
-let ids=bank.map(x=>x.id),key='mediaIntroV1',S={log:{},fav:{},list:ids,pos:0,answers:{},scope:-1,mode:'顺序练习',order:{},view:0},temp=false
-try{Object.assign(S,JSON.parse(localStorage.getItem(key)||'{}'))}catch{temp=true}
-function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{temp=true}
- el('foot').textContent='课件改编练习 · 页码对应原 PDF · '+(temp?'浏览器限制存储，本次记录仅临时保留':'进度保存在当前浏览器，清除数据后会重置')}
-const shuffle=l=>{let a=l.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function pool(ch){return ids.filter(i=>ch<0||bank[i].ch==ch)}
-function wrong(i){return S.log[i]?.last===false}
-function pct(n,d){return d?Math.round(n*100/d)+'%':'—'}
-function btn(label,fn,cls='',off=false){return '<button class="'+cls+'" onclick="'+fn+'" '+(off?'disabled':'')+'>'+label+'</button>'}
-function selector(ch,fn){return '<select aria-label="章节" onchange="'+fn+'">'+['全部章节',...chap].map((v,i)=>'<option value="'+(i-1)+'" '+(ch==i-1?'selected':'')+'>'+v+'</option>').join('')+'</select>'}
-function go(v){S.view=v;render();window.scrollTo(0,0)}
-function start(ch,mode='顺序练习',custom){
- let l=custom||pool(ch)
- if(mode==='随机练习'||mode==='随机 10 题')l=shuffle(l)
- if(mode==='随机 10 题')l=l.slice(0,10)
- if(!l.length)return
- S.list=l;S.scope=ch;S.mode=mode;S.pos=0;S.answers={};S.order={};S.done=false;S.flip=false;go(mode==='记忆闪卡'?2:0)}
-function move(n){S.pos=n;S.flip=false;S.done=false;render();window.scrollTo(0,0)}
-function pick(v){let i=S.list[S.pos];if(S.answers[i]!=null)return
- S.answers[i]=v;let r=S.log[i]??={n:0,k:0};r.n++;r.last=v===0;if(r.last)r.k++;render()}
-function star(i){S.fav[i]=!S.fav[i];render()}
-function bar(a,b){return '<div class="bar"><div style="width:'+100*a/b+'%"></div></div>'}
-function row(a,b){return '<div class="row">'+a+b+'</div>'}
-function source(x){return '<small>课件 '+chap[x.ch]+'　·　第 '+x.page+' 页</small>'}
-function quiz(){
- let {list:l,answers:a,pos:p,mode:m,scope:c}=S,i=l[p],x=bank[i],v=a[i],o=S.order[i]??=shuffle([0,1,2,3]),n=l.length,k=l.filter(j=>a[j]===0).length,d=Object.keys(a).length
- let controls=row(selector(c,'start(+this.value)'),'<select aria-label="练习模式" onchange="start(S.scope,this.value)">'+[...new Set(['顺序练习','随机练习','随机 10 题',m])].map(t=>'<option '+(m===t?'selected':'')+'>'+t+'</option>').join('')+'</select>')+'<hr>'
- if(S.done)return '<section><span class="tag">本轮完成</span><h2>答对 '+k+' / '+n+' 题　·　'+pct(k,n)+'</h2>'+row(btn('重练本轮错题', "retry()",'primary',k===n),btn('查看本轮解析','move(0)')+btn('再来一轮','again()'))+l.filter(j=>a[j]!==0).map(j=>'<div class="note"><b>'+bank[j].q+'</b><p>正确答案　'+bank[j].a+'</p>'+bank[j].e+'<br>'+source(bank[j])+'</div>').join('')+'</section>'
- let content=row('<span class="tag">单选题　'+(p+1)+' / '+n+'</span><small>'+chap[x.ch]+'</small>',btn(S.fav[i]?'★ 已收藏':'☆ 收藏','star('+i+')','link'))+'<h2>'+x.q+'</h2>'+o.map((z,j)=>btn('<b>'+'ABCD'[j]+'</b>'+x.o[z]+(v!=null?(z===0?'　✓':z===v?'　✕':''):''),'pick('+z+')','opt '+(v==null?'':z===0?'ok':v===z?'bad':''),v!=null)).join('')
- if(v!=null)content+='<div class="note" role="status"><b>'+(v===0?'回答正确':'回答错误')+'　·　正确答案 '+'ABCD'[o.indexOf(0)]+'</b><p>'+x.e+'</p>'+source(x)+'</div>'
- let next=p<n-1?'下一题 →':d===n?'查看成绩':'前往未答题'
- return '<div class="grid"><section>'+controls+content+'<hr>'+row(btn('← 上一题','move(S.pos-1)','',!p),btn(next,'advance()','primary'))+'</section><aside>'+row('<h3>答题卡</h3>','<small>已答 '+d+' / '+n+'</small>')+bar(d,n)+row('<span style="color:#08765d">答对 '+k+'</span>','<span style="color:#b93a36">答错 '+(d-k)+'</span><small>未答 '+(n-d)+'</small>')+'<div class="nums">'+l.map((j,u)=>btn(u+1,'move('+u+')',(u===p?'now ':'')+(a[j]==null?'':a[j]===0?'ok':'bad'))).join('')+'</div>'+(n===d?btn('查看成绩','finish()','primary'):'')+'<hr>'+btn('随机抽 10 题',"start(-1,\'随机 10 题\')",'primary')+btn('重新练习本组','again()')+'<p class="muted" style="margin-top:14px">切换章节或模式会开启新一轮，历史记录保留。</p></aside></div>'}
-function again(){start(S.scope,S.mode,S.list)}
-function retry(){start(-1,'错题重练',S.list.filter(i=>S.answers[i]!==0))}
-function finish(){S.done=true;go(0)}
-function advance(){let j=S.list.findIndex(i=>S.answers[i]==null);if(S.pos<S.list.length-1)move(S.pos+1);else if(j>=0)move(j);else finish()}
-let scope=-1,fp=0,flip=false,search=''
-function notes(){return '<section>'+row(selector(scope,'scope=+this.value;render()'),'<input placeholder="搜索知识点、答案或解析" aria-label="搜索知识点" oninput="search=this.value;el(\'results\').innerHTML=results()">')+'<div id="results">'+results()+'</div></section>'}
-function results(){let last=-1;return pool(scope).map(i=>bank[i]).filter(x=>[x.title,x.a,x.e,x.q].join('').toLowerCase().includes(search.trim().toLowerCase())).map(x=>{let head=x.ch!==last?'<hr>'+row('<h3>'+chap[x.ch]+'</h3>',btn('练习本章 →','start('+x.ch+')','link')):'';last=x.ch;return head+'<div class="note">'+row('<b>'+x.title+'</b>','<small>P. '+x.page+'</small>')+'<p>'+x.e+'</p><details><summary style="cursor:pointer">例题自测</summary>'+x.q+'<br><b>'+x.a+'</b></details></div>'}).join('')||'<p class="note">没有匹配的知识点，试试更短的关键词。</p>'}
-function card(){let l=pool(scope),x=bank[l[fp]];return '<section>'+row(selector(scope,'scope=+this.value;fp=0;flip=false;render()'),'<small>记忆闪卡　'+(fp+1)+' / '+l.length+'</small>')+bar(fp+1,l.length)+'<div style="min-height:260px;padding:25px 0"><h2>'+x.q+'</h2>'+(flip?'<div class="note"><b>'+x.a+'</b><p>'+x.e+'</p>'+source(x)+'</div>':'<p class="muted">先试着回忆，再翻卡核对答案。</p>')+'</div>'+row(btn('上一张','fp--;flip=false;render()','',!fp),btn(flip?'收起答案':'查看答案','flip=!flip;render()','primary')+btn(fp===l.length-1?'回到开头':'下一张','fp=(fp+1)%pool(scope).length;flip=false;render()'))+'</section>'}
-function collection(){return [ids.filter(wrong),ids.filter(i=>S.fav[i])].map((l,j)=>'<article>'+row('<h3>'+(j?'我的收藏':'错题本')+' · '+l.length+'</h3>',btn('开始重练',j?"start(-1,'收藏练习',ids.filter(i=>S.fav[i]))":"start(-1,'错题重练',ids.filter(wrong))",'primary',!l.length))+'<p class="muted">'+(j?'点击题目旁的星标即可收藏。':'每题以最近一次作答为准，答对后自动移出。')+'</p>'+l.map(i=>'<hr>'+row(source(bank[i]),btn(S.fav[i]?'★ 已收藏':'☆ 收藏','star('+i+')','link'))+'<details><summary style="cursor:pointer">'+bank[i].q+'</summary><div class="note">'+bank[i].a+'<p>'+bank[i].e+'</p></div></details>').join('')+'</article>').join('')}
-function calc(l){let n=0,k=0,d=0;for(let i of l)if(S.log[i]){d++;n+=S.log[i].n;k+=S.log[i].k}return {d,n,k}}
-function report(){return '<section><h3>学习报告</h3><p class="muted">进度按不同题目统计，正确率计入每次作答。</p>'+chap.map((c,j)=>{let l=pool(j),{d,n,k}=calc(l);return '<hr>'+row('<b>'+c+'</b>',btn('练习本章 →','start('+j+')','link'))+bar(d,l.length)+row('<small>已练 '+d+' / '+l.length+'　·　待复习 '+l.filter(wrong).length+'</small>','<small>累计答对 '+k+' / '+n+'　'+pct(k,n)+'</small>')}).join('')+'</section>'}
-function render(){let {d,n,k}=calc(ids);el('stats').innerHTML='已练<b>'+d+'/70</b>　正确率<b>'+pct(k,n)+'</b>　错题<b>'+ids.filter(wrong).length+'</b>'
- el('nav').innerHTML=['练习室','知识点','闪卡','错题本','学习报告'].map((v,i)=>btn(v,'go('+i+')',S.view===i?'on':'')).join('')
- el('app').innerHTML=[quiz,notes,card,collection,report][S.view]();if(S.view===1)document.querySelector('input').value=search
- let active=document.querySelector('.now');if(active)active.parentNode.scrollTop=active.offsetTop-active.parentNode.offsetTop-100;save()}
-render()
-</script></html>
+(function(){
+  var target = './media-room.html' + location.search + location.hash;
+  document.getElementById('go').href = target;
+  window.location.replace(target);
+})();
+</script>
+</body>
+</html>
