@@ -2,7 +2,7 @@
 
 <style>
 
-*{box-sizing:border-box}body{--a:#2742ac;--wash:#eaf0ff;--accent:#80e7ff;margin:0 auto;padding:0 4vw 44px;max-width:1200px;color:#19223a;background:#f6f7fb;font:15px/1.6 system-ui,"Microsoft YaHei"}header,nav,.row,footer,big{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:24px 0}a{text-decoration:none;color:var(--a);font-weight:600}b{font-size:21px;letter-spacing:-.5px}i{display:grid;place-items:center;background:var(--a);color:white;border-radius:13px;font:italic bold 29px Georgia;width:44px;height:44px}em{margin-left:auto;font-style:normal}section{border-radius:24px;padding:28px 34px;background:var(--a);color:white;position:relative;overflow:hidden;isolation:isolate}svg{position:absolute;right:0;top:0;height:100%;z-index:-1;color:var(--accent)}small{font:600 12px system-ui;letter-spacing:1px}h1{font-size:30px;margin:5px 0 12px}progress{width:min(60%,380px);height:7px;display:block;margin-top:15px;appearance:none;border:0}progress::-webkit-progress-bar{background:#ffffff38}progress::-webkit-progress-value{background:var(--accent)}main{display:grid;grid-template-columns:255px 1fr;gap:22px;margin-top:22px;align-items:start}aside,article{background:white;border:1px solid #e6e8f0;border-radius:20px;padding:20px}button,select{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;color:inherit;background:white;border:1px solid #dce0ed}aside button{width:100%;border:0;text-align:left;margin-top:4px;font-size:14px;padding:10px}button:hover:not(:disabled),.on{color:var(--a);background:var(--wash);border-color:var(--a)}button:disabled{cursor:default}nav{margin:0 0 16px;gap:7px}nav button{font-size:14px;padding:8px 12px}article{padding:28px}h2{font-size:21px;font-weight:600;overflow-wrap:anywhere}big{color:var(--a);font-size:14px;font-weight:bold}.ans{width:100%;display:flex;align-items:center;text-align:left;margin:10px 0;gap:14px;font-size:17px;overflow-wrap:anywhere}.ans span{background:#f2f4f8;min-width:32px;border-radius:9px;text-align:center;padding:4px;color:#54617c}.ok{background:#e5f8ef;color:#046b49;border-color:#42ad86}.bad{background:#fff0ef;color:#a82e2e;border-color:#de7878}summary{cursor:pointer}#note{padding:15px;border-radius:12px;margin-top:17px}footer{margin-top:24px}footer button:last-child{background:var(--a);color:white;padding-inline:23px}select{display:none;width:100%}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:5px;margin-top:12px}#grid button{padding:7px}details{margin-top:18px;color:#5c6880}p{color:#586582}button:disabled:not(.ans){opacity:.5}
+*{box-sizing:border-box}body{--a:#2742ac;--wash:#eaf0ff;--accent:#80e7ff;margin:0 auto;padding:0 4vw 44px;max-width:1200px;color:#19223a;background:#f6f7fb;font:15px/1.6 system-ui,"Microsoft YaHei"}header,nav,.row,footer,big{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:24px 0}a{text-decoration:none;color:var(--a);font-weight:600}b{font-size:21px;letter-spacing:-.5px}i{display:grid;place-items:center;background:var(--a);color:white;border-radius:13px;font:italic bold 29px Georgia;width:44px;height:44px}em{margin-left:auto;font-style:normal}section{border-radius:24px;padding:28px 34px;background:var(--a);color:white;position:relative;overflow:hidden;isolation:isolate}svg{position:absolute;right:0;top:0;height:100%;z-index:-1;color:var(--accent)}small{font:600 12px system-ui;letter-spacing:1px}h1{font-size:30px;margin:5px 0 12px}progress{width:min(60%,380px);height:7px;display:block;margin-top:15px;appearance:none;border:0}progress::-webkit-progress-bar{background:#ffffff38}progress::-webkit-progress-value{background:var(--accent)}main{display:grid;grid-template-columns:255px 1fr;gap:22px;margin-top:22px;align-items:start}aside,article{background:white;border:1px solid #e6e8f0;border-radius:20px;padding:20px}button,select{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;color:inherit;background:white;border:1px solid #dce0ed}aside button{width:100%;border:0;text-align:left;margin-top:4px;font-size:14px;padding:10px}button:hover:not(:disabled),.on{color:var(--a);background:var(--wash);border-color:var(--a)}button:disabled{cursor:default}nav{margin:0 0 16px;gap:7px}nav button{font-size:14px;padding:8px 12px}article{padding:28px}h2{font-size:21px;font-weight:600;overflow-wrap:anywhere}big{color:var(--a);font-size:14px;font-weight:bold}.ans{width:100%;display:flex;align-items:center;text-align:left;margin:10px 0;gap:14px;font-size:17px;overflow-wrap:anywhere}.ans>span:first-child{background:#f2f4f8;min-width:32px;border-radius:9px;text-align:center;padding:4px;color:#54617c}.ok{background:#e5f8ef;color:#046b49;border-color:#42ad86}.bad{background:#fff0ef;color:#a82e2e;border-color:#de7878}summary{cursor:pointer}#note{padding:15px;border-radius:12px;margin-top:17px}footer{margin-top:24px}footer button:last-child{background:var(--a);color:white;padding-inline:23px}select{display:none;width:100%}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:5px;margin-top:12px}#grid button{padding:7px}details{margin-top:18px;color:#5c6880}p{color:#586582}button:disabled:not(.ans){opacity:.5}
 
 @media(max-width:790px){main{display:block}aside{display:none}select{display:block;margin-bottom:12px}section,article{padding:19px}svg{right:-90px;opacity:.4}header{gap:8px;font-size:13px}b{font-size:17px}h1{font-size:23px}h2{font-size:18px}nav button{padding:7px 9px}.ans{font-size:16px}i{width:35px;height:35px}footer{gap:5px}footer button{padding:9px}}
 
@@ -10,6 +10,106 @@
 
 
 
+<style>.ans>span:first-child{flex:none}.formula-line{display:inline-block;max-width:100%;min-width:0;overflow-x:auto;vertical-align:middle;padding:.14em .05em;line-height:normal;white-space:nowrap;box-sizing:border-box}.course-math{font-size:1.09em;font-weight:400}.ans .formula-line{max-width:calc(100% - 48px)}#card,#written article,#items article{min-width:0}@media print{.formula-line{overflow:visible;max-width:none}.course-math{font-size:1em}#paper .choices{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><script>
+function formatCourseMath(root){
+ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const row=s=>'<mrow>'+s+'</mrow>', op=s=>'<mo>'+esc(s)+'</mo>'
+ const sup='⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ˣⁿᵀᵃᵉᵘᵗᵇᵏᴴ',sub='₀₁₂₃₄₅₆₇₈₉₊₋₍₎ₓₙᵢⱼₐₖ₌ₛₜₘ'
+ const normal=(v,low)=>Array.from(v,c=>(low?'0123456789+−()xnijak=stm':'0123456789+−()xnTaeutbkH')[(low?sub:sup).indexOf(c)]||c).join('')
+ function expr(src){
+ const a=src.match(/(?:arc)?(?:sin|cos|tan|cot|sec|csc)|lim|ln|log|det|diag|rank|tr|exp|max|min|[0-9]+(?:\.[0-9]+)?|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ˣⁿᵀᵃᵉᵘᵗᵇᵏᴴ]+(?:·[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?|[₀₁₂₃₄₅₆₇₈₉₊₋₍₎ₓₙᵢⱼₐₖ₌ₛₜₘ]+|[′″‴]+|[^\s]/gu)||[]
+ let i=0
+ function group(){
+ let start=i,open=a[i++],close={'(':')','[':']','{':'}'}[open],depth=1
+ while(i<a.length){let c=a[i++];if(c===open)depth++;if(c===close&&!--depth)return a.slice(start+1,i-1).join('')}
+ i=start;return null
+ }
+ function power(){
+ if(['(','{'].includes(a[i])){let g=group();if(g!==null)return expr(g)}
+ let sign=['−','-','+'].includes(a[i])?a[i++]:''
+ return expr(sign+(a[i++]||''))
+ }
+ function atom(){
+ let t=a[i],h='',kind='val'
+ if(!t)return {h:'',kind:'op'}
+ if(['(','[','{'].includes(t)){
+ let g=group()
+ if(g!==null){
+ if(t==='['&&/^\[[^\]]+\](,\[[^\]]+\])+$/.test(g)){
+ let rows=g.slice(1,-1).split('],[')
+ h=op('[')+'<mtable columnspacing=".68em" rowspacing=".22em">'+rows.map(r=>'<mtr>'+r.split(/,(?![^()]*\))/).map(v=>'<mtd>'+expr(v)+'</mtd>').join('')+'</mtr>').join('')+'</mtable>'+op(']')
+ }else h=op(t)+expr(g)+op({'(':')','[':']','{':'}'}[t])
+ h=row(h)
+ }}
+ if(!h){
+ i++
+ if((t==='|'||t==='‖')&&a.indexOf(t,i)>i){
+ let end=a.indexOf(t,i);h=row(op(t)+expr(a.slice(i,end).join(''))+op(t));i=end+1
+ }else if(t==='√'&&i<a.length){
+ let g=a[i]==='('?group():null
+ h='<msqrt>'+(g===null?atom().h:expr(g))+'</msqrt>'
+ }else if(t==='lim'&&a[i]==='('&&a.slice(i,i+10).join('').split(')')[0].includes('→')){
+ let g=group();h=g===null?'<mi>lim</mi>':'<munder><mi mathvariant="normal">lim</mi>'+row(expr(g))+'</munder>';kind='op'
+ }else if(/^\d/.test(t))h='<mn>'+t+'</mn>'
+ else if(/^[a-zA-Zα-ωΑ-Ω]/.test(t)){h='<mi>'+t+'</mi>';if(t.length>1)kind='fn'}
+ else if(t==='∞')h='<mi>∞</mi>'
+ else {h=op(t==='-'?'−':t);kind='op'}
+ }
+ if(t==='lim')kind='op'
+ if(t==='Σ')h=op('∑')
+ if(t==='*'&&i>1&&/^[A-Z)]$/.test(a[i-2]))kind='val'
+ if(t==='∫'||t==='∑'||t==='Σ')kind='op'
+ let low='',high=''
+ if(a[i]&&sub.includes(a[i][0])){low=normal(a[i++],true);if(low==='−'&&a[i]==='π')low+=a[i++];low=expr(low)}
+ else if(a[i]==='_'&&a[i+1]){i++;low=power()}
+ if(a[i]==='^'&&a[i+1]){i++;high=power()}
+ else if(a[i]&&sup.includes(a[i][0])){let v=normal(a[i++],false).replace('·','.');if(v==='+'&&a[i]==='∞')v+=a[i++];high=expr(v)}
+ else if(a[i]&&/^[′″‴]/.test(a[i]))high=op(a[i++])
+ if(high&&a[i]&&sup.includes(a[i][0]))high+=expr(normal(a[i++],false))
+ if(low||high){
+ let tag=low&&high?'msubsup':low?'msub':'msup'
+ h='<'+tag+'>'+h+(low?row(low):'')+(high?row(high):'')+'</'+tag+'>'
+ }
+ return {kind,h}
+ }
+ let out=[]
+ while(i<a.length){
+ if(a[i]==='/'&&out.length&&out.at(-1).kind!=='op'&&a[i+1]){
+ i++;let top=out.pop().h
+ while(out.length&&out.at(-1).kind!=='op')top=out.pop().h+top
+ let derivative=a[i]==='d'&&/^[a-zA-Zθ]$/.test(a[i+1]||'')
+ let neg=a[i]==='−'||a[i]==='-',ray=a.slice(i,i+3).join('')==='xᵀx'
+ if(neg)i++
+ let bot=atom()
+ if(neg)bot.h=op('−')+bot.h
+ if(ray)bot.h+=atom().h
+ if((derivative||bot.kind==='fn')&&i<a.length)bot.h+=atom().h
+ out.push({kind:'val',h:'<mfrac>'+row(top)+row(bot.h)+'</mfrac>'})
+ }else out.push(atom())
+ }
+ return out.map(x=>x.h).join('')
+ }
+ function render(s){
+ return s.replaceAll('⁰·²','^{0.2}').replaceAll('λₘₐₓ','λ_{max}').split(/([a-zA-Z0-9α-ωΑ-Ω⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ˣⁿᵀᵃᵉᵘᵗᵇᵏᴴ₀₁₂₃₄₅₆₇₈₉₊₋₍₎ₓₙᵢⱼₐₖ₌ₛₜₘ′″‴∫∑∞√∈∉∪∩∅→⇒⇔±−+×÷·≤≥≠≈∼∝∥‖|⊥∂∇∏…!~*^_=/()[\]{}.,: \-<>]+)/gu).map(chunk=>{
+ let v=chunk.trim().replace(/^[A-D]\.\s+|^\d+\.\s+|^\.[ ]+/,'').replace(/^[: ]+/,'')
+ if(!v||/^[.,:! ]+$/.test(v)||/^[A-Za-z]{4,}$/.test(v)||!/[a-zA-Z0-9α-ωΑ-Ω∫∞√]/.test(v))return esc(chunk)
+ return esc(chunk.slice(0,chunk.indexOf(v)))+('<span class="formula-line">'+'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="course-math"><mstyle displaystyle="true">'+expr(v)+'</mstyle></math></span>')+esc(chunk.slice(chunk.indexOf(v)+v.length))
+ }).join("")
+ }
+ if(typeof root==='string')return render(root)
+ const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[]
+ while(walk.nextNode())if(!walk.currentNode.parentElement.closest('math,textarea,summary,small,.db,button:not(.ans),.ans>span,.formula-line'))nodes.push(walk.currentNode)
+ for(const node of nodes){
+ const source=node.data
+ if(!source.trim())continue
+ const html=render(source)
+ if(!html.includes('<math'))continue
+ const tpl=document.createElement('template')
+ tpl.innerHTML=html
+ node.replaceWith(tpl.content)
+ }
+}
+</script>
 <header><i>∫</i><b>高数刷题器</b><em></em><a href="/">CUC 首页</a><a href="/xiandai/">线代 ↗</a></header><div id="launch"><a href="#exam">模拟考试 · 生成打印卷</a></div><nav id="tabs"><a href="#choice">选择题 · 360</a><a href="#written">主观题 · 24</a></nav><div id="written"><b>解答题自测</b><p>共 24 题：每章 4 题（2 道基础 + 1 道中档 + 1 道困难），按章节排列并标注难度星级。写完草稿后展开解析，记录仅保存在当前浏览器。</p><article data-ch="1" data-diff="1" data-draft="0"><small>第 1 题 · 第 1 章 · <span class="db d1">★☆☆　简单</span></small><h2>求 x→0 时 (e²ˣ−1−2x)/x² 的极限，写出推导。</h2><textarea rows="3" aria-label="第 1 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>由 e²ˣ=1+2x+2x²+o(x²)，相消后极限为 2。</p></details></article><article data-ch="1" data-diff="1" data-draft="1"><small>第 2 题 · 第 1 章 · <span class="db d1">★☆☆　简单</span></small><h2>求 x→+∞ 时 [√(x²+4x)−x] 的极限，并解释不能直接相减的原因。</h2><textarea rows="3" aria-label="第 2 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>两项均趋于正无穷。分子有理化得 4/(√(1+4/x)+1)，极限为 2。</p></details></article><article data-ch="1" data-diff="2" data-draft="w0"><small>第 3 题 · 第 1 章 · <span class="db d2">★★☆　中档</span></small><h2>求极限 lim(x→0) [ e^x·sin x − x(1+x) ] / x³。</h2><textarea rows="4" aria-label="第 3 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>方法一（泰勒展开，推荐）：e^x = 1+x+x²/2+x³/6+o(x³)，sin x = x−x³/6+o(x³)。相乘得 e^x·sin x = x+x²+(−1/6+1/2)x³+o(x³) = x+x²+x³/3+o(x³)。减去 x+x² 后分子等价于 x³/3，故极限为 1/3。<br>方法二（洛必达法则）：原式为 0/0 型，记 f(x)=e^x·sin x−x−x²，则 f(0)=f′(0)=f″(0)=0，而 f‴(x) 在 x=0 处取值连续可算：f′(x)=e^x(sin x+cos x)−1−2x，f″(x)=2e^x·cos x−2，f‴(0)=2。由洛必达法则 lim f(x)/x³ = lim f′(x)/(3x²) = lim f″(x)/(6x) = lim f‴(x)/6 = 2/6 = 1/3。</p></details></article><article data-ch="1" data-diff="3" data-draft="w1"><small>第 4 题 · 第 1 章 · <span class="db d3">★★★　困难</span></small><h2>求极限 lim(x→0) [ (1+x)^(1/x) − e ] / x。</h2><textarea rows="4" aria-label="第 4 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>注意是幂指函数与常数 e 的差（0/0 型，不能用等价无穷小直接替换 (1+x)^(1/x) 为 e）。<br>① 提取 e：原式 = e·lim [ e^{ln(1+x)/x − 1} − 1 ] / x。<br>② 设 u = ln(1+x)/x − 1，当 x→0 时 u→0，故 e^u − 1 ~ u，原式 = e·lim [ ln(1+x)/x − 1 ] / x = e·lim [ln(1+x) − x]/x²。<br>③ 用泰勒公式 ln(1+x) = x − x²/2 + o(x²)，得极限 = e·(−1/2) = −e/2。</p></details></article><article data-ch="2" data-diff="1" data-draft="2"><small>第 5 题 · 第 2 章 · <span class="db d1">★☆☆　简单</span></small><h2>求曲线 x²+xy+y²=3 在 (1,1) 处的切线与法线。</h2><textarea rows="3" aria-label="第 3 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>隐式求导得 y′=−(2x+y)/(x+2y)，在该点斜率为 −1。切线 x+y=2，法线 y=x。</p></details></article><article data-ch="2" data-diff="1" data-draft="3"><small>第 6 题 · 第 2 章 · <span class="db d1">★☆☆　简单</span></small><h2>求函数 y=x²eˣ 的 n 阶导数，n≥2。</h2><textarea rows="3" aria-label="第 4 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>用莱布尼茨公式，x² 只需保留 0、1、2 阶导数。结果是 eˣ[x²+2nx+n(n−1)]。</p></details></article><article data-ch="2" data-diff="2" data-draft="w2"><small>第 7 题 · 第 2 章 · <span class="db d2">★★☆　中档</span></small><h2>设函数 y=y(x) 由方程 xe^y + y − 2x = 1 确定，求 y′(0) 与 y″(0)。</h2><textarea rows="4" aria-label="第 7 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>① 令 x=0 代入方程得 y(0)−1=0，故 y(0)=1。<br>② 两边对 x 求导：e^y + xe^y·y′ + y′ − 2 = 0。代入 x=0, y=1 得 e + y′(0) − 2 = 0，解得 y′(0) = 2 − e。<br>③ 再对 x 求导：e^y·y′ + (e^y + xe^y·y′)y′ + xe^y·y″ + y″ = 0，整理得 e^y(2y′ + xy′²) + (1 + xe^y)y″ = 0。代入 x=0, y=1, y′=2−e 得 2e(2−e) + y″(0) = 0，解得 y″(0) = 2e² − 4e。</p></details></article><article data-ch="2" data-diff="3" data-draft="w3"><small>第 8 题 · 第 2 章 · <span class="db d3">★★★　困难</span></small><h2>设函数 f(x) 在 (0, +∞) 内满足 f(xy) = f(x) + f(y)（对任意 x,y&gt;0），且 f 在 x=1 处可导、f′(1)=2。证明 f 在 (0, +∞) 内处处可导，并求 f(x) 的解析式。</h2><textarea rows="4" aria-label="第 8 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>① 先求 f(1)：令 x=y=1，得 f(1)=2f(1)，故 f(1)=0。<br>② 证可导：任取 x&gt;0 与增量 h（使 x+h&gt;0），则 f(x+h) − f(x) = f(x(1+h/x)) − f(x) = f(1+h/x)。于是差商 [f(x+h)−f(x)]/h = f(1+h/x)/h = [f(1+h/x) − f(1)]/(h/x) · (1/x)。令 h→0，此时 Δu=h/x→0，利用 f 在 1 处可导且 f(1)=0，上式趋于 f′(1)·(1/x) = 2/x。故 f 在任意 x&gt;0 处可导，且 f′(x)=2/x。<br>③ 积分：f(x) = ∫(2/x)dx = 2ln x + C。由 f(1)=0 得 C=0，所以 f(x)=2ln x。检验：2ln(xy)=2ln x+2ln y，符合原方程。</p></details></article><article data-ch="3" data-diff="1" data-draft="4"><small>第 9 题 · 第 3 章 · <span class="db d1">★☆☆　简单</span></small><h2>求 f(x)=x³−3x²−9x 在 [−2,4] 的最大值和最小值。</h2><textarea rows="3" aria-label="第 5 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>f′=3(x+1)(x−3)。依次代入 −2、−1、3、4 得 −2、5、−27、−20。最大值 5，最小值 −27。</p></details></article><article data-ch="3" data-diff="1" data-draft="5"><small>第 10 题 · 第 3 章 · <span class="db d1">★☆☆　简单</span></small><h2>用拉格朗日中值定理证明 x>0 时 x/(1+x)＜ln(1+x)＜x。</h2><textarea rows="3" aria-label="第 6 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>在 [0,x] 对 ln(1+t) 用中值定理，存在 0＜ξ＜x 使 ln(1+x)=x/(1+ξ)，比较分母即可。</p></details></article><article data-ch="3" data-diff="2" data-draft="w4"><small>第 11 题 · 第 3 章 · <span class="db d2">★★☆　中档</span></small><h2>讨论函数 f(x) = x²e^(−x) 的单调区间、极值，以及曲线的凹凸区间和拐点。</h2><textarea rows="4" aria-label="第 11 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>① 求一阶导：f′(x)=(2x−x²)e^(−x)=x(2−x)e^(−x)，驻点为 x=0 与 x=2。<br>单调递增区间：(0, 2)；单调递减区间：(−∞, 0) 与 (2, +∞)。极小值为 f(0)=0，极大值为 f(2)=4/e²。<br>② 求二阶导：f″(x)=(x²−4x+2)e^(−x)。令 f″(x)=0 得 x₁=2−√2，x₂=2+√2。由于 e^(−x)&gt;0，抛物线 x²−4x+2 在两根之间小于 0、两侧大于 0。<br>凹区间（f″&gt;0）：(−∞, 2−√2) 和 (2+√2, +∞)；凸区间（f″&lt;0）：(2−√2, 2+√2)。<br>拐点横坐标两侧 f″ 变号，故有两个拐点，坐标为 (2−√2, (6−4√2)e^(√2−2)) 与 (2+√2, (6+4√2)e^(−√2−2))。</p></details></article><article data-ch="3" data-diff="3" data-draft="w5"><small>第 12 题 · 第 3 章 · <span class="db d3">★★★　困难</span></small><h2>证明：当 0 &lt; x &lt; π/2 时，tan x &gt; x + x³/3。</h2><textarea rows="4" aria-label="第 12 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>① 构造辅助函数 g(x) = tan x − x − x³/3，显然 g(0)=0，且 g 在 [0, π/2) 连续。<br>② 求导：g′(x) = sec²x − 1 − x² = tan²x − x² = (tan x − x)(tan x + x)。<br>③ 先用基本不等式（可用 f(x)=tan x−x 的导数 sec²x−1&gt;0 或凸性说明）：当 0&lt;x&lt;π/2 时 tan x &gt; x &gt; 0。<br>④ 因此 tan x − x &gt; 0 且 tan x + x &gt; 0，两者乘积即 g′(x) &gt; 0。故 g 在 [0, π/2) 上严格单调递增，从而对任意 0&lt;x&lt;π/2 有 g(x) &gt; g(0)=0，即 tan x &gt; x + x³/3。</p></details></article><article data-ch="4" data-diff="1" data-draft="6"><small>第 13 题 · 第 4 章 · <span class="db d1">★☆☆　简单</span></small><h2>求 ∫x²eˣ dx 并求导检验。</h2><textarea rows="3" aria-label="第 7 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>连续分部积分两次，得 eˣ(x²−2x+2)+C。求导得 eˣ[(x²−2x+2)+(2x−2)]=x²eˣ。</p></details></article><article data-ch="4" data-diff="1" data-draft="7"><small>第 14 题 · 第 4 章 · <span class="db d1">★☆☆　简单</span></small><h2>求 ∫x³/(1+x²) dx。</h2><textarea rows="3" aria-label="第 8 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>拆为 x−x/(1+x²)，积分得 x²/2−ln(1+x²)/2+C。</p></details></article><article data-ch="4" data-diff="2" data-draft="w6"><small>第 15 题 · 第 4 章 · <span class="db d2">★★☆　中档</span></small><h2>计算不定积分 ∫ x·cos²x dx。</h2><textarea rows="4" aria-label="第 15 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>① 先用降幂公式 cos²x = (1+cos 2x)/2：原式 = ∫(x/2)dx + (1/2)∫x·cos 2x dx。<br>② 对第二部分分部积分：∫x·cos 2x dx = (x/2)sin 2x − (1/2)∫sin 2x dx = (x/2)sin 2x + (1/4)cos 2x。<br>③ 合并得原函数 F(x) = x²/4 + (x/4)sin 2x + (1/8)cos 2x + C。</p></details></article><article data-ch="4" data-diff="3" data-draft="w7"><small>第 16 题 · 第 4 章 · <span class="db d3">★★★　困难</span></small><h2>计算不定积分 ∫ dx/[x²·√(x²−1)]（设 x&gt;1）。</h2><textarea rows="4" aria-label="第 16 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>方法一（倒代换，最快）：令 u = 1/x，则 x=1/u，dx = −du/u²。分母 x²√(x²−1) = (1/u²)·√(1−u²)/u = √(1−u²)/u³（x&gt;1 故 u&gt;0，根号去绝对值直接取正）。<br>于是原式 = ∫ [(−du/u²) / (√(1−u²)/u³)] = −∫ u/√(1−u²) du = ∫ d(√(1−u²)) = √(1−u²) + C。<br>回代 u=1/x 得 √(1−1/x²) = √(x²−1)/x，故答案为 √(x²−1)/x + C。<br>方法二（三角换元 x=sec t，t∈(0,π/2)）：dx=sec t tan t dt，分母 x²√(x²−1)=sec²t·tan t，原式=∫cos t dt = sin t + C = √(x²−1)/x + C。</p></details></article><article data-ch="5" data-diff="1" data-draft="8"><small>第 17 题 · 第 5 章 · <span class="db d1">★☆☆　简单</span></small><h2>求 ∫₀^π x sin x dx。</h2><textarea rows="3" aria-label="第 9 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>分部积分为 [−x cos x]₀^π+∫₀^π cos x dx，结果为 π。</p></details></article><article data-ch="5" data-diff="1" data-draft="9"><small>第 18 题 · 第 5 章 · <span class="db d1">★☆☆　简单</span></small><h2>讨论反常积分 ∫₁⁺∞ x^(−p) dx 的敛散性，收敛时求值。</h2><textarea rows="3" aria-label="第 10 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>p=1 时为对数发散。p≠1 时上限取 R，结果 (R^(1−p)−1)/(1−p)。仅 p>1 时收敛到 1/(p−1)。</p></details></article><article data-ch="5" data-diff="2" data-draft="w8"><small>第 19 题 · 第 5 章 · <span class="db d2">★★☆　中档</span></small><h2>设连续函数 f(x) 满足 f(x) = x² − ∫₀¹ f(t) dt，求 f(x) 的表达式。</h2><textarea rows="4" aria-label="第 19 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>① 关键观察：定积分 ∫₀¹ f(t)dt 是一个常数！记该常数为 A，则 f(x) = x² − A。<br>② 对等式两边在 [0,1] 上积分：∫₀¹ f(x)dx = ∫₀¹ (x² − A) dx。左边即为 A，右边 = 1/3 − A。<br>③ 解方程 A = 1/3 − A，得 2A = 1/3，A = 1/6。<br>④ 代回得 f(x) = x² − 1/6。检验：∫₀¹(x²−1/6)dx = 1/3 − 1/6 = 1/6，代入原式右边 x²−1/6=f(x)，成立。</p></details></article><article data-ch="5" data-diff="3" data-draft="w9"><small>第 20 题 · 第 5 章 · <span class="db d3">★★★　困难</span></small><h2>（1）证明：对任意连续函数 f，有 ∫₀^π x·f(sin x) dx = (π/2)·∫₀^π f(sin x) dx；<br>（2）利用上述结论计算定积分 ∫₀^π x·sin x/(1+cos²x) dx。</h2><textarea rows="4" aria-label="第 20 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>（1）证明：记 I=∫₀^π x·f(sin x)dx，作区间再现换元 x = π − u，则 dx=−du，且 sin(π−u)=sin u。<br>I = ∫₀^π (π−u)·f(sin u)du = π∫₀^π f(sin u)du − I。移项得 2I = π∫₀^π f(sin u)du，故 I = (π/2)∫₀^π f(sin x)dx。<br>（2）注意 cos²x = 1−sin²x，所以 sin x/(1+cos²x) = sin x/(2−sin²x) 可以写成 f(sin x) 的形式，可直接套用公式：<br>原式 = (π/2)∫₀^π sin x/(1+cos²x) dx。令 u=cos x，du=−sin x dx，积分变为 (π/2)∫₋₁¹ du/(1+u²) = (π/2)[arctan u]₋₁¹ = (π/2)·(π/4 − (−π/4)) = (π/2)·(π/2) = π²/4。</p></details></article><article data-ch="6" data-diff="1" data-draft="10"><small>第 21 题 · 第 6 章 · <span class="db d1">★☆☆　简单</span></small><h2>求 y=2x 和 y=x² 所围图形面积，并求绕 x 轴旋转体积。</h2><textarea rows="3" aria-label="第 11 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>交点横坐标为 0、2。积分 2x−x² 得 4/3。体积为 π∫₀²(4x²−x⁴)dx=64π/15。</p></details></article><article data-ch="6" data-diff="1" data-draft="11"><small>第 22 题 · 第 6 章 · <span class="db d1">★☆☆　简单</span></small><h2>求 y=4−x² 与 x 轴围成区域绕 y 轴旋转的体积。</h2><textarea rows="3" aria-label="第 12 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>以 y 为变量，半径为 √(4−y)，体积为 π∫₀⁴(4−y)dy=8π。若用柱壳只取右半边，避免重复。</p></details></article><article data-ch="6" data-diff="2" data-draft="w10"><small>第 23 题 · 第 6 章 · <span class="db d2">★★☆　中档</span></small><h2>由曲线 y=e^x、x 轴、y 轴以及直线 x=1 围成的平面区域分别绕 x 轴和 y 轴旋转一周，求所得两个旋转体的体积 Vₓ 和 V_y。</h2><textarea rows="4" aria-label="第 23 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>① 绕 x 轴旋转（圆盘法）：Vₓ = π∫₀¹(e^x)²dx = π∫₀¹e^(2x)dx = (π/2)(e²−1) = π(e²−1)/2。<br>② 绕 y 轴旋转（柱壳法，半径为 x、高为 e^x）：V_y = 2π∫₀¹x·e^x dx = 2π[(x−1)e^x]₀¹ = 2π[0 − (−1)] = 2π。<br>小结：绕 x 轴注意平方变 e^(2x)；绕 y 轴柱壳法最简单。</p></details></article><article data-ch="6" data-diff="3" data-draft="w11"><small>第 24 题 · 第 6 章 · <span class="db d3">★★★　困难</span></small><h2>求摆线一拱 x = t − sin t，y = 1 − cos t（0≤t≤2π）与 x 轴围成的图形面积，以及该图形绕 x 轴旋转一周所得旋转体的体积。</h2><textarea rows="4" aria-label="第 24 题作答"></textarea><details><summary>查看参考答案与步骤</summary><p>注意摆线参数方程中 dx = x′(t)dt = (1−cos t)dt，且当 t 从 0 变到 2π 时 x 从 0 单调增至 2π，y≥0。<br>① 面积：S = ∫₀^{2π} y(t)·x′(t) dt = ∫₀^{2π}(1−cos t)² dt = ∫₀^{2π}(1 − 2cos t + cos²t)dt。其中 ∫cos t=0，∫₀^{2π}cos²t dt=π，故 S = 2π + π = 3π。<br>② 绕 x 轴体积：V = π∫₀^{2π} y(t)²·x′(t) dt = π∫₀^{2π}(1−cos t)³ dt。展开 (1−cos t)³ = 1 − 3cos t + 3cos²t − cos³t，奇数次余弦在整周期 [0,2π] 上积分为 0，∫cos²t=π，故 V = π(2π + 3π) = 5π²。</p></details></article></div>
 <section><small>CALCULUS　 /　期末专项</small><h1>函数与极限 → 定积分的应用</h1><div id="stats"></div><progress id="bar"></progress><svg viewBox="0 0 400 180" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-width="1.8" d="M0 120 C125 80 185 330 405 -70"/><path stroke-width="1.8" d="M0 124 C125 72 185 325 405 -62"/><path stroke-width="1.8" d="M0 128 C125 64 185 320 405 -54"/><path stroke-width="1.8" d="M0 132 C125 56 185 315 405 -46"/><path stroke-width="1.8" d="M0 136 C125 48 185 310 405 -38"/><path stroke-width="1.8" d="M0 140 C125 40 185 305 405 -30"/><path stroke-width="1.8" d="M0 144 C125 32 185 300 405 -22"/><path stroke-width="1.8" d="M0 148 C125 24 185 295 405 -14"/><path stroke-width="1.8" d="M0 152 C125 16 185 290 405 -6"/><path stroke-width="1.8" d="M0 156 C125 8 185 285 405 2"/><path stroke-width="1.8" d="M0 160 C125 0 185 280 405 10"/><path stroke-width="1.8" d="M0 164 C125 -8 185 275 405 18"/><path stroke-width="1.8" d="M0 168 C125 -16 185 270 405 26"/><path stroke-width="1.8" d="M0 172 C125 -24 185 265 405 34"/><path stroke-width="1.8" d="M0 176 C125 -32 185 260 405 42"/><path stroke-width="1.8" d="M0 180 C125 -40 185 255 405 50"/><path stroke-width="1.8" d="M0 184 C125 -48 185 250 405 58"/><path stroke-width="1.8" d="M0 188 C125 -56 185 245 405 66"/></svg></section>
 
@@ -89,11 +189,12 @@ if(o.q==="求极限：<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display
 else heading.textContent=o.q
 
 
+formatCourseMath(c.querySelector('h2'))
 function star(){ $('star').textContent=state.star[o.id]?'★ 已收藏':'☆ 收藏'}
 
 star();$('star').onclick=()=>{state.star[o.id]=!state.star[o.id];star();save()}
 
-o.opts.forEach((s,k)=>{let b=button('answers','',()=>grade(k),'ans');b.innerHTML='<span>'+'ABCD'[k]+'</span>';b.append(s)})
+o.opts.forEach((s,k)=>{let b=button('answers','',()=>grade(k),'ans');b.innerHTML='<span>'+'ABCD'[k]+'</span>';b.append(s);formatCourseMath(b)})
 
 button('foot','上一题',()=>go(j-1)).disabled=!j
 
@@ -109,7 +210,7 @@ answered=true;let o=list[at],right=o.ans===k;state.log[o.id]=right;save()
 
 Array.from($('answers').children).forEach((b,n)=>{b.disabled=true;if(n===o.ans)b.classList.add('ok');else if(n===k)b.classList.add('bad')})
 
-let t=$('note');t.hidden=false;t.className=right?'ok':'bad';t.textContent=(right?'正确！':'正确答案为 '+'ABCD'[o.ans]+'。 ')+o.why;
+let t=$('note');t.hidden=false;t.className=right?'ok':'bad';t.textContent=(right?'正确！':'正确答案为 '+'ABCD'[o.ans]+'。 ')+o.why;formatCourseMath(t);
 if(!right){
  state.annotations=state.annotations||{};
  const a=state.annotations[o.id]||{kind:'',note:''};
@@ -182,6 +283,7 @@ const title=document.title.split(' ·')[0],K=key+'-mock4',box=$('exam'),letters=
 const DL=['','简单','中档','困难'],DS=['','★☆☆','★★☆','★★★'],DF=o=>+o.diff||2
 const MIXES=[['3:5:2','简单 30% · 中档 50% · 困难 20%'],['4:4:2','简单 40% · 中档 40% · 困难 20%'],['2:4:4','简单 20% · 中档 40% · 困难 40%（偏难）'],['5:3:2','简单 50% · 中档 30% · 困难 20%（偏易）']]
 const written=Array.from(document.querySelectorAll('#written article'),(a,i)=>({q:a.querySelector('h2').textContent,why:a.querySelector('details p').innerHTML,ch:+a.dataset.ch||Math.floor(i/4)+1,diff:+a.dataset.diff||1}))
+document.querySelectorAll('#written article h2,#written details p').forEach(formatCourseMath)
 let e=null
 try{e=JSON.parse(localStorage.getItem(K))}catch{}
 function persist(){try{localStorage.setItem(K,JSON.stringify(e))}catch{if($('mem'))$('mem').textContent='本次作答无法保存，请勿刷新'}}
@@ -226,12 +328,13 @@ if(e?.stage!=='run')return
 let left=Math.ceil((e.end-Date.now())/1000)
 if(left<=0)return finish()
 if($('clock'))$('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' · 已答 '+(Object.keys(e.a).length+Object.values(e.draft).filter(x=>x.trim()).length)+'/'+(e.p.length+e.w.length)}
+function fitMath(area){area.style.cssText='position:absolute;left:-10000px;display:block;width:168mm;font:11pt serif';for(let el of area.querySelectorAll('.formula-line')){let w=el.closest('.choices')?290:605;if(w&&el.scrollWidth>w)el.style.fontSize=(.94*w/el.scrollWidth)+'em'}area.style.cssText=''}
 function printSheet(ans){
 let html='<h1>'+topLine()+(ans?' · 参考答案与解析':'')+'</h1><p>限时 '+e.t+' 分钟　满分 100 分　'+(ans?'':'姓名 __________　学号 __________')+'</p><p>难度分布：'+distOf(e.p.concat(e.w))+'（配比 '+mixOf(e.mix).replace(/:/g,' : ')+'）</p><h3>一、单项选择题（共 '+(e.w.length?70:100)+' 分）</h3>'
 e.p.forEach((o,i)=>{html+='<div><strong>'+(i+1)+'. '+DS[DF(o)]+' '+DL[DF(o)]+'　'+(ans?letters[o.order.indexOf(o.ans)]+'　'+o.q:o.q)+'</strong>'+(ans?'<p>'+o.why+'</p>':'<p class="choices">'+o.order.map((k,j)=>'<span>'+letters[j]+'. '+o.opts[k]+'</span>').join('')+'</p>')+'</div>'})
 if(e.w.length)html+='<h3>二、主观题（共 30 分）</h3>'
 e.w.forEach((o,i)=>html+='<div><strong>'+(i+1)+'. '+DS[DF(o)]+' '+DL[DF(o)]+'　'+o.q+'</strong>'+(ans?'<p>'+o.why+'</p>':'<p class="space"></p>')+'</div>')
-$('paper').innerHTML=html;document.body.classList.add('printing');window.print()}
+$('paper').innerHTML=html;document.querySelectorAll('#paper strong,#paper p:not(.choices),#paper .choices>span').forEach(formatCourseMath);document.body.classList.add('printing');fitMath($('paper'));window.print()}
 window.addEventListener('afterprint',()=>document.body.classList.remove('printing'))
 function render(){
 window.scrollTo(0,0)
@@ -253,6 +356,7 @@ if(done)a.insertAdjacentHTML('beforeend','<p class="why">'+(e.a[i]===o.ans?'正�
 e.w.forEach((o,i)=>{let a=document.createElement('article');$('items').append(a);a.innerHTML='<small>主观题 · 第 '+(i+1)+' 题 · '+badge(o)+'</small><h2>'+o.q+'</h2><textarea aria-label="主观题 '+(i+1)+'" placeholder="写下过程或在纸上作答"></textarea>'
 let t=a.querySelector('textarea');t.value=e.draft[i]||'';t.readOnly=done;t.oninput=()=>{if(Date.now()>=e.end)return finish();e.draft[i]=t.value;persist();tick()}
 if(done){a.insertAdjacentHTML('beforeend','<p class="why">'+o.why+'</p><label>自评得分率（0–100%） <input type="number" min="0" max="100" value="'+(e.marks[i]??'')+'"></label>');a.querySelector('input').oninput=ev=>{let t=ev.target;if(!t.value)delete e.marks[i];else e.marks[i]=+ (t.value=Math.min(100,Math.max(0,+t.value)));persist();score()}}})
+document.querySelectorAll('#items h2,#items .pick,#items .why').forEach(formatCourseMath)
 tick()}
 function route(){let active=location.hash==='#exam';document.body.classList.toggle('exam',active);if(active)render();else box.replaceChildren()}
 window.addEventListener('hashchange',route);setInterval(tick,1000);route();tick()
