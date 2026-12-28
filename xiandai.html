@@ -1,145 +1,168 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>线代刷题器 · CUC 期末刷题器</title>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>线代刷题器 · 主观题自测</title>
 <style>
-*{box-sizing:border-box}body{--a:#722953;--wash:#f9eaf4;--accent:#ffbf77;margin:0 auto;padding:0 4vw 44px;max-width:1200px;color:#19223a;background:#f6f7fb;font:15px/1.6 system-ui,"Microsoft YaHei"}header,nav,.row,footer,big{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:24px 0}a{text-decoration:none;color:var(--a);font-weight:600}b{font-size:21px;letter-spacing:-.5px}i{display:grid;place-items:center;background:var(--a);color:white;border-radius:13px;font:italic bold 29px Georgia;width:44px;height:44px}em{margin-left:auto;font-style:normal}section{border-radius:24px;padding:28px 34px;background:var(--a);color:white;position:relative;overflow:hidden;isolation:isolate}svg{position:absolute;right:0;top:0;height:100%;z-index:-1;color:var(--accent)}small{font:600 12px system-ui;letter-spacing:1px}h1{font-size:30px;margin:5px 0 12px}progress{width:min(60%,380px);height:7px;display:block;margin-top:15px;appearance:none;border:0}progress::-webkit-progress-bar{background:#ffffff38}progress::-webkit-progress-value{background:var(--accent)}main{display:grid;grid-template-columns:255px 1fr;gap:22px;margin-top:22px;align-items:start}aside,article{background:white;border:1px solid #e6e8f0;border-radius:20px;padding:20px}button,select{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;color:inherit;background:white;border:1px solid #dce0ed}aside button{width:100%;border:0;text-align:left;margin-top:4px;font-size:14px;padding:10px}button:hover:not(:disabled),.on{color:var(--a);background:var(--wash);border-color:var(--a)}button:disabled{cursor:default}nav{margin:0 0 16px;gap:7px}nav button{font-size:14px;padding:8px 12px}article{padding:28px}h2{font-size:21px;font-weight:600;overflow-wrap:anywhere}big{color:var(--a);font-size:14px;font-weight:bold}.ans{width:100%;display:flex;align-items:center;text-align:left;margin:10px 0;gap:14px;font-size:17px;overflow-wrap:anywhere}.ans span{background:#f2f4f8;min-width:32px;border-radius:9px;text-align:center;padding:4px;color:#54617c}.ok{background:#e5f8ef;color:#046b49;border-color:#42ad86}.bad{background:#fff0ef;color:#a82e2e;border-color:#de7878}summary{cursor:pointer}#note{padding:15px;border-radius:12px;margin-top:17px}footer{margin-top:24px}footer button:last-child{background:var(--a);color:white;padding-inline:23px}select{display:none;width:100%}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:5px;margin-top:12px}#grid button{padding:7px}details{margin-top:18px;color:#5c6880}p{color:#586582}button:disabled:not(.ans){opacity:.5}
-@media(max-width:790px){main{display:block}aside{display:none}select{display:block;margin-bottom:12px}section,article{padding:19px}svg{right:-90px;opacity:.4}header{gap:8px;font-size:13px}b{font-size:17px}h1{font-size:23px}h2{font-size:18px}nav button{padding:7px 9px}.ans{font-size:16px}i{width:35px;height:35px}footer{gap:5px}footer button{padding:9px}}
-#tabs{margin:0 0 16px}#tabs a{flex:1;text-align:center;border-radius:12px;background:white;padding:10px}#tabs .active{background:#722953;color:white}#written textarea{width:100%;box-sizing:border-box;font:16px/1.6 system-ui;padding:14px;border:1px solid #e4c9d9;border-radius:12px}#written article{margin:12px 0}#written summary{color:#722953;font-weight:bold}#written p{font-size:16px;line-height:1.9}body.w main,body.w section,body:not(.w) #written{display:none}</style>
-<header><i>λ</i><b>线代刷题器</b><em></em><a href="./">CUC 首页</a><a href="./gaoshu.html">高数 ↗</a></header><div id="launch"><a href="#exam">模拟考试 · 生成打印卷</a></div><nav id="tabs"><a href="#choice">选择题 · 160</a><a href="#written">主观题 · 10</a></nav><div id="written"><b>主观题自测</b><p>每章两题，写完再展开解析。草稿保存在当前浏览器。</p><article><small>第 1 题　/　行列式</small><h2>计算三阶行列式 D，三行分别为 (2,1,0)、(1,2,1)、(0,1,2)。再求以 D 的元素为基础，将每个元素乘以 3 后的行列式值。</h2><textarea aria-label="第 1 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>按第一行展开，D=2(4−1)−1×2=4。三行各提出 3，故新值为 3³×4=108。</p></details></article><article><small>第 2 题　/　行列式</small><h2>三阶矩阵的三行是 (1,1,1)、(1,t,2)、(1,2,t)。求其行列式并讨论何时不可逆。</h2><textarea aria-label="第 2 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>后两行分别减第一行，沿第一列展开，得 (t−1)²−1=t(t−2)。所以 t=0 或 2 时不可逆。</p></details></article><article><small>第 3 题　/　矩阵运算</small><h2>A=[[1,2],[2,5]]，B=[[1,0],[3,1]]，求解矩阵方程 AX=B。</h2><textarea aria-label="第 3 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>det A=5−4=1。A⁻¹=[[5,−2],[−2,1]]，左乘得 X=A⁻¹B=[[−1,−2],[1,1]]。代回可得 AX=B。</p></details></article><article><small>第 4 题　/　矩阵运算</small><h2>已知方阵 A 满足 A²=A。证明 I+2A 可逆，并求其逆矩阵。</h2><textarea aria-label="第 4 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>尝试用 I+kA 与其相乘，利用 A²=A，积为 I+(2+3k)A。取 k=−2/3 即得单位阵。因此逆为 I−(2/3)A。</p></details></article><article><small>第 5 题　/　线性方程组</small><h2>解方程组 x+y+z=2，2x+3y+4z=5，3x+4y+5z=7，写出通解。</h2><textarea aria-label="第 5 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>第三式为前两式之和。第二式减第一式的两倍得 y+2z=1，取 z=t 得 (x,y,z)=(1,1,0)+t(1,−2,1)，t 为任意实数。</p></details></article><article><small>第 6 题　/　线性方程组</small><h2>讨论 x+y+z=1，x+2y+3z=2，2x+3y+az=b 在什么条件下有唯一解、无解或无穷多解。</h2><textarea aria-label="第 6 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>第三式减前两式得 (a−4)z=b−3。前两式对 x,y 的系数行列式为 1。因此 a≠4 时唯一；a=4 且 b≠3 时无解；a=4 且 b=3 时有无穷多解。</p></details></article><article><small>第 7 题　/　向量组</small><h2>求向量组 a=(1,0,1)，b=(0,1,1)，c=(1,1,2)，d=(2,1,3) 的秩和一个极大无关组，并表示其余向量。</h2><textarea aria-label="第 7 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>a,b 的前两分量构成单位阵，故无关。c=a+b，d=2a+b，故秩为 2，一个极大无关组是 a,b。</p></details></article><article><small>第 8 题　/　向量组</small><h2>已知 α、β、γ 线性无关，证明 α+β、β+γ、γ+α 线性无关。</h2><textarea aria-label="第 8 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>令三向量的线性组合为零，系数依次为 x,y,z。按 α、β、γ 合并得 x+z=x+y=y+z=0。实数域上解得 x=y=z=0，故无关。</p></details></article><article><small>第 9 题　/　特征值与相似</small><h2>将实对称矩阵 A=[[3,1],[1,3]] 正交对角化，写出正交矩阵 P 和对角阵。</h2><textarea aria-label="第 9 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>特征方程 (3−λ)²−1=0，根为 4、2。依次取单位特征向量 (1,1)/√2、(1,−1)/√2 为 P 的两列，则 PᵀAP=diag(4,2)。</p></details></article><article><small>第 10 题　/　二次型</small><h2>用配方法化二次型 f=2x²+4xy+5y²−4yz+2z² 为标准形，判断正定性。</h2><textarea aria-label="第 10 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>配方得 2(x+y)²+3(y−2z/3)²+2z²/3。令 u=x+y，v=y−2z/3，w=z，变换行列式为 1。标准形为 2u²+3v²+(2/3)w²，系数全正，故正定。</p></details></article></div>
-<section><small>LINEAR ALGEBRA　 /　期末专项</small><h1>行列式 → 二次型</h1><div id="stats"></div><progress id="bar"></progress><svg viewBox="0 0 400 180" fill="none" stroke="currentColor" aria-hidden="true"><rect x="125" y="5" width="170" height="170" transform="rotate(0 210 90)" stroke-width="2"/><rect x="129" y="9" width="162" height="162" transform="rotate(5 210 90)" stroke-width="2"/><rect x="133" y="13" width="154" height="154" transform="rotate(10 210 90)" stroke-width="2"/><rect x="137" y="17" width="146" height="146" transform="rotate(15 210 90)" stroke-width="2"/><rect x="141" y="21" width="138" height="138" transform="rotate(20 210 90)" stroke-width="2"/><rect x="145" y="25" width="130" height="130" transform="rotate(25 210 90)" stroke-width="2"/><rect x="149" y="29" width="122" height="122" transform="rotate(30 210 90)" stroke-width="2"/><rect x="153" y="33" width="114" height="114" transform="rotate(35 210 90)" stroke-width="2"/><rect x="157" y="37" width="106" height="106" transform="rotate(40 210 90)" stroke-width="2"/><rect x="161" y="41" width="98" height="98" transform="rotate(45 210 90)" stroke-width="2"/><rect x="165" y="45" width="90" height="90" transform="rotate(50 210 90)" stroke-width="2"/><rect x="169" y="49" width="82" height="82" transform="rotate(55 210 90)" stroke-width="2"/><rect x="173" y="53" width="74" height="74" transform="rotate(60 210 90)" stroke-width="2"/><rect x="177" y="57" width="66" height="66" transform="rotate(65 210 90)" stroke-width="2"/><rect x="181" y="61" width="58" height="58" transform="rotate(70 210 90)" stroke-width="2"/><rect x="185" y="65" width="50" height="50" transform="rotate(75 210 90)" stroke-width="2"/><rect x="189" y="69" width="42" height="42" transform="rotate(80 210 90)" stroke-width="2"/><rect x="193" y="73" width="34" height="34" transform="rotate(85 210 90)" stroke-width="2"/></svg></section>
-<main><aside><p>章节目录</p><div id="chap"></div></aside><div><select id="sel" aria-label="选择章节"></select><nav id="modes"></nav><article id="card"></article><details><summary>答题卡 · 按题号跳转</summary><div id="grid"></div></details><p id="tip">原创单选题 · 按 1–4 作答，回车下一题 · 记录仅存于当前浏览器</p></div></main>
-<script>
-const data=[{"name":"行列式","q":[["三阶矩阵 A 满足 det A=−2，求 det(−2A)。","16","−16","4","−4","三行分别乘 −2，行列式乘 (−2)³，再乘原值 −2。"],["四阶行列式交换两行，再把第一列的 3 倍加到第二列。若原值为 5，新值为？","−5","5","−15","15","交换两行变号，列的倍加不改变行列式。"],["求行列式 det[[1,2,0],[0,3,1],[2,0,4]]。","16","8","12","−4","按首行展开为 1×12−2×(−2)=16。"],["A=[[1,2,3],[0,4,5],[1,0,6]]，元素 a₂₃ 的代数余子式为？","2","−2","6","−6","删去第二行第三列得到二阶行列式 −2，再乘 (−1)⁵。"],["三阶矩阵对角元为 a，其余元素均为 1。矩阵何时不可逆？","a=1 或 −2","a=−1 或 2","仅 a=1","仅 a=0","三列相加到第一列，提出 a+2，再作行差，得 (a+2)(a−1)²。"],["A 为四阶方阵，Aᵢⱼ 为代数余子式。Σⱼ a₁ⱼ A₃ⱼ 等于？","0","det A","1","−det A","相当于用第一行替换第三行后按第三行展开，出现两行相同。"],["排列 3,1,5,2,4 的逆序数是多少？","4","3","5","6","3 贡献 (3,1)、(3,2)，5 贡献 (5,2)、(5,4)。"],["四阶矩阵 A 的行列式为 3，其伴随矩阵的行列式为？","27","81","9","1/3","由 AA*=det(A)I 取行列式，得 det(A*)=3³。"]]},{"name":"矩阵及其运算","q":[["A 为 2×3 矩阵，B 为 3×4 矩阵，(AB)ᵀ 的大小是？","4×2","2×4","3×3","无法相乘","AB 为 2×4，转置后交换行列数。"],["A、B 均可逆，方程 AXB=C 的解为？","A⁻¹CB⁻¹","B⁻¹CA⁻¹","CA⁻¹B⁻¹","B⁻¹A⁻¹C","左乘 A⁻¹，右乘 B⁻¹。一般不能交换矩阵顺序。"],["A=[[2,1],[3,2]]，A⁻¹ 的第二行第一列元素为？","−3","3","−1","2","行列式为 1。逆矩阵为 [[2,−1],[−3,2]]。"],["A²−3A+2I=0，则 A⁻¹ 为？","(3I−A)/2","(A−3I)/2","3I−A","A−2I","整理得 A(3I−A)=2I，右边化成单位阵即可。"],["N 是二阶非零矩阵且 N²=0，求 (I+N)⁵。","I+5N","I+N","5I+N","I","二项式展开中，N 的二次及以上各项全为零。"],["A 为 3×5 矩阵且秩为 3，则哪项一定成立？","存在 B 使 AB=I₃","存在 B 使 BA=I₅","A 有双侧逆","A 的五列无关","A 行满秩，Ax=b 对任意三维 b 有解。依次取单位阵各列即可构造右逆。"],["A 为三阶可逆矩阵，det A=2，A* 是伴随矩阵，(A*)⁻¹ 为？","A/2","2A","2A⁻¹","A⁻¹/2","A*=2A⁻¹，两边取逆得到 A/2。"],["用初等矩阵 E 左乘 A，其中 E 由 I 的第二行加第一行的 2 倍得到。EA 相当于？","第二行加第一行的 2 倍","第二列加第一列的 2 倍","第一行加第二行的 2 倍","第一列加第二列的 2 倍","左乘实施行变换，右乘实施列变换。左乘时行操作与构造 E 相同。"]]},{"name":"矩阵的秩与线性方程组","q":[["A=[[1,2,3],[2,4,6],[1,1,1]]，秩为？","2","1","3","0","第二行是第一行的两倍，第一行和第三行不成比例。"],["A 为 4×7 矩阵，秩为 3。Ax=0 的基础解系含几个向量？","4","3","1","7","未知量数减去秩，即 7−3=4。"],["三元方程组的系数矩阵秩为 2，增广矩阵秩为 3，解的情况为？","无解","唯一解","无穷多解","只有零解","增广列带来新的主元，化简后出现 0=非零数 的矛盾行。"],["含 5 个未知量的非齐次系统满足 r(A)=r(A,b)=3，自由变量有几个？","2","3","5","0","两秩相等保证有解，5 个变量中有 3 个主元变量。"],["x+y=1，2x+ay=3，何时有唯一解？","a≠2","a=2","a≠3","a=3 时才有","系数行列式为 a−2，非零时唯一。a=2 时两式矛盾。"],["若 A 是 4×3，B 是 3×5，AB=0，r(A)=2，则 r(B) 最大为？","1","2","3","0","B 的列都属于 A 的零空间，该空间维数 3−2=1，取一个非零解即可达到上界。"],["α、β 都满足 Ax=b，b≠0。下列哪项也是该方程的解？","3α−2β","α−β","α+β","2α−β/2","将 A 乘进去，组合系数和为 1 才能得到 b。"],["五阶矩阵 A 的秩为 4，则伴随矩阵的秩为？","1","4","0","5","存在非零四阶子式，所以伴随矩阵非零。其列均为 Ax=0 的解，解空间只有一维。"]]},{"name":"向量组的线性相关性","q":[["向量 (1,0,1)、(0,1,1)、(1,1,2) 的秩为？","2","1","3","0","第三个向量等于前两个之和，前两个不成比例。"],["α、β 线性无关。α+2β 与 3α+kβ 何时线性相关？","k=6","k=3","k=−6","k=2","比较系数，第二个向量必须为第一个的 3 倍，所以 k=6。"],["四个三维列向量组成的向量组一定怎样？","线性相关","线性无关","秩为 3","含零向量","向量个数超过所在空间维数，必相关，但秩不一定达到 3。"],["向量组含 6 个向量，秩为 4。任一极大线性无关组有几个向量？","4","2","6","不确定","极大无关组中的向量个数就是向量组的秩。"],["α=(1,2,0)，β=(0,1,1)，γ=(2,3,−1)，求 γ 的表示。","2α−β","α+2β","2α+β","α−β","第一分量确定 α 的系数是 2，第三分量确定 β 的系数是 −1，再核对第二分量。"],["α₁、α₂、α₃ 线性无关，α₄=α₁+α₂。哪一组线性无关？","α₁、α₃、α₄","α₁、α₂、α₄","α₁、α₂、α₃、α₄","α₁、2α₁、α₃","用 α₄−α₁ 可还原 α₂，第一组能还原三个独立向量。"],["两个同维向量组等价，必然有哪项？","能互相线性表示","向量个数相同","分别都无关","对应向量相等","等价指两组可相互表示，张成相同的子空间，允许含不同数量的冗余向量。"],["在基 (1,1)、(1,−1) 下，向量 (4,2) 的坐标是？","(3,1)","(1,3)","(4,2)","(2,4)","设系数 a,b，联立 a+b=4 和 a−b=2，解得 a=3，b=1。"]]},{"name":"相似矩阵及二次型","q":[["上三角矩阵 [[2,1,0],[0,−1,4],[0,0,3]] 的特征值为？","2、−1、3","2、1、3","2、4、3","1、−1、4","三角矩阵的特征多项式由对角线上的因子相乘得到。"],["Aα=−2α，α≠0，则 (A²+3A+I)α 为？","−α","−3α","11α","α","把特征值代入多项式，4−6+1=−1。"],["A 的特征值为 1、2、−3，则 det(A+2I) 为？","−12","−6","12","0","全部特征值加 2，再相乘得 3×4×(−1)。"],["三阶实矩阵特征值为 1、1、3，且 r(A−I)=2。能否相似对角化？","不能","一定能","取决于行列式","只要可逆就能","λ=1 只有 3−2=1 个独立特征向量，小于代数重数 2。"],["实对称矩阵属于不同特征值的两个特征向量必定怎样？","正交","平行","长度相等","都是单位向量","由 αᵀAβ=(Aα)ᵀβ 得 (λ−μ)αᵀβ=0，不同特征值迫使内积为零。"],["二次型 2x²−6xy+5y² 的对称矩阵中 a₁₂ 为？","−3","−6","3","−1","交叉项为 2a₁₂xy，所以系数 −6 需除以 2。"],["二次型 2x²+4xy+ay² 正定的条件为？","a>2","a≥2","a>4","a>0","两个顺序主子式为 2 和 2a−4，必须均严格为正。"],["二次型 (x+y)²−4z² 的正、负惯性指数依次为？","(1,1)","(2,1)","(1,2)","(2,0)","取 u=x+y，v=x−y，w=z。可逆变换后为 u²−4w²，另有一个零平方项。"]]}], key='cuc-v2-gaoshu', $=id=>document.getElementById(id)
-let Q=[],state={log:{},star:{},pos:0,ch:0},mode=0,list=[],at=0,answered=false
-try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('tip').textContent='浏览器禁止保存，进度仅在本次有效'}}
-const names=['全册混练',...data.map(c=>c.name)]
-data.forEach((c,j)=>c.q.forEach(([q,a,b,d,e,why])=>{let id=Q.length,opts=[a,b,d,e];for(let k=3;k>0;k--){let n=((id+17)*[0,3,7,11][k]+Math.floor(id/3)+k*k)%(k+1);[opts[k],opts[n]]=[opts[n],opts[k]]}Q.push({id,q,opts,ans:opts.indexOf(a),why,ch:j+1})}));
-[{"ch":1,"q":"若 3 阶矩阵 A 的行列式为 −1，求 det(2A)。","opts":["8","-8","-2","-3"],"ans":1,"why":"每行都提出 2，共提出 3 次。","family":0},{"ch":1,"q":"求 det[[2,1,0],[1,2,1],[0,1,2]]。","opts":["4","8","6","0"],"ans":0,"why":"按首行展开为 2×(4−1)−2。","family":1},{"ch":1,"q":"A 与 B 为同阶方阵，det A=2，det B=−3，求 det(A⁻¹Bᵀ)。","opts":["−2/3","-6","6","−3/2"],"ans":3,"why":"转置不改变行列式，逆矩阵的行列式取倒数。","family":2},{"ch":1,"q":"三阶矩阵各行分别为 (1,1,1)、(1,2,t)、(1,3,3)。何时行列式为零？","opts":["3","0","2","-2"],"ans":2,"why":"后两行减首行，得到 2(2−t)=0。","family":3},{"ch":1,"q":"行列式的三列是 α,β,γ，值为 2。换成 β,α+γ,2γ 后的值？","opts":["4","-2","-4","0"],"ans":2,"why":"第二列减第三列的一半，再交换前两列并提出因子 2。","family":4},{"ch":1,"q":"三阶方阵 A 满足 det A=2，求 det(AAᵀ)。","opts":["2","4","-4","1"],"ans":1,"why":"乘积的行列式等于行列式的乘积，转置不改变行列式。","family":5},{"ch":2,"q":"A=[[1,2],[0,1]]，则 A³ 的第一行第二列为？","opts":["2","6","8","-6"],"ans":1,"why":"写成 I+N，因 N²=0，所以 A³=I+3N。","family":6},{"ch":2,"q":"A=[[3,2],[1,1]]，求 A⁻¹ 的第一行第二列。","opts":["-2","2","-1","3"],"ans":0,"why":"行列式为 1，对角元素互换，非对角元素取负。","family":7},{"ch":2,"q":"A²=2A，A 非零，求 A⁴。","opts":["8A","4A","2A","A"],"ans":0,"why":"每多乘一个 A 就再乘 2，一共降幂三次。","family":8},{"ch":2,"q":"A²−3A+2I=0，A⁻¹ 等于？","opts":["(A−3I)/2","3I−A","A/2","(3I−A)/2"],"ans":3,"why":"把等式整理成 A(3I−A)=2I。","family":9},{"ch":2,"q":"实矩阵 A 为 2×4，秩为 2。AᵀA 的秩为？","opts":["4","0","2","1"],"ans":2,"why":"实矩阵 AᵀA 与 A 的零空间相同，因此秩相等。","family":10},{"ch":2,"q":"A=[[1,0],[2,1]]，B=[[1,2],[0,1]]。AB−BA 的第一行第一列为？","opts":["4","-4","0","2"],"ans":1,"why":"AB 左上角是 1，BA 左上角为 1+4。","family":11},{"ch":3,"q":"齐次系统有 7 个未知量、3 个主元。基础解系含几个向量？","opts":["3","7","4","1"],"ans":2,"why":"基础解系的向量个数等于未知量数减去主元数。","family":12},{"ch":3,"q":"x+y=1，2x+ty=3，何时无解？","opts":["3","2","-2","0"],"ans":1,"why":"第二式减第一式的 2 倍，得 (t−2)y=1。","family":13},{"ch":3,"q":"A 为 4 阶且秩为 2，AB=0，B 同阶。B 的秩最大为？","opts":["2","4","3","0"],"ans":0,"why":"A 的零空间维数为 2。B 的列可取遍其中一组基，其余列取零。","family":14},{"ch":3,"q":"同阶方阵 A,B 阶数为 5，秩均为 4。r(AB) 至少为？（取最强下界）","opts":["4","0","2","3"],"ans":3,"why":"秩的乘积不等式给出下界 r(A)+r(B)−阶数，取两个缺不同对角元的对角阵可达。","family":15},{"ch":3,"q":"r(A)=r(A,b)=2，未知数个数为 3，解集有几个自由参数？","opts":["0","2","3","1"],"ans":3,"why":"两秩相等保证相容，自由参数数目为 3−2。","family":16},{"ch":3,"q":"α、β 均为 Ax=b 的解且 b≠0。若 3α+kβ 也是解，k 为？","opts":["2","3","-2","1"],"ans":2,"why":"线性性给出 (3+k)b=b。","family":17},{"ch":4,"q":"(1,2,1)、(0,1,2)、(1,3,t) 相关，求 t。","opts":["1","0","3","-3"],"ans":2,"why":"前两向量独立，由前两分量确定第三个向量是它们的和。","family":18},{"ch":4,"q":"α、β 无关，2α+β 与 kα+3β 相关，求 k。","opts":["5","6","-6","1"],"ans":1,"why":"第二个向量是第一个的 3 倍。","family":19},{"ch":4,"q":"向量 (2,1,−1) 与 (1,t,3) 正交，求 t。","opts":["-1","1","2","5"],"ans":1,"why":"令内积 2+t−3=0。","family":20},{"ch":4,"q":"α、β 是正交单位向量，求 ‖2α−β‖²。","opts":["5","3","4","10"],"ans":0,"why":"内积交叉项为零，计算系数的平方和。","family":21},{"ch":4,"q":"把 (1,2) 在 (1,1) 上的正交投影写为 k(1,1)，求 k。","opts":["3","1/3","-3","3/2"],"ans":3,"why":"内积为 3，方向向量的模平方为 2。","family":22},{"ch":4,"q":"一个秩为 2 的向量组加入两个新向量后，秩最多可达多少？假定维数足够。","opts":["2","3","4","5"],"ans":2,"why":"每个新向量至多增加一个独立方向。","family":23},{"ch":5,"q":"矩阵 [[2,1],[1,2]] 的最大特征值？","opts":["2","1","4","3"],"ans":3,"why":"特征方程为 (2−λ)²−1=0。","family":24},{"ch":5,"q":"实对称矩阵 [[2,1],[1,t]] 正定需要且只需？","opts":["t≥1/2","t>0","t>1/2","t>2"],"ans":2,"why":"一阶顺序主子式为正，二阶为 2t−1，必须严格大于零。","family":25},{"ch":5,"q":"A 的特征值为 2、−1、2。求 tr(A²)。","opts":["5","9","7","-1"],"ans":1,"why":"特征值分别平方再相加，即 4+1+4。","family":26},{"ch":5,"q":"A 可逆且 Aα=2α，α≠0。A⁻¹+I 对应 α 的特征值？","opts":["3/2","1/2","3","−1/2"],"ans":0,"why":"对等式左乘 A⁻¹，再加上单位矩阵的贡献。","family":27},{"ch":5,"q":"f=x²+4xy+3y² 属于哪一类？","opts":["不定","正定","负定","半正定"],"ans":0,"why":"配方为 (x+2y)²−y²，能取正值也能取负值。","family":28},{"ch":5,"q":"A 与 diag(2,−1,0) 相似，求 r(A−2I)。","opts":["1","3","0","2"],"ans":3,"why":"相似变换保秩，减去标量矩阵后对角线上恰有两个非零元。","family":29},{"ch":1,"q":"若 4 阶矩阵 A 的行列式为 −1，求 det(2A)。","opts":["16","-2","-16","-4"],"ans":2,"why":"每行都提出 2，共提出 4 次。","family":0},{"ch":1,"q":"求 det[[3,1,0],[1,3,1],[0,1,3]]。","opts":["27","21","24","0"],"ans":1,"why":"按首行展开为 3×(9−1)−3。","family":1},{"ch":1,"q":"A 与 B 为同阶方阵，det A=3，det B=−4，求 det(A⁻¹Bᵀ)。","opts":["−3/4","−4/3","-12","12"],"ans":1,"why":"转置不改变行列式，逆矩阵的行列式取倒数。","family":2},{"ch":1,"q":"三阶矩阵各行分别为 (1,1,1)、(1,3,t)、(1,4,4)。何时行列式为零？","opts":["3","4","0","-3"],"ans":0,"why":"后两行减首行，得到 3(3−t)=0。","family":3},{"ch":1,"q":"行列式的三列是 α,β,γ，值为 3。换成 β,α+γ,2γ 后的值？","opts":["6","-3","0","-6"],"ans":3,"why":"第二列减第三列的一半，再交换前两列并提出因子 2。","family":4},{"ch":1,"q":"三阶方阵 A 满足 det A=3，求 det(AAᵀ)。","opts":["3","-9","9","1"],"ans":2,"why":"乘积的行列式等于行列式的乘积，转置不改变行列式。","family":5},{"ch":2,"q":"A=[[1,3],[0,1]]，则 A³ 的第一行第二列为？","opts":["3","27","-9","9"],"ans":3,"why":"写成 I+N，因 N²=0，所以 A³=I+3N。","family":6},{"ch":2,"q":"A=[[4,3],[1,1]]，求 A⁻¹ 的第一行第二列。","opts":["3","-1","-3","4"],"ans":2,"why":"行列式为 1，对角元素互换，非对角元素取负。","family":7},{"ch":2,"q":"A²=3A，A 非零，求 A⁴。","opts":["9A","27A","3A","A"],"ans":1,"why":"每多乘一个 A 就再乘 3，一共降幂三次。","family":8},{"ch":2,"q":"A²−4A+3I=0，A⁻¹ 等于？","opts":["(4I−A)/3","(A−4I)/3","4I−A","A/3"],"ans":0,"why":"把等式整理成 A(4I−A)=3I。","family":9},{"ch":2,"q":"实矩阵 A 为 3×5，秩为 3。AᵀA 的秩为？","opts":["3","5","0","1"],"ans":0,"why":"实矩阵 AᵀA 与 A 的零空间相同，因此秩相等。","family":10},{"ch":2,"q":"A=[[1,0],[3,1]]，B=[[1,2],[0,1]]。AB−BA 的第一行第一列为？","opts":["6","0","3","-6"],"ans":3,"why":"AB 左上角是 1，BA 左上角为 1+6。","family":11},{"ch":3,"q":"齐次系统有 9 个未知量、4 个主元。基础解系含几个向量？","opts":["4","9","1","5"],"ans":3,"why":"基础解系的向量个数等于未知量数减去主元数。","family":12},{"ch":3,"q":"x+y=1，3x+ty=4，何时无解？","opts":["4","-3","3","0"],"ans":2,"why":"第二式减第一式的 3 倍，得 (t−3)y=1。","family":13},{"ch":3,"q":"A 为 5 阶且秩为 3，AB=0，B 同阶。B 的秩最大为？","opts":["5","4","2","0"],"ans":2,"why":"A 的零空间维数为 2。B 的列可取遍其中一组基，其余列取零。","family":14},{"ch":3,"q":"同阶方阵 A,B 阶数为 7，秩均为 6。r(AB) 至少为？（取最强下界）","opts":["6","5","0","3"],"ans":1,"why":"秩的乘积不等式给出下界 r(A)+r(B)−阶数，取两个缺不同对角元的对角阵可达。","family":15},{"ch":3,"q":"r(A)=r(A,b)=3，未知数个数为 4，解集有几个自由参数？","opts":["1","0","3","4"],"ans":0,"why":"两秩相等保证相容，自由参数数目为 4−3。","family":16},{"ch":3,"q":"α、β 均为 Ax=b 的解且 b≠0。若 4α+kβ 也是解，k 为？","opts":["3","4","1","-3"],"ans":3,"why":"线性性给出 (4+k)b=b。","family":17},{"ch":4,"q":"(1,3,1)、(0,1,2)、(1,4,t) 相关，求 t。","opts":["3","1","0","-3"],"ans":0,"why":"前两向量独立，由前两分量确定第三个向量是它们的和。","family":18},{"ch":4,"q":"α、β 无关，3α+β 与 kα+4β 相关，求 k。","opts":["7","-12","1","12"],"ans":3,"why":"第二个向量是第一个的 4 倍。","family":19},{"ch":4,"q":"向量 (3,1,−1) 与 (1,t,4) 正交，求 t。","opts":["-1","3","1","7"],"ans":2,"why":"令内积 3+t−4=0。","family":20},{"ch":4,"q":"α、β 是正交单位向量，求 ‖3α−β‖²。","opts":["8","10","9","20"],"ans":1,"why":"内积交叉项为零，计算系数的平方和。","family":21},{"ch":4,"q":"把 (1,3) 在 (1,1) 上的正交投影写为 k(1,1)，求 k。","opts":["4","4/2","1/4","-4"],"ans":1,"why":"内积为 4，方向向量的模平方为 2。","family":22},{"ch":4,"q":"一个秩为 3 的向量组加入两个新向量后，秩最多可达多少？假定维数足够。","opts":["5","3","4","6"],"ans":0,"why":"每个新向量至多增加一个独立方向。","family":23},{"ch":5,"q":"矩阵 [[3,1],[1,3]] 的最大特征值？","opts":["4","3","2","6"],"ans":0,"why":"特征方程为 (3−λ)²−1=0。","family":24},{"ch":5,"q":"实对称矩阵 [[3,1],[1,t]] 正定需要且只需？","opts":["t≥1/3","t>0","t>3","t>1/3"],"ans":3,"why":"一阶顺序主子式为正，二阶为 3t−1，必须严格大于零。","family":25},{"ch":5,"q":"A 的特征值为 3、−1、2。求 tr(A²)。","opts":["10","12","4","14"],"ans":3,"why":"特征值分别平方再相加，即 9+1+4。","family":26},{"ch":5,"q":"A 可逆且 Aα=3α，α≠0。A⁻¹+I 对应 α 的特征值？","opts":["1/3","4","4/3","−1/3"],"ans":2,"why":"对等式左乘 A⁻¹，再加上单位矩阵的贡献。","family":27},{"ch":5,"q":"f=x²+6xy+8y² 属于哪一类？","opts":["正定","不定","负定","半正定"],"ans":1,"why":"配方为 (x+3y)²−y²，能取正值也能取负值。","family":28},{"ch":5,"q":"A 与 diag(3,−1,0) 相似，求 r(A−3I)。","opts":["2","1","3","0"],"ans":0,"why":"相似变换保秩，减去标量矩阵后对角线上恰有两个非零元。","family":29},{"ch":1,"q":"若 5 阶矩阵 A 的行列式为 −1，求 det(2A)。","opts":["-32","32","-2","-5"],"ans":0,"why":"每行都提出 2，共提出 5 次。","family":0},{"ch":1,"q":"求 det[[4,1,0],[1,4,1],[0,1,4]]。","opts":["64","60","0","56"],"ans":3,"why":"按首行展开为 4×(16−1)−4。","family":1},{"ch":1,"q":"A 与 B 为同阶方阵，det A=4，det B=−5，求 det(A⁻¹Bᵀ)。","opts":["−4/5","-20","−5/4","20"],"ans":2,"why":"转置不改变行列式，逆矩阵的行列式取倒数。","family":2},{"ch":1,"q":"三阶矩阵各行分别为 (1,1,1)、(1,4,t)、(1,5,5)。何时行列式为零？","opts":["5","4","0","-4"],"ans":1,"why":"后两行减首行，得到 4(4−t)=0。","family":3},{"ch":1,"q":"行列式的三列是 α,β,γ，值为 4。换成 β,α+γ,2γ 后的值？","opts":["8","-8","-4","0"],"ans":1,"why":"第二列减第三列的一半，再交换前两列并提出因子 2。","family":4},{"ch":1,"q":"三阶方阵 A 满足 det A=4，求 det(AAᵀ)。","opts":["16","4","-16","1"],"ans":0,"why":"乘积的行列式等于行列式的乘积，转置不改变行列式。","family":5},{"ch":2,"q":"A=[[1,4],[0,1]]，则 A³ 的第一行第二列为？","opts":["12","4","64","-12"],"ans":0,"why":"写成 I+N，因 N²=0，所以 A³=I+3N。","family":6},{"ch":2,"q":"A=[[5,4],[1,1]]，求 A⁻¹ 的第一行第二列。","opts":["4","-1","5","-4"],"ans":3,"why":"行列式为 1，对角元素互换，非对角元素取负。","family":7},{"ch":2,"q":"A²=4A，A 非零，求 A⁴。","opts":["16A","4A","A","64A"],"ans":3,"why":"每多乘一个 A 就再乘 4，一共降幂三次。","family":8},{"ch":2,"q":"A²−5A+4I=0，A⁻¹ 等于？","opts":["(A−5I)/4","5I−A","(5I−A)/4","A/4"],"ans":2,"why":"把等式整理成 A(5I−A)=4I。","family":9},{"ch":2,"q":"实矩阵 A 为 4×6，秩为 4。AᵀA 的秩为？","opts":["6","4","0","1"],"ans":1,"why":"实矩阵 AᵀA 与 A 的零空间相同，因此秩相等。","family":10},{"ch":2,"q":"A=[[1,0],[4,1]]，B=[[1,2],[0,1]]。AB−BA 的第一行第一列为？","opts":["-8","8","0","4"],"ans":0,"why":"AB 左上角是 1，BA 左上角为 1+8。","family":11},{"ch":3,"q":"齐次系统有 11 个未知量、5 个主元。基础解系含几个向量？","opts":["5","6","11","1"],"ans":1,"why":"基础解系的向量个数等于未知量数减去主元数。","family":12},{"ch":3,"q":"x+y=1，4x+ty=5，何时无解？","opts":["4","5","-4","0"],"ans":0,"why":"第二式减第一式的 4 倍，得 (t−4)y=1。","family":13},{"ch":3,"q":"A 为 6 阶且秩为 4，AB=0，B 同阶。B 的秩最大为？","opts":["6","5","0","2"],"ans":3,"why":"A 的零空间维数为 2。B 的列可取遍其中一组基，其余列取零。","family":14},{"ch":3,"q":"同阶方阵 A,B 阶数为 9，秩均为 8。r(AB) 至少为？（取最强下界）","opts":["8","0","7","4"],"ans":2,"why":"秩的乘积不等式给出下界 r(A)+r(B)−阶数，取两个缺不同对角元的对角阵可达。","family":15},{"ch":3,"q":"r(A)=r(A,b)=4，未知数个数为 5，解集有几个自由参数？","opts":["0","4","1","5"],"ans":2,"why":"两秩相等保证相容，自由参数数目为 5−4。","family":16},{"ch":3,"q":"α、β 均为 Ax=b 的解且 b≠0。若 5α+kβ 也是解，k 为？","opts":["4","-4","5","1"],"ans":1,"why":"线性性给出 (5+k)b=b。","family":17},{"ch":4,"q":"(1,4,1)、(0,1,2)、(1,5,t) 相关，求 t。","opts":["1","3","0","-3"],"ans":1,"why":"前两向量独立，由前两分量确定第三个向量是它们的和。","family":18},{"ch":4,"q":"α、β 无关，4α+β 与 kα+5β 相关，求 k。","opts":["20","9","-20","1"],"ans":0,"why":"第二个向量是第一个的 5 倍。","family":19},{"ch":4,"q":"向量 (4,1,−1) 与 (1,t,5) 正交，求 t。","opts":["1","-1","4","9"],"ans":0,"why":"令内积 4+t−5=0。","family":20},{"ch":4,"q":"α、β 是正交单位向量，求 ‖4α−β‖²。","opts":["15","16","34","17"],"ans":3,"why":"内积交叉项为零，计算系数的平方和。","family":21},{"ch":4,"q":"把 (1,4) 在 (1,1) 上的正交投影写为 k(1,1)，求 k。","opts":["5","1/5","5/2","-5"],"ans":2,"why":"内积为 5，方向向量的模平方为 2。","family":22},{"ch":4,"q":"一个秩为 4 的向量组加入两个新向量后，秩最多可达多少？假定维数足够。","opts":["4","6","5","7"],"ans":1,"why":"每个新向量至多增加一个独立方向。","family":23},{"ch":5,"q":"矩阵 [[4,1],[1,4]] 的最大特征值？","opts":["4","3","5","8"],"ans":2,"why":"特征方程为 (4−λ)²−1=0。","family":24},{"ch":5,"q":"实对称矩阵 [[4,1],[1,t]] 正定需要且只需？","opts":["t≥1/4","t>1/4","t>0","t>4"],"ans":1,"why":"一阶顺序主子式为正，二阶为 4t−1，必须严格大于零。","family":25},{"ch":5,"q":"A 的特征值为 4、−1、2。求 tr(A²)。","opts":["21","17","19","11"],"ans":0,"why":"特征值分别平方再相加，即 16+1+4。","family":26},{"ch":5,"q":"A 可逆且 Aα=4α，α≠0。A⁻¹+I 对应 α 的特征值？","opts":["1/4","5","−1/4","5/4"],"ans":3,"why":"对等式左乘 A⁻¹，再加上单位矩阵的贡献。","family":27},{"ch":5,"q":"f=x²+8xy+15y² 属于哪一类？","opts":["正定","负定","半正定","不定"],"ans":3,"why":"配方为 (x+4y)²−y²，能取正值也能取负值。","family":28},{"ch":5,"q":"A 与 diag(4,−1,0) 相似，求 r(A−4I)。","opts":["1","3","2","0"],"ans":2,"why":"相似变换保秩，减去标量矩阵后对角线上恰有两个非零元。","family":29},{"ch":1,"q":"若 6 阶矩阵 A 的行列式为 −1，求 det(2A)。","opts":["64","-64","-2","-6"],"ans":1,"why":"每行都提出 2，共提出 6 次。","family":0},{"ch":1,"q":"求 det[[5,1,0],[1,5,1],[0,1,5]]。","opts":["115","125","120","0"],"ans":0,"why":"按首行展开为 5×(25−1)−5。","family":1},{"ch":1,"q":"A 与 B 为同阶方阵，det A=5，det B=−6，求 det(A⁻¹Bᵀ)。","opts":["−6/5","−5/6","-30","30"],"ans":0,"why":"转置不改变行列式，逆矩阵的行列式取倒数。","family":2},{"ch":1,"q":"三阶矩阵各行分别为 (1,1,1)、(1,5,t)、(1,6,6)。何时行列式为零？","opts":["6","0","-5","5"],"ans":3,"why":"后两行减首行，得到 5(5−t)=0。","family":3},{"ch":1,"q":"行列式的三列是 α,β,γ，值为 5。换成 β,α+γ,2γ 后的值？","opts":["10","-5","-10","0"],"ans":2,"why":"第二列减第三列的一半，再交换前两列并提出因子 2。","family":4},{"ch":1,"q":"三阶方阵 A 满足 det A=5，求 det(AAᵀ)。","opts":["5","25","-25","1"],"ans":1,"why":"乘积的行列式等于行列式的乘积，转置不改变行列式。","family":5},{"ch":2,"q":"A=[[1,5],[0,1]]，则 A³ 的第一行第二列为？","opts":["5","125","15","-15"],"ans":2,"why":"写成 I+N，因 N²=0，所以 A³=I+3N。","family":6},{"ch":2,"q":"A=[[6,5],[1,1]]，求 A⁻¹ 的第一行第二列。","opts":["5","-5","-1","6"],"ans":1,"why":"行列式为 1，对角元素互换，非对角元素取负。","family":7},{"ch":2,"q":"A²=5A，A 非零，求 A⁴。","opts":["125A","25A","5A","A"],"ans":0,"why":"每多乘一个 A 就再乘 5，一共降幂三次。","family":8},{"ch":2,"q":"A²−6A+5I=0，A⁻¹ 等于？","opts":["(A−6I)/5","6I−A","A/5","(6I−A)/5"],"ans":3,"why":"把等式整理成 A(6I−A)=5I。","family":9},{"ch":2,"q":"实矩阵 A 为 5×7，秩为 5。AᵀA 的秩为？","opts":["7","0","1","5"],"ans":3,"why":"实矩阵 AᵀA 与 A 的零空间相同，因此秩相等。","family":10},{"ch":2,"q":"A=[[1,0],[5,1]]，B=[[1,2],[0,1]]。AB−BA 的第一行第一列为？","opts":["10","0","-10","5"],"ans":2,"why":"AB 左上角是 1，BA 左上角为 1+10。","family":11},{"ch":3,"q":"齐次系统有 13 个未知量、6 个主元。基础解系含几个向量？","opts":["6","13","7","1"],"ans":2,"why":"基础解系的向量个数等于未知量数减去主元数。","family":12},{"ch":3,"q":"x+y=1，5x+ty=6，何时无解？","opts":["6","5","-5","0"],"ans":1,"why":"第二式减第一式的 5 倍，得 (t−5)y=1。","family":13},{"ch":3,"q":"A 为 7 阶且秩为 5，AB=0，B 同阶。B 的秩最大为？","opts":["7","2","6","0"],"ans":1,"why":"A 的零空间维数为 2。B 的列可取遍其中一组基，其余列取零。","family":14},{"ch":3,"q":"同阶方阵 A,B 阶数为 11，秩均为 10。r(AB) 至少为？（取最强下界）","opts":["9","10","0","5"],"ans":0,"why":"秩的乘积不等式给出下界 r(A)+r(B)−阶数，取两个缺不同对角元的对角阵可达。","family":15},{"ch":3,"q":"r(A)=r(A,b)=5，未知数个数为 6，解集有几个自由参数？","opts":["0","5","6","1"],"ans":3,"why":"两秩相等保证相容，自由参数数目为 6−5。","family":16},{"ch":3,"q":"α、β 均为 Ax=b 的解且 b≠0。若 6α+kβ 也是解，k 为？","opts":["5","6","-5","1"],"ans":2,"why":"线性性给出 (6+k)b=b。","family":17},{"ch":4,"q":"(1,5,1)、(0,1,2)、(1,6,t) 相关，求 t。","opts":["1","0","-3","3"],"ans":3,"why":"前两向量独立，由前两分量确定第三个向量是它们的和。","family":18},{"ch":4,"q":"α、β 无关，5α+β 与 kα+6β 相关，求 k。","opts":["11","-30","30","1"],"ans":2,"why":"第二个向量是第一个的 6 倍。","family":19},{"ch":4,"q":"向量 (5,1,−1) 与 (1,t,6) 正交，求 t。","opts":["-1","1","5","11"],"ans":1,"why":"令内积 5+t−6=0。","family":20},{"ch":4,"q":"α、β 是正交单位向量，求 ‖5α−β‖²。","opts":["26","24","25","52"],"ans":0,"why":"内积交叉项为零，计算系数的平方和。","family":21},{"ch":4,"q":"把 (1,5) 在 (1,1) 上的正交投影写为 k(1,1)，求 k。","opts":["6/2","6","1/6","-6"],"ans":0,"why":"内积为 6，方向向量的模平方为 2。","family":22},{"ch":4,"q":"一个秩为 5 的向量组加入两个新向量后，秩最多可达多少？假定维数足够。","opts":["5","6","8","7"],"ans":3,"why":"每个新向量至多增加一个独立方向。","family":23},{"ch":5,"q":"矩阵 [[5,1],[1,5]] 的最大特征值？","opts":["5","4","10","6"],"ans":3,"why":"特征方程为 (5−λ)²−1=0。","family":24},{"ch":5,"q":"实对称矩阵 [[5,1],[1,t]] 正定需要且只需？","opts":["t≥1/5","t>0","t>1/5","t>5"],"ans":2,"why":"一阶顺序主子式为正，二阶为 5t−1，必须严格大于零。","family":25},{"ch":5,"q":"A 的特征值为 5、−1、2。求 tr(A²)。","opts":["26","28","30","20"],"ans":2,"why":"特征值分别平方再相加，即 25+1+4。","family":26},{"ch":5,"q":"A 可逆且 Aα=5α，α≠0。A⁻¹+I 对应 α 的特征值？","opts":["1/5","6/5","6","−1/5"],"ans":1,"why":"对等式左乘 A⁻¹，再加上单位矩阵的贡献。","family":27},{"ch":5,"q":"f=x²+10xy+24y² 属于哪一类？","opts":["不定","正定","负定","半正定"],"ans":0,"why":"配方为 (x+5y)²−y²，能取正值也能取负值。","family":28},{"ch":5,"q":"A 与 diag(5,−1,0) 相似，求 r(A−5I)。","opts":["1","3","0","2"],"ans":3,"why":"相似变换保秩，减去标量矩阵后对角线上恰有两个非零元。","family":29}].forEach(o=>Q.push({...o,id:Q.length}))
-function button(el,label,fn,cls=''){let b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;$(el).append(b);return b}
-names.forEach((n,j)=>$('sel').add(new Option(n,j)))
-$('sel').onchange=()=>chapter(+$('sel').value)
-function chapter(j){state.ch=j;start(0)}
-function start(m,resume=false){
-mode=m;list=Q.filter(o=>(!state.ch||state.ch===o.ch)&&(m===2?state.log[o.id]===false:m===3?state.star[o.id]:m===4?state.log[o.id]===undefined:true))
-if(m===1)for(let k=list.length-1;k>0;k--){let n=Math.floor(Math.random()*(k+1));[list[k],list[n]]=[list[n],list[k]]}
-go(resume?Math.max(0,list.findIndex(o=>o.id===state.pos)):0)}
-function summary(){
-let total=Object.keys(state.log).length,yes=Object.values(state.log).filter(Boolean).length
-$('stats').textContent='已练 '+total+' / '+Q.length+'　 已掌握 '+yes+'　 待订正 '+(total-yes)
-$('bar').max=Q.length;$('bar').value=total
-$('sel').value=state.ch;$('chap').replaceChildren();names.forEach((n,j)=>button('chap',(j?'0'+j+'　':'')+n,()=>chapter(j),j===state.ch?'on':''))
-$('modes').replaceChildren();['顺序','随机','错题本','收藏','未练'].forEach((n,j)=>button('modes',n,()=>start(j),j===mode?'on':''))
-$('grid').replaceChildren();list.forEach(({id},j)=>button('grid',j+1,()=>go(j),j===at?'on':state.log[id]===undefined?'':state.log[id]?'ok':'bad'))}
-function go(j){
-at=j;answered=false;summary();let o=list[j],c=$('card')
-if(!o){c.innerHTML='<h2>当前范围暂无题目</h2><p>可切换章节或选择全册混练。</p>';button('card','返回全册',()=>chapter(0));return}
-state.pos=o.id;save()
-c.innerHTML='<big>'+names[o.ch]+' · '+(j+1)+' / '+list.length+'<em></em><button id="star"></button></big><h2></h2><div id="answers"></div><div hidden id="note" role="status"></div><footer id="foot"></footer>'
-c.querySelector('h2').textContent=o.q
-function star(){ $('star').textContent=state.star[o.id]?'★ 已收藏':'☆ 收藏'}
-star();$('star').onclick=()=>{state.star[o.id]=!state.star[o.id];star();save()}
-o.opts.forEach((s,k)=>{let b=button('answers','',()=>grade(k),'ans');b.innerHTML='<span>'+'ABCD'[k]+'</span>';b.append(s)})
-button('foot','上一题',()=>go(j-1)).disabled=!j
-$('foot').append(document.createElement('em'))
-button('foot','重做',()=>go(j));button('foot',j+1===list.length?'本轮小结':'下一题 →',next)}
-function grade(k){
-if(answered||!list[at])return
-answered=true;let o=list[at],right=o.ans===k;state.log[o.id]=right;save()
-Array.from($('answers').children).forEach((b,n)=>{b.disabled=true;if(n===o.ans)b.classList.add('ok');else if(n===k)b.classList.add('bad')})
-let t=$('note');t.hidden=false;t.className=right?'ok':'bad';t.textContent=(right?'正确！':'正确答案为 '+'ABCD'[o.ans]+'。 ')+o.why;summary()}
-function next(){if(at+1<list.length)return go(at+1)
-let y=list.filter(o=>state.log[o.id]).length,w=list.filter(o=>state.log[o.id]===false).length
-$('card').innerHTML='<h2>本组掌握情况</h2><p>按最近一次作答统计 · 正确 '+y+'　错题 '+w+'　未练 '+(list.length-y-w)+'</p>'
-button('card','再练一轮',()=>start(mode));if(w)button('card','订正错题',()=>start(2))}
-document.onkeydown=e=>{if(location.hash==='#exam')return;if(document.body.classList.contains('w'))return;if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey||!$('answers'))return;if(/^[1-4]$/.test(e.key))grade(+e.key-1);if(e.key==='Enter'&&answered){e.preventDefault();next()}}
-start(0,true)
-</script><script>
-function panel(){let w=location.hash==='#written';document.body.classList.toggle('w',w);document.querySelectorAll('#tabs a').forEach((a,i)=>a.classList.toggle('active',i===+w));scrollTo(0,0)}
-document.querySelectorAll('textarea').forEach((t,i)=>{let k='linear-draft-'+i;try{t.value=localStorage.getItem(k)||''}catch{}t.oninput=()=>{try{localStorage.setItem(k,t.value)}catch{t.previousElementSibling.textContent+='（未保存）'}}})
-onhashchange=panel;panel()
-</script><style>
-#exam{display:none}body.exam>main,body.exam>section,body.exam>#tabs,body.exam>#written,body.exam>#launch{display:none!important}body.exam #exam{display:block}
-#launch,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:14px 0}
-#launch a,.tools button,.tools a{padding:10px 15px;border:1px solid #d8dfeb;border-radius:12px;background:white;font:600 14px system-ui;color:var(--a)}
-#launch a:first-child,.tools .primary{background:var(--a);color:white}
-#exam input[type=number]{width:74px;padding:10px;border-radius:9px;border:1px solid #cfd6de;font-size:16px}
-#exam label{display:inline-block;padding:9px;cursor:pointer}#exam input{accent-color:var(--a)}
-#exam article{margin:12px 0}#exam h2{font-size:18px;margin:8px 0}
-#exam .pick{display:block;border:1px solid #dae0ee;padding:12px;border-radius:11px;margin:6px 0}
-#exam .pick:has(:checked){border-color:var(--a);background:var(--wash)}
-#exam textarea{width:100%;min-height:120px;font:16px/1.6 system-ui;padding:12px;border:1px solid #bbc5d6;border-radius:9px}
-#exam .dock{position:sticky;top:0;z-index:3;padding:10px;background:white;box-shadow:0 3px 9px #15204816;border-radius:12px;justify-content:space-between}
-#clock{font:700 22px monospace;color:var(--a)}#exam .why{padding:14px;background:var(--wash);border-radius:10px}#paper{display:none}
-@page{size:A4;margin:16mm}
-@media print{body.printing>*:not(#paper){display:none!important}body.printing #paper{display:block;color:#000}body.printing{background:white;padding:0;font:11pt/1.55 serif;color:black;max-width:none}#paper h1{font-size:17pt}#paper div{break-inside:avoid;margin:0 0 5mm}#paper .space{height:37mm;border-bottom:1px dashed #aaa}#paper p{color:#111;margin:1mm 0}#paper .choices{display:grid;grid-template-columns:1fr 1fr;gap:1mm 5mm}}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f6;color:#172d2c;font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+header{position:sticky;top:0;z-index:20;background:rgba(245,247,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e1e8e6}
+.hwrap,main{max-width:960px;margin:0 auto;padding:0 20px}
+header .hwrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--a);color:#fff;display:grid;place-items:center;font:bold 21px Georgia,serif;flex:none}
+header b{font-size:18px}
+header .sp{flex:1}
+.back{text-decoration:none;color:var(--a);font-weight:600;background:#fff;border:1px solid #d9e5e1;padding:8px 14px;border-radius:11px;font-size:14px}
+.hero{background:linear-gradient(135deg,var(--a),var(--deep));color:#fff;border-radius:22px;padding:26px 28px;margin:24px 0 16px}
+.hero small{color:var(--wash);letter-spacing:1.5px;font-weight:600}
+.hero h1{margin:6px 0 10px;font-size:clamp(23px,4vw,32px);line-height:1.35}
+.hero p{margin:0;color:#eef8f5;font-size:15px;opacity:.95}
+.exam-tip{margin:0 0 16px;padding:12px 16px;background:#fffaf0;border:1px solid #f0dfba;color:#6b5216;border-radius:14px;font-size:13.5px}
+.exam-tip b{display:inline-block;margin-right:10px;background:#f3d98b;color:#4d3800;padding:1px 8px;border-radius:6px;font-size:12px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:#46605c;margin:0 2px 12px}
+.stats b{color:var(--a)}
+.pbar{flex:1;min-width:140px;height:8px;background:#e3ece9;border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--a);width:0;transition:width .2s}
+.toolbar{background:#fff;border:1px solid #e0e9e6;border-radius:16px;padding:14px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:67px;z-index:15;box-shadow:0 6px 20px rgba(20,50,45,.05)}
+select,input,button{font:inherit;border-radius:10px;border:1px solid #d6e2df;padding:9px 12px;background:#fff;color:#1c3331}
+select,input{font-size:14px}
+input{flex:1;min-width:170px}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--a);color:var(--a)}
+button.primary{background:var(--a);color:#fff;border-color:var(--a)}
+button.primary:hover{filter:brightness(1.08);color:#fff}
+.card{background:#fff;border:1px solid #e0e9e6;border-radius:20px;padding:24px;margin-bottom:16px;box-shadow:0 3px 12px rgba(16,40,35,.03)}
+.cmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{background:var(--wash);color:var(--a);font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:8px}
+.src{color:#6c8280;font-size:12.5px;margin-left:8px}
+.badge{font-size:12px;padding:3px 10px;border-radius:99px;background:#f1f4f3;color:#6b7c79}
+.badge.ok{background:#dff4e8;color:#167347}
+.badge.todo{background:#fdecd9;color:#b65c12}
+.card h2{font-size:18px;line-height:1.6;margin:14px 0 12px;font-weight:700;color:#142825}
+textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:110px;border:1px solid #d7e4e0;border-radius:13px;padding:13px 15px;font:15px/1.7 inherit;color:#172d2c;background:#fbfdfc;outline:none}
+textarea:focus{border-color:var(--a);background:#fff;box-shadow:0 0 0 3px rgba(0,102,92,.08)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.ans{margin-top:16px;background:#f4faf8;border:1px solid #d7ebe4;border-radius:14px;padding:16px 18px}
+.ans h3{margin:0 0 10px;font-size:15.5px;color:var(--a)}
+.ans ul{margin:0;padding-left:20px}
+.ans li{margin:7px 0;font-size:15px;line-height:1.75}
+.tip{margin-top:12px;background:#fff8ec;border-left:4px solid #e6a93b;padding:10px 12px;border-radius:8px;font-size:13.5px;color:#6d4e10}
+.selfrate{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.selfrate span{font-size:13px;color:#607875;margin-right:4px}
+.selfrate .sel-ok{background:#167347;color:#fff;border-color:#167347}
+.selfrate .sel-todo{background:#d96b10;color:#fff;border-color:#d96b10}
+.empty{text-align:center;padding:44px 20px;color:#6a807d;background:#fff;border-radius:18px;border:1px dashed #cbdad6}
+footer{text-align:center;color:#7a8d89;font-size:12.5px;padding:24px 0 36px}
+@media(max-width:640px){.toolbar{top:67px;padding:11px}.card{padding:18px}.hero{padding:20px}select{max-width:48%}}
 </style>
-<div id="exam"></div><div id="paper"></div>
+<style>body{--a:#722953;--wash:#f9eaf4;--deep:#103b40}</style>
+</head><body>
+<header><div class="hwrap"><div class="logo">λ</div><b>线代刷题器 · 主观题</b><span class="sp"></span><a class="back" href="./">← 返回首页</a></div></header>
+<main>
+<div class="hero"><small>SUBJECTIVE PRACTICE</small><h1>线性代数 · 主观题自测</h1><p>共 10 道线性代数主观题，覆盖行列式、矩阵与逆、方程组、向量组秩、特征值正交对角化与二次型；每章可单独筛选练习。</p></div>
+
+<div class="stats" id="stats"></div>
+<div class="toolbar">
+<select id="chSel" aria-label="章节筛选"></select>
+<input id="kw" type="search" placeholder="搜索题干、知识点或答案关键词" aria-label="搜索关键词">
+<select id="stSel" aria-label="掌握状态筛选">
+<option value="all">全部状态</option>
+<option value="un">未掌握（未标记或待复习）</option>
+<option value="ok">已掌握</option>
+<option value="draft">已写草稿</option>
+</select>
+<button class="primary" id="randBtn" type="button">随机抽 10 题</button>
+<button id="allBtn" type="button">显示全部</button>
+</div>
+<div id="list"></div>
+</main>
+<footer>纯主观题自测 · 草稿与掌握标记仅保存在当前浏览器 · 共 10 题</footer>
 <script>
-(()=>{
-const title=document.title.split(' ·')[0],K=key+'-mock3',box=$('exam'),letters='ABCD'
-const written=Array.from(document.querySelectorAll('#written article'),(a,i)=>({q:a.querySelector('h2').textContent,why:a.querySelector('details p').textContent,ch:Math.floor(i/2)+1}))
-let e=null
-try{e=JSON.parse(localStorage.getItem(K))}catch{}
-function persist(){try{localStorage.setItem(K,JSON.stringify(e))}catch{if($('mem'))$('mem').textContent='本次作答无法保存，请勿刷新'}}
-function shuffle(l){for(let i=l.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
-function draw(pool,n,chs){
-let used=new Set(),bins=shuffle(chs.map(ch=>shuffle(pool.filter(o=>o.ch===ch)))),res=[]
-while(res.length<n&&bins.some(l=>l.length)){
-for(let l of bins){if(!l.length)continue
-let j=l.findIndex(o=>!used.has(o.family??o.q)),o=l.splice(Math.max(j,0),1)[0]
-used.add(o.family??o.q);res.push(o);if(res.length===n)break}}
-return res}
-function setup(){
-box.innerHTML='<div class="tools"><a href="#choice">← 练习室</a></div><article><small>CUC　/　模拟考试</small><h1>生成模拟卷</h1><p>勾选考试范围，系统按章均衡抽题。每卷满分 100 分。</p><div id="ranges">'+names.slice(1).map((v,j)=>'<label><input type="checkbox" checked value="'+(j+1)+'"> '+v+'</label>').join('')+'</div><hr><label>选择题 <input id="qty" type="number" min="1" value="20"></label><label>主观题 <input id="wqty" type="number" min="0" value="2"></label><label>限时（分钟） <input type="number" id="minutes" value="60" min="1" max="240"></label><p id="poolsize"></p><p>含主观题时，选择题占 70 分，主观题占 30 分，按题型等分。交卷后对照解析自评主观题。只选选择题时全部自动评分。</p><div class="tools"><button class="primary" id="build">生成试卷</button></div><p id="warn" role="alert"></p></article>'
-let available=()=>{let chs=Array.from(box.querySelectorAll('input:checked'),t=>+t.value),p=Q.filter(o=>chs.includes(o.ch)),w=written.filter(o=>chs.includes(o.ch));$('poolsize').textContent='可选 '+p.length+' 道选择题、'+w.length+' 道主观题。';$('qty').max=p.length;$('wqty').max=w.length;return {chs,p,w}}
-available();$('ranges').onchange=available
-$('build').onclick=()=>{
-let {chs,p,w}=available(),n=+$('qty').value,m=+$('wqty').value,t=+$('minutes').value
-if(![n,m,t].every(Number.isInteger)||n<1||n>p.length||m<0||m>w.length||t<1||t>240)return $('warn').textContent='请勾选章节，并按可用题数填写整数。至少 1 道选择题，限时 1–240 分钟。'
-e={code:Date.now().toString(36).slice(-6).toUpperCase(),p:draw(p,n,chs).map(o=>({...o,order:shuffle([0,1,2,3])})),w:draw(w,m,chs),t,a:{},draft:{},marks:{},stage:'ready'}
-persist();render()}}
-function act(label,fn,primary=false){return button('ops',label,fn,primary?'primary':'')}
-function topLine(){return title+' · 模拟卷 '+e.code}
-function score(){
-let yes=e.p.filter((o,i)=>e.a[i]===o.ans).length,base=yes/e.p.length*(e.w.length?70:100),total=base+Object.values(e.marks).reduce((a,b)=>a+b,0)*.3/(e.w.length||1)
-$('points').textContent='选择题答对 '+yes+'/'+e.p.length+' · '+base.toFixed(1)+' 分'+(e.w.length?'　总分 '+total.toFixed(1)+' / 100（已自评 '+Object.keys(e.marks).length+'/'+e.w.length+'）':' / 100')}
-function finish(){
-if(e.stage!=='run')return
-e.stage='done';e.p.forEach((o,i)=>{if(e.a[i]!=null)state.log[o.id]=e.a[i]===o.ans});save();persist();summary()
-if(location.hash==='#exam')render()}
-function tick(){
-if(e?.stage!=='run')return
-let left=Math.ceil((e.end-Date.now())/1000)
-if(left<=0)return finish()
-if($('clock'))$('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' · 已答 '+(Object.keys(e.a).length+Object.values(e.draft).filter(x=>x.trim()).length)+'/'+(e.p.length+e.w.length)}
-function printSheet(ans){
-let html='<h1>'+topLine()+(ans?' · 参考答案与解析':'')+'</h1><p>限时 '+e.t+' 分钟　满分 100 分　'+(ans?'':'姓名 __________　学号 __________')+'</p><h3>一、单项选择题（共 '+(e.w.length?70:100)+' 分）</h3>'
-e.p.forEach((o,i)=>{html+='<div><strong>'+(i+1)+'. '+(ans?letters[o.order.indexOf(o.ans)]+'　':o.q)+'</strong>'+(ans?o.why:'<p class="choices">'+o.order.map((k,j)=>'<span>'+letters[j]+'. '+o.opts[k]+'</span>').join('')+'</p>')+'</div>'})
-if(e.w.length)html+='<h3>二、主观题（共 30 分）</h3>'
-e.w.forEach((o,i)=>html+='<div><strong>'+(i+1)+'. '+o.q+'</strong>'+(ans?'<p>'+o.why+'</p>':'<p class="space"></p>')+'</div>')
-$('paper').innerHTML=html;document.body.classList.add('printing');window.print()}
-window.addEventListener('afterprint',()=>document.body.classList.remove('printing'))
+const CHAPS=["行列式", "矩阵运算", "线性方程组", "向量组", "特征值与相似", "二次型"], ITEMS=[{"ch": 0, "pages": "行列式", "q": "计算三阶行列式 D，三行分别为 (2,1,0)、(1,2,1)、(0,1,2)。再求以 D 的元素为基础，将每个元素乘以 3 后的行列式值。", "points": ["按第一行展开，D=2(4−1)−1×2=4。三行各提出 3，故新值为 3³×4=108。"], "note": ""}, {"ch": 0, "pages": "行列式", "q": "三阶矩阵的三行是 (1,1,1)、(1,t,2)、(1,2,t)。求其行列式并讨论何时不可逆。", "points": ["后两行分别减第一行，沿第一列展开，得 (t−1)²−1=t(t−2)。所以 t=0 或 2 时不可逆。"], "note": ""}, {"ch": 1, "pages": "矩阵运算", "q": "A=[[1,2],[2,5]]，B=[[1,0],[3,1]]，求解矩阵方程 AX=B。", "points": ["det A=5−4=1。A⁻¹=[[5,−2],[−2,1]]，左乘得 X=A⁻¹B=[[−1,−2],[1,1]]。代回可得 AX=B。"], "note": ""}, {"ch": 1, "pages": "矩阵运算", "q": "已知方阵 A 满足 A²=A。证明 I+2A 可逆，并求其逆矩阵。", "points": ["尝试用 I+kA 与其相乘，利用 A²=A，积为 I+(2+3k)A。取 k=−2/3 即得单位阵。因此逆为 I−(2/3)A。"], "note": ""}, {"ch": 2, "pages": "线性方程组", "q": "解方程组 x+y+z=2，2x+3y+4z=5，3x+4y+5z=7，写出通解。", "points": ["第三式为前两式之和。第二式减第一式的两倍得 y+2z=1，取 z=t 得 (x,y,z)=(1,1,0)+t(1,−2,1)，t 为任意实数。"], "note": ""}, {"ch": 2, "pages": "线性方程组", "q": "讨论 x+y+z=1，x+2y+3z=2，2x+3y+az=b 在什么条件下有唯一解、无解或无穷多解。", "points": ["第三式减前两式得 (a−4)z=b−3。前两式对 x,y 的系数行列式为 1。因此 a≠4 时唯一；a=4 且 b≠3 时无解；a=4 且 b=3 时有无穷多解。"], "note": ""}, {"ch": 3, "pages": "向量组", "q": "求向量组 a=(1,0,1)，b=(0,1,1)，c=(1,1,2)，d=(2,1,3) 的秩和一个极大无关组，并表示其余向量。", "points": ["a,b 的前两分量构成单位阵，故无关。c=a+b，d=2a+b，故秩为 2，一个极大无关组是 a,b。"], "note": ""}, {"ch": 3, "pages": "向量组", "q": "已知 α、β、γ 线性无关，证明 α+β、β+γ、γ+α 线性无关。", "points": ["令三向量的线性组合为零，系数依次为 x,y,z。按 α、β、γ 合并得 x+z=x+y=y+z=0。实数域上解得 x=y=z=0，故无关。"], "note": ""}, {"ch": 4, "pages": "特征值与相似", "q": "将实对称矩阵 A=[[3,1],[1,3]] 正交对角化，写出正交矩阵 P 和对角阵。", "points": ["特征方程 (3−λ)²−1=0，根为 4、2。依次取单位特征向量 (1,1)/√2、(1,−1)/√2 为 P 的两列，则 PᵀAP=diag(4,2)。"], "note": ""}, {"ch": 5, "pages": "二次型", "q": "用配方法化二次型 f=2x²+4xy+5y²−4yz+2z² 为标准形，判断正定性。", "points": ["配方得 2(x+y)²+3(y−2z/3)²+2z²/3。令 u=x+y，v=y−2z/3，w=z，变换行列式为 1。标准形为 2u²+3v²+(2/3)w²，系数全正，故正定。"], "note": ""}], KEY="cuc.written.xiandai.v2";
+const el=id=>document.getElementById(id);
+let S={drafts:{},status:{},open:{}}, temp=false;
+try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&old.drafts)S=Object.assign(S,old)}catch(e){temp=true}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){temp=true}updateStats()}
+let curCh=-1,curKw='',curSt='all',randIds=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function filteredAll(){
+  return ITEMS.map((x,i)=>({...x,id:i})).filter(x=>{
+    if(curCh>=0&&x.ch!==curCh)return false;
+    if(curKw){const s=(x.q+' '+x.pages+' '+x.points.join(' ')).toLowerCase();if(!s.includes(curKw.toLowerCase()))return false}
+    const st=S.status[x.id]||'', d=(S.drafts[x.id]||'').trim();
+    if(curSt==='un'&&st==='ok')return false;
+    if(curSt==='ok'&&st!=='ok')return false;
+    if(curSt==='draft'&&!d)return false;
+    return true;
+  });
+}
+function currentList(){if(randIds)return randIds.map(i=>Object.assign({id:i},ITEMS[i]));return filteredAll()}
+function updateStats(){
+  const done=Object.keys(S.status).filter(i=>S.status[i]==='ok').length;
+  const todo=Object.keys(S.status).filter(i=>S.status[i]==='todo').length;
+  const dr=Object.keys(S.drafts).filter(i=>(S.drafts[i]||'').trim()).length;
+  el('stats').innerHTML='题库 <b>'+ITEMS.length+'</b> 题 · 已写草稿 <b>'+dr+'</b> · 已掌握 <b>'+done+'</b> · 待复习 <b>'+todo+'</b>'+(temp?'（临时模式，无法长期保存）':'')+'<div class="pbar"><i style="width:'+(ITEMS.length?done*100/ITEMS.length:0)+'%"></i></div>';
+}
+function statusPill(id){
+  const st=S.status[id];
+  if(st==='ok')return '<span class="badge ok" data-b="'+id+'">✓ 已掌握</span>';
+  if(st==='todo')return '<span class="badge todo" data-b="'+id+'">↻ 待复习</span>';
+  if((S.drafts[id]||'').trim())return '<span class="badge" data-b="'+id+'">已写草稿</span>';
+  return '<span class="badge" data-b="'+id+'">未练习</span>';
+}
+function cardHTML(x){
+  const open=!!S.open[x.id], id=x.id, st=S.status[x.id]||'';
+  return '<article class="card" data-id="'+id+'">'+
+    '<div class="cmeta"><div><span class="tag">'+(x.ch+1)+' · '+CHAPS[x.ch].replace(/^第\d+章\s*/,'')+'</span><span class="src">'+x.pages+'</span></div>'+statusPill(id)+'</div>'+
+    '<h2>'+x.q.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</h2>'+
+    '<textarea rows="4" data-ta="'+id+'" placeholder="先写下你的作答要点（草稿自动保存在当前浏览器）…">'+esc((S.drafts[id]||''))+'</textarea>'+
+    '<div class="acts"><button type="button" data-reveal="'+id+'">'+(open?'收起参考答案':'核对参考答案与得分要点')+'</button></div>'+
+    (open?ansHTML(x):'')+
+  '</article>';
+}
+function ansHTML(x){
+  const id=x.id, st=S.status[x.id]||'';
+  return '<div class="ans" data-ans="'+id+'"><h3>参考答案与得分要点 · '+x.pages+'</h3><ul>'+x.points.map(p=>'<li>'+p.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</li>').join('')+'</ul>'+
+    (x.note?'<div class="tip"><b>易错提醒：</b>'+x.note.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</div>':'')+
+    '<div class="selfrate"><span>对照自评（自动保存）：</span>'+
+    '<button type="button" data-rate="ok" data-id="'+id+'" class="'+(st==='ok'?'sel-ok':'')+'">✓ 已掌握</button>'+
+    '<button type="button" data-rate="todo" data-id="'+id+'" class="'+(st==='todo'?'sel-todo':'')+'">↻ 还需复习</button></div></div>';
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function render(){
-window.scrollTo(0,0)
-if(!e)return setup()
-let run=e.stage==='run',done=e.stage==='done'
-box.innerHTML='<div class="tools"><a href="#choice">← 练习室</a></div><b>'+topLine()+'</b><p>'+e.p.length+' 道选择题 · '+e.w.length+' 道主观题 · '+e.t+' 分钟</p><div id="ops" class="tools dock"><span id="clock"></span></div><p id="mem"></p><div id="points"></div><div id="items"></div>'
-if(run){act('交卷',()=>{if(confirm('确认交卷？未答题不计分，交卷后不能修改答案。'))finish()},true);$('mem').textContent='已开始计时。离开后倒计时仍会继续，返回本页可接着答题。'}
-else{
-if(!done)act('开始考试',()=>{e.stage='run';e.end=Date.now()+e.t*60000;persist();render()},true)
-act('打印空白卷',()=>printSheet(false));act('打印答案',()=>printSheet(true))
-act('重新组卷',()=>{if(confirm('重新组卷会替换这份试卷和本次作答，继续吗？')){e=null;persist();setup()}})
-if(!done){$('items').innerHTML='<article><h2>试卷已生成</h2>点击开始考试后显示题目并倒计时。纸笔练习可直接打印空白卷，或在打印窗口另存为 PDF。</article>';return}
-score()}
-e.p.forEach((o,i)=>{
-let a=document.createElement('article');$('items').append(a);a.innerHTML='<small>单选 · '+(i+1)+'</small><h2>'+o.q+'</h2>'
-o.order.forEach((k,j)=>{let l=document.createElement('label');l.className='pick';l.innerHTML='<input type="radio" name="q'+i+'" '+(done?'disabled ':'')+(e.a[i]===k?'checked':'')+'> '+letters[j]+'. '+o.opts[k];l.onchange=()=>{if(Date.now()>=e.end)return finish();e.a[i]=k;persist();tick()};a.append(l)})
-if(done)a.insertAdjacentHTML('beforeend','<p class="why">'+(e.a[i]===o.ans?'正确':e.a[i]==null?'未作答':'答错')+' · 参考答案 '+letters[o.order.indexOf(o.ans)]+'　'+o.why+'</p>')})
-e.w.forEach((o,i)=>{let a=document.createElement('article');$('items').append(a);a.innerHTML='<small>主观题 · '+(i+1)+'</small><h2>'+o.q+'</h2><textarea aria-label="主观题 '+(i+1)+'" placeholder="写下过程或在纸上作答"></textarea>'
-let t=a.querySelector('textarea');t.value=e.draft[i]||'';t.readOnly=done;t.oninput=()=>{if(Date.now()>=e.end)return finish();e.draft[i]=t.value;persist();tick()}
-if(done){a.insertAdjacentHTML('beforeend','<p class="why">'+o.why+'</p><label>自评得分率（0–100%） <input type="number" min="0" max="100" value="'+(e.marks[i]??'')+'"></label>');a.querySelector('input').oninput=ev=>{let t=ev.target;if(!t.value)delete e.marks[i];else e.marks[i]=+ (t.value=Math.min(100,Math.max(0,+t.value)));persist();score()}}})
-tick()}
-function route(){let active=location.hash==='#exam';document.body.classList.toggle('exam',active);if(active)render();else box.replaceChildren()}
-window.addEventListener('hashchange',route);setInterval(tick,1000);route();tick()
-})()
-</script>
-</html>
+  const list=currentList();
+  el('list').innerHTML=list.length?list.map(cardHTML).join(''):'<div class="empty">当前筛选条件下没有题目，试试放宽章节、关键词或状态筛选。</div>';
+  updateStats();
+}
+function refreshCard(id){
+  const card=document.querySelector('.card[data-id="'+id+'"]');if(!card)return;
+  card.outerHTML=cardHTML(Object.assign({id},ITEMS[id]));
+}
+el('chSel').innerHTML='<option value="-1">全部章节（'+ITEMS.length+' 题）</option>'+CHAPS.map((c,i)=>'<option value="'+i+'">'+c+'</option>').join('');
+el('chSel').onchange=e=>{curCh=+e.target.value;randIds=null;render()};
+el('kw').oninput=e=>{curKw=e.target.value.trim();randIds=null;render()};
+el('stSel').onchange=e=>{curSt=e.target.value;randIds=null;render()};
+el('randBtn').onclick=()=>{
+  const pool=filteredAll().map(x=>x.id);
+  randIds=shuffle(pool).slice(0,10);
+  render();
+  window.scrollTo({top:el('list').offsetTop-150,behavior:'smooth'});
+};
+el('allBtn').onclick=()=>{randIds=null;render()};
+el('list').addEventListener('input',e=>{
+  const id=e.target.getAttribute('data-ta');if(id===null)return;
+  S.drafts[id]=e.target.value;save();
+  const badge=document.querySelector('[data-b="'+id+'"]');
+  if(badge&&!S.status[id])badge.textContent=S.drafts[id].trim()?'已写草稿':'未练习';
+});
+el('list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.reveal!==undefined){
+    const id=b.dataset.reveal;S.open[id]=!S.open[id];save();refreshCard(+id);
+    if(S.open[id]){const card=document.querySelector('.card[data-id="'+id+'"] .ans');if(card)card.scrollIntoView({block:'nearest'})}
+  }else if(b.dataset.rate){
+    const id=+b.dataset.id;S.status[id]=b.dataset.rate;save();
+    refreshCard(id);
+    if(curSt!=='all'||randIds===null&&curSt!=='all')render();
+  }
+});
+render();
+</script></body></html>
