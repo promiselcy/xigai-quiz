@@ -5,16 +5,16 @@
 <header><b>◈ CUC 期末刷题器</b><small>STUDY HUB</small></header>
 <h1>今天复习哪一科？</h1><div id="last">选择一门课，开始练习。</div>
 <main>
-<article><figure style="--bg:#c9f0e4;--ink:#146455">∿</figure><h2>智能传媒技术导论</h2><p>信号、数字媒体与人工智能</p><a href="./media-room.html">进入刷题室 <span>→</span></a></article>
+<article><figure style="--bg:#c9f0e4;--ink:#146455">∿</figure><h2>智能传媒技术导论</h2><p>7 份课件 · 28 道选择 · 14 道问答</p><a href="./media-room.html">课件专项 <span>→</span></a><a style="background:#edf1f4;color:#182d45;margin-top:9px;text-align:center;padding:10px 4px;font-size:14px" href="./media-room.html#exam">模拟考试 · 打印</a></article>
 <article><figure style="--bg:#ffe2cd;--ink:#ac4528">习</figure><h2>习概</h2><p>期末题库与主观题自测</p><a href="./xigai.html">开始刷题 <span>→</span></a></article>
-<article><figure style="--bg:#e1eaff;--ink:#2742ac">∫</figure><h2>高数刷题器</h2><p>6 章 · 48 题 · 含定积分的应用</p><a href="./gaoshu.html" rel="noopener">练习高数 <span>↗</span></a></article>
-<article><figure style="--bg:#ffe2ce;--ink:#722953">λ</figure><h2>线代刷题器</h2><p>5 章 · 40 道选择题 · 10 道主观题</p><div class="split"><a href="./xiandai.html">选择题 →</a><a href="./xiandai.html#written">主观题 →</a></div></article></main>
+<article><figure style="--bg:#e1eaff;--ink:#2742ac">∫</figure><h2>高数刷题器</h2><p>6 章 · 192 道选择 · 12 道解答</p><a href="./gaoshu.html" rel="noopener">高数练习 <span>↗</span></a><a style="background:#edf1f4;color:#182d45;margin-top:9px;text-align:center;padding:10px 4px;font-size:14px" href="./gaoshu.html#exam">模拟考试 · 打印</a></article>
+<article><figure style="--bg:#ffe2ce;--ink:#722953">λ</figure><h2>线代刷题器</h2><p>5 章 · 160 道选择 · 10 道主观</p><div class="split"><a href="./xiandai.html">选择题 →</a><a href="./xiandai.html#written">主观题 →</a></div><a style="background:#edf1f4;color:#182d45;margin-top:9px;text-align:center;padding:10px 4px;font-size:14px" href="./xiandai.html#exam">模拟考试 · 打印</a></article></main>
 
 <footer>CUC 期末刷题器 · 最近访问保存在当前浏览器</footer>
 <script>
 const links=[...document.querySelectorAll('a')];
-function recent(){try{let a=links[localStorage.getItem('cuc.route.v3')];if(a){let l=a.cloneNode(true);l.textContent=a.closest('article').querySelector('h2').textContent+(a.closest('.split')?' · '+a.textContent:'');document.querySelector('#last').replaceChildren('上次打开 · ',l)}}catch{}}
-links.forEach((a,i)=>a.onclick=()=>{try{localStorage.setItem('cuc.route.v3',i);recent()}catch{}});
+function recent(){try{let a=links[localStorage.getItem('cuc.route.v4')];if(a){let l=a.cloneNode(true);l.textContent=a.closest('article').querySelector('h2').textContent+(a.closest('.split')?' · '+a.textContent:'');document.querySelector('#last').replaceChildren('上次打开 · ',l)}}catch{}}
+links.forEach((a,i)=>a.onclick=()=>{try{localStorage.setItem('cuc.route.v4',i);recent()}catch{}});
 addEventListener('pageshow',recent)
 </script></html>
 
