@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>习概主观题 · 关键词自测批改</title>
+<style>
+  :root{
+    --paper:#f5f0e4; --card:#fffdf8; --ink:#1c2740; --ink-2:#44506a; --muted:#8b8372;
+    --line:#e6ddc9; --line-soft:#efe8d8; --red:#b23a2f; --red-deep:#8f2a21; --red-soft:#f8e7e2;
+    --green:#1e7a5b; --green-soft:#e3f1ea; --gold:#b4893f; --gold-soft:#f6ecd8;
+    --shadow:0 10px 30px rgba(40,32,18,.07); --shadow-sm:0 2px 8px rgba(40,32,18,.06);
+    --serif:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:var(--sans);color:var(--ink);
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(180,137,63,.10), transparent 60%),
+      radial-gradient(900px 480px at -10% 5%, rgba(178,58,47,.06), transparent 60%),
+      var(--paper);
+    background-attachment:fixed; line-height:1.65; font-size:16px;
+  }
+  button{font-family:inherit;cursor:pointer}
+  .app{max-width:960px;margin:0 auto;padding:0 22px 90px}
+
+  /* 顶部 */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0 14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:13px}
+  .seal{width:46px;height:46px;border-radius:11px;background:linear-gradient(145deg,#c04435,#96271d);color:#fff8ec;display:grid;place-items:center;font-family:var(--serif);font-size:25px;font-weight:700;box-shadow:0 6px 14px rgba(150,39,29,.28)}
+  .brand h1{font-family:var(--serif);font-size:23px;margin:0;letter-spacing:1px;line-height:1.2}
+  .brand p{margin:2px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.4px}
+  .top-stat{display:flex;gap:10px}
+  .mini{background:rgba(255,253,248,.8);border:1px solid var(--line);border-radius:12px;padding:6px 14px;text-align:center;min-width:76px;backdrop-filter:blur(6px)}
+  .mini b{display:block;font-size:19px;font-family:Georgia,serif;color:var(--red);line-height:1.2}
+  .mini span{font-size:11.5px;color:var(--muted)}
+  .mini.green b{color:var(--green)}
+  .mini.gold b{color:var(--gold)}
+
+  .tabbar{display:flex;gap:6px;background:rgba(255,253,248,.72);border:1px solid var(--line);padding:6px;border-radius:16px;position:sticky;top:12px;z-index:30;backdrop-filter:blur(10px);box-shadow:var(--shadow-sm);margin-bottom:24px}
+  .tab{flex:1;white-space:nowrap;border:none;background:transparent;padding:10px 16px;border-radius:11px;font-size:15px;color:var(--ink-2);font-weight:600;transition:.2s;letter-spacing:.3px}
+  .tab:hover{background:#f3ecdd}
+  .tab.active{background:var(--ink);color:#fdf8ee;box-shadow:0 4px 10px rgba(28,39,64,.22)}
+
+  /* 通用面板/按钮 */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 28px;box-shadow:var(--shadow);margin-bottom:22px}
+  .panel h3{font-family:var(--serif);font-size:20px;margin:0 0 4px;letter-spacing:.5px;display:flex;align-items:center;gap:9px}
+  .panel h3::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--red)}
+  .panel .sub{margin:0 0 18px;color:var(--muted);font-size:13px}
+  .btn{border:none;border-radius:12px;padding:12px 24px;font-size:15px;font-weight:700;letter-spacing:.5px;transition:.18s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+  .btn-primary{background:linear-gradient(135deg,#c04435,#a53126);color:#fff9f0;box-shadow:0 8px 18px rgba(165,49,38,.28)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(165,49,38,.34)}
+  .btn-ink{background:var(--ink);color:#f8f1e2;box-shadow:0 6px 14px rgba(28,39,64,.2)}
+  .btn-ink:hover{transform:translateY(-1px)}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink-2)}
+  .btn-ghost:hover{background:#f6efdf;border-color:#cdbfa4}
+  .btn-soft{background:var(--red-soft);color:var(--red-deep)}
+  .btn-soft:hover{background:#f4dcd5}
+  .btn-sm{padding:8px 15px;font-size:13px;border-radius:10px}
+  .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .actions.center{justify-content:center}
+
+  /* 首页 */
+  .hero{position:relative;overflow:hidden;border-radius:24px;padding:36px 40px 32px;color:#f8f1e2;background:linear-gradient(135deg,#1d2a47 0%,#26365a 55%,#324265 100%);box-shadow:0 18px 40px rgba(28,39,64,.25);margin-bottom:20px}
+  .hero::after{content:"";position:absolute;right:-70px;top:-90px;width:330px;height:330px;border-radius:50%;border:1px solid rgba(224,162,76,.28);box-shadow:0 0 0 38px rgba(224,162,76,.06),0 0 0 80px rgba(224,162,76,.04)}
+  .hero::before{content:"批";position:absolute;right:36px;bottom:-46px;font-family:var(--serif);font-size:190px;color:rgba(255,255,255,.045);line-height:1;pointer-events:none}
+  .hero .eyebrow{font-size:12.5px;letter-spacing:3px;color:#e0b877;margin-bottom:10px}
+  .hero h2{font-family:var(--serif);font-size:33px;margin:0 0 10px;letter-spacing:1px;line-height:1.32;position:relative;z-index:2}
+  .hero p{margin:0;color:#c9d2e4;font-size:14.5px;max-width:620px;position:relative;z-index:2}
+  .hero .hero-tags{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;position:relative;z-index:2}
+  .hero .hero-tags span{font-size:12.5px;padding:4px 12px;border-radius:20px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);color:#e8e0cf}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 18px;box-shadow:var(--shadow-sm)}
+  .stat .num{font-family:Georgia,serif;font-size:29px;color:var(--ink);line-height:1.15}
+  .stat .num small{font-size:13px;color:var(--muted);font-family:var(--sans);margin-left:2px}
+  .stat .lab{font-size:12.5px;color:var(--muted);margin-top:2px;letter-spacing:.4px}
+  .stat.red .num{color:var(--red)} .stat.green .num{color:var(--green)} .stat.gold .num{color:var(--gold)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+  .step{display:flex;gap:11px;align-items:flex-start;background:rgba(255,253,248,.72);border:1px dashed #d8caae;border-radius:14px;padding:12px 14px}
+  .step b.n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#f6ecd9;font-family:Georgia,serif;font-size:13px;display:grid;place-items:center;margin-top:1px}
+  .step div{font-size:12.8px;color:var(--ink-2);line-height:1.55}
+  .step div b{display:block;color:var(--ink);font-size:13.5px}
+
+  .chip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:20px}
+  .chip{position:relative;text-align:left;border:1px solid var(--line);background:#fbf7ee;border-radius:13px;padding:10px 13px 11px;transition:.18s;overflow:hidden}
+  .chip:hover{border-color:#cdbfa4;transform:translateY(-1px)}
+  .chip .c-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+  .chip .c-no{font-family:var(--serif);font-weight:700;font-size:14px;color:var(--ink)}
+  .chip .c-cnt{font-size:11px;color:var(--muted);font-family:Georgia,serif;white-space:nowrap}
+  .chip .c-title{font-size:12.3px;color:var(--ink-2);margin-top:2px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+  .chip .c-bar{height:3px;border-radius:2px;background:#ece3d0;margin-top:7px;overflow:hidden}
+  .chip .c-bar i{display:block;height:100%;background:var(--green);border-radius:2px;transition:.4s}
+  .chip.sel{border-color:var(--red);background:#fff6f2;box-shadow:0 0 0 2px rgba(178,58,47,.12)}
+  .chip.sel .c-no{color:var(--red)}
+  .chip.all{background:linear-gradient(135deg,#fffaf1,#f8efdd)}
+  .chip.all .c-title{min-height:0;-webkit-line-clamp:1}
+
+  .mode-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+  .mode-row .lbl{font-size:13px;color:var(--muted)}
+  .seg{display:inline-flex;background:#f0e8d8;border-radius:11px;padding:3px;gap:2px}
+  .seg button{border:none;background:transparent;padding:7px 16px;border-radius:9px;font-size:13.5px;color:var(--ink-2);font-weight:600}
+  .seg button.on{background:#fffdf8;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  .toggle{border:1px dashed var(--line);background:transparent;border-radius:10px;padding:7px 14px;font-size:13px;color:var(--ink-2);font-weight:600}
+  .toggle.on{background:var(--gold-soft);border-color:#e0c48f;color:#845c1a}
+
+  /* 练习 */
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .quiz-top .session-label{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.3px}
+  .progress{height:6px;border-radius:4px;background:#e9e0cd;overflow:hidden;margin-bottom:16px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,#c04435,#d9854b);border-radius:4px;transition:width .3s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 30px 24px;box-shadow:var(--shadow);position:relative;animation:fadeUp .28s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .qcard .qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.4px}
+  .badge{font-size:11.5px;padding:3px 10px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .badge.chap{background:var(--ink);color:#f5ecd9}
+  .badge.src{background:var(--red-soft);color:var(--red);margin-left:6px}
+  .badge.s0{background:#efe8d8;color:#7d7462}
+  .badge.s1{background:var(--gold-soft);color:#8a621f}
+  .badge.s2{background:var(--green-soft);color:var(--green)}
+  .qtext{font-family:var(--serif);font-size:22px;line-height:1.65;margin:0 0 20px;letter-spacing:.3px;font-weight:700;color:var(--ink)}
+  .write-box{background:#fbf8f0;border:1px solid var(--line-soft);border-radius:15px;padding:13px 15px 11px;margin-bottom:14px}
+  .write-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+  .write-head span{font-size:13.5px;font-weight:700;color:var(--ink)}
+  .write-head small{font-size:11.5px;color:var(--muted)}
+  #scratch{width:100%;min-height:86px;resize:vertical;border:1px solid #e3d8c3;border-radius:10px;background:#fffdf8;padding:10px 12px;font-size:14.5px;line-height:1.7;color:var(--ink);font-family:var(--sans);outline:none;transition:.15s}
+  #scratch:focus{border-color:#c9b692;box-shadow:0 0 0 3px rgba(180,137,63,.12)}
+  #scratch::placeholder{color:#b3a996}
+  #scratch[readonly]{background:#f6f1e6;color:var(--ink-2);cursor:default}
+  #scratch[readonly]:focus{border-color:#e3d8c3;box-shadow:none}
+  .reveal-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .reveal-row .hint{font-size:12px;color:var(--muted)}
+  kbd{display:inline-block;font-family:Georgia,serif;font-size:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:5px;padding:1px 6px;margin:0 1px}
+
+  /* 批改结果 */
+  .grade-card{--c:#1e7a5b;--soft:#e3f1ea;margin-top:16px;border:1px solid var(--line);border-radius:18px;padding:16px 18px 15px;background:linear-gradient(180deg,#fbf8ef,#fffdf8);animation:reveal .3s ease}
+  .grade-card.gB{--c:#b4893f;--soft:#f6ecd8}
+  .grade-card.gC{--c:#c06a2b;--soft:#f8eadb}
+  .grade-card.gD{--c:#b23a2f;--soft:#f8e7e2}
+  .grade-main{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .score-ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p) * 1%), #ece4d3 0)}
+  .score-ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#fffdf8}
+  .score-in{position:relative;z-index:1;text-align:center;line-height:1.1}
+  .score-in b{font-family:Georgia,serif;font-size:30px;color:var(--c)}
+  .score-in span{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+  .grade-info{flex:1;min-width:200px}
+  .grade-title{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);line-height:1.3}
+  .grade-tag{width:25px;height:25px;border-radius:7px;display:inline-grid;place-items:center;font-family:Georgia,serif;font-size:14px;font-weight:700;color:#fff;background:var(--c);flex:none}
+  .grade-comment{font-size:13.5px;color:var(--ink-2);margin:5px 0 4px}
+  .grade-meta{font-size:12px;color:var(--muted);letter-spacing:.3px}
+  .key-review{margin-top:13px;padding-top:12px;border-top:1px dashed #dccfb8;display:flex;flex-direction:column;gap:7px}
+  .kr-row{display:flex;gap:8px;align-items:flex-start}
+  .kr-lab{flex:none;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;margin-top:1px;white-space:nowrap;letter-spacing:.3px}
+  .kr-lab.ok{background:var(--green-soft);color:#145c44}
+  .kr-lab.part{background:var(--gold-soft);color:#845c1a}
+  .kr-lab.miss{background:#f8e7e2;color:#8f2a21}
+  .kr-chips{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+  .kchip{font-size:12px;padding:3px 10px;border-radius:20px;background:var(--gold-soft);color:#7c571c;border:1px solid #ead7b0;font-weight:600;line-height:1.5}
+  .kchip.ok{background:var(--green-soft);color:#145c44;border-color:#bfe0d1}
+  .kchip.part{background:var(--gold-soft);color:#7c571c;border-color:#ead7b0}
+  .kchip.miss{background:#faeae6;color:#8a2a21;border-color:#eccfc8;text-decoration:line-through;text-decoration-color:rgba(138,42,33,.35)}
+  .peek-note{margin-top:14px;font-size:12.5px;color:var(--muted);background:#fbf7ee;border:1px dashed #d8caae;border-radius:12px;padding:9px 13px}
+
+  .answer{display:none;margin-top:18px;border-top:1px dashed #dccfb8;padding-top:16px}
+  .answer.show{display:block;animation:reveal .3s ease}
+  @keyframes reveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+  .ans-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .ans-title{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--red-deep);display:flex;align-items:center;gap:8px}
+  .ans-title::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--red)}
+  .legend{display:flex;gap:12px;font-size:11.5px;color:var(--muted);flex-wrap:wrap;align-items:center}
+  .legend span{display:inline-flex;align-items:center;gap:4px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .dot.hit{background:#6fbf9f}.dot.part{background:#e2c078}.dot.miss{background:#e09a90}
+  .ans-keys{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px;align-items:center}
+  .ans-keys .klab{font-size:11.5px;color:var(--muted);margin-right:2px}
+  .ans-body{font-size:15px;line-height:1.9;color:#2a3350}
+  .ans-p{margin:0 0 10px;text-align:justify}
+  .ans-pt{display:flex;gap:6px;margin:0 0 10px;align-items:flex-start;text-align:justify}
+  .ans-pt .pt-n{flex:none;color:var(--red);font-weight:700;font-family:Georgia,"SimSun",serif;margin-top:0;white-space:nowrap}
+  .ans-pt .pt-x{flex:1;min-width:0}
+  mark.key{background:linear-gradient(transparent 58%, #f4dfab 58%);color:#7d241c;font-weight:700;padding:0 1px;border-radius:2px}
+  mark.key.hit{background:linear-gradient(transparent 58%, #bfe3d2 58%);color:#145c44}
+  mark.key.part{background:linear-gradient(transparent 58%, #f4dfab 58%);color:#7d571c}
+  mark.key.miss{background:linear-gradient(transparent 58%, #f2c9c3 58%);color:#8a2a21}
+
+  .qnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .qnav-pos{font-family:Georgia,serif;font-size:13px;color:var(--muted)}
+  .qnav-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+  /* 总结 */
+  .summary-box{text-align:center;padding:38px 30px 32px}
+  .done-mark{width:64px;height:64px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:30px;margin:0 auto 12px;border:2px solid #c2e0d0}
+  .summary-box h3{justify-content:center;font-size:24px;margin-bottom:6px}
+  .summary-box h3::before{display:none}
+  .summary-box .sub{margin-bottom:22px}
+  .sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:660px;margin:0 auto 22px}
+  .sum-cell{background:#fbf7ee;border:1px solid var(--line);border-radius:15px;padding:14px 10px}
+  .sum-cell b{display:block;font-family:Georgia,serif;font-size:28px;line-height:1.2}
+  .sum-cell span{font-size:12px;color:var(--muted)}
+  .sum-cell.g b{color:var(--green)} .sum-cell.y b{color:var(--gold)} .sum-cell.r b{color:var(--red)}
+  .weak-note{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+
+  /* 题库清单 */
+  .search{position:relative;margin-bottom:16px}
+  .search input{width:100%;border:1.5px solid var(--line);background:#fbf8f0;border-radius:13px;padding:12px 16px 12px 40px;font-size:14.5px;color:var(--ink);outline:none;font-family:var(--sans);transition:.15s}
+  .search input:focus{border-color:#c9b692;background:#fffdf8;box-shadow:0 0 0 3px rgba(180,137,63,.12)}
+  .search::before{content:"搜";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-weight:700;color:var(--gold);font-size:15px;pointer-events:none}
+  .lib-ch{display:flex;align-items:baseline;gap:8px;margin:18px 0 8px;padding-left:10px;border-left:4px solid var(--red);flex-wrap:wrap}
+  .lib-ch:first-child{margin-top:2px}
+  .lib-ch .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink)}
+  .lib-ch .t{font-size:12.5px;color:var(--muted)}
+  .lib-ch .c{margin-left:auto;font-family:Georgia,serif;font-size:11.5px;color:var(--muted)}
+  .lib-item{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#fbf8f0;border:1px solid var(--line-soft);border-radius:12px;padding:11px 13px;margin-bottom:7px;transition:.15s;color:var(--ink)}
+  .lib-item:hover{border-color:#d3c4a8;background:#fffaf0;transform:translateX(2px)}
+  .lib-item .li-no{flex:none;font-family:Georgia,serif;font-size:12px;color:var(--red);background:var(--red-soft);border-radius:7px;padding:2px 7px;margin-top:2px;min-width:26px;text-align:center;font-weight:700}
+  .lib-item .li-text{flex:1;font-size:14px;line-height:1.65;font-weight:600}
+  .lib-item .li-src{flex:none;font-size:10.5px;font-weight:700;color:var(--red);background:var(--red-soft);border-radius:6px;padding:1px 6px;margin-top:3px;white-space:nowrap}
+  .lib-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+  .lib-item .li-stat{flex:none;font-size:11px;padding:2px 9px;border-radius:20px;white-space:nowrap;font-weight:700;margin-top:3px}
+  .li-stat.st0{background:#efe8d8;color:#7d7462}.li-stat.st1{background:var(--gold-soft);color:#8a621f}.li-stat.st2{background:var(--green-soft);color:var(--green)}
+  mark.hit{background:#f6d98f;color:var(--ink);border-radius:2px;padding:0 1px}
+  .empty{text-align:center;padding:34px 10px;color:var(--muted);font-size:13.5px}
+  .empty .big{font-size:30px;margin-bottom:6px}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:rgba(28,39,64,.94);color:#f8f1e2;font-size:13px;padding:9px 18px;border-radius:24px;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:0 8px 20px rgba(0,0,0,.2);white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:820px){
+    .app{padding:0 14px 70px}
+    .hero{padding:26px 22px 24px}
+    .hero h2{font-size:26px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr}
+    .chip-grid{grid-template-columns:repeat(2,1fr)}
+    .panel{padding:20px 17px;border-radius:18px}
+    .qcard{padding:20px 16px 18px;border-radius:18px}
+    .qtext{font-size:19px;line-height:1.65}
+    .brand h1{font-size:20px}
+    .sum-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+    .qnav .btn{padding:10px 16px;font-size:14px}
+    .lib-item .li-text{font-size:13.5px}
+    .grade-card{padding:14px 14px 13px}
+    .grade-main{gap:14px}
+    .score-ring{width:76px;height:76px}
+    .score-in b{font-size:25px}
+    .grade-title{font-size:17px}
+    .top-stat{gap:7px}
+    .mini{padding:5px 10px;min-width:68px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="seal">批</div>
+      <div>
+        <h1>习概主观题 · 关键词自测</h1>
+        <p id="topSub">2026—2027 学年第一学期 · 主观题自测</p>
+      </div>
+    </div>
+    <div class="top-stat">
+      <div class="mini green"><b id="tsMastered">0</b><span>已掌握</span></div>
+      <div class="mini"><b id="tsFuzzy">0</b><span>待巩固</span></div>
+      <div class="mini gold"><b id="tsAvg">—</b><span>平均分</span></div>
+    </div>
+  </header>
+  <nav class="tabbar">
+    <button class="tab" id="tabPractice">练习</button>
+    <button class="tab" id="tabLibrary">题库清单</button>
+  </nav>
+  <main id="app"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"chapters":[{"no":"导论","title":"导论"},{"no":"第一章","title":"新时代坚持和发展中国特色社会主义"},{"no":"第二章","title":"以中国式现代化全面推进中华民族伟大复兴"},{"no":"第三章","title":"坚持党的领导"},{"no":"第四章","title":"坚持以人民为中心"},{"no":"第五章","title":"全面深化改革开放"},{"no":"第六章","title":"推动高质量发展"},{"no":"第七章","title":"社会主义现代化建设的教育、科技、人才战略"},{"no":"第八章","title":"发展全过程人民民主"},{"no":"第九章","title":"全面依法治国"},{"no":"第十章","title":"建设社会主义现代化文化强国"},{"no":"第十一章","title":"以保障和改善民生为重点加强社会建设"},{"no":"第十二章","title":"建设社会主义生态文明"},{"no":"第十三章","title":"维护和塑造国家安全"},{"no":"第十四章","title":"建设巩固国防和强大人民军队"},{"no":"第十五章","title":"坚持“一国两制”和推进祖国完全统一"},{"no":"第十六章","title":"中国特色大国外交和推动构建人类命运共同体"},{"no":"第十七章","title":"全面从严治党"}],"questions":[{"id":0,"ch":0,"no":1,"q":"习近平新时代中国特色社会主义思想创立的时代背景是什么？","keys":["理论背景","实践背景","时代背景","文化背景"],"blocks":[{"t":"pt","n":"（1）","x":"理论背景：马克思列宁主义是习近平新时代中国特色社会主义思想形成的理论基础。"},{"t":"pt","n":"（2）","x":"实践背景：中国共产党丰富的革命经验和治理经验是习近平新时代中国特色社会主义思想的理论之源。"},{"t":"pt","n":"（3）","x":"时代背景：习近平新时代中国特色社会主义思想是在中国特色社会主义进入新时代的历史背景下应运而生、顺势而成的。"},{"t":"pt","n":"（4）","x":"文化背景：中华优秀传统文化是习近平新时代中国特色社会主义思想形成的文化之源。"},{"t":"p","x":"习近平新时代中国特色社会主义思想根植于坚持和发展中国特色社会主义的伟大实践，是党和人民奋进新征程的行动指南，是划时代的思想火炬，对党和国家事业发展、对实现中华民族伟大复兴的中国梦、对构建人类命运共同体都具有重大而深远的意义。"},{"t":"p","x":"我们要始终坚持以习近平新时代中国特色社会主义思想为指导，在新征程上奋发图强创造新的历史伟业。"}]},{"id":1,"ch":0,"no":2,"q":"如何正确理解“两个结合”是习近平新时代中国特色社会主义思想创立的必由之路？","keys":["马克思主义基本原理同中国具体实际相结合","同中华优秀传统文化相结合","文化主体性","新的文化生命体","第一个结合","第二个结合"],"blocks":[{"t":"p","x":"“两个结合”，即把马克思主义基本原理同中国具体实际相结合（第一个结合）、同中华优秀传统文化相结合（第二个结合）。"},{"t":"p","x":"我们党坚持把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合，创立了习近平新时代中国特色社会主义思想，形成了习近平文化思想，巩固了中华民族的文化主体性。“结合”造就了一个有机统一的新的文化生命体，让经由“结合”而形成的新文化成为中国式现代化的文化形态。"},{"t":"pt","n":"（1）","x":"理论联系实际与实践相结合。习近平强调，党的一切工作必须从中国国情出发，从人民根本利益出发，必须联系实际、解决实际问题，这就要求我们在思想上、方法上、工作上始终与实际相结合，坚持理论联系实际，不断总结实践经验，推动理论不断丰富和发展。"},{"t":"pt","n":"（2）","x":"国内国际与经济政治的相结合。中国特色社会主义要坚持独立自主的和平外交政策，同时要把把握国际形势和国内形势的相互关系，充分利用国际市场和国际资源，积极参与全球治理，这就需要实现国内国际的良性互动，使国内国际两个方面相融合、相促进。"},{"t":"pt","n":"（3）","x":"现实与长远的结合。中国特色社会主义需要在解决当前问题的同时，注重长远规划，不能只看眼前利益，而忽视长远发展。必须坚持顾全大局、谋长远，综合考虑当前和长远、国内和国际、发展和安全等方面的因素，推动经济社会持续健康发展。"}]},{"id":2,"ch":0,"no":3,"q":"习近平新时代中国特色社会主义思想创立的历史地位？","keys":["马克思主义中国化新的飞跃","中华文化和中国精神的时代精华","全人类共同的思想财富"],"blocks":[{"t":"pt","n":"（1）","x":"习近平新时代中国特色社会主义思想实现了马克思主义中国化新的飞跃，在马克思主义发展史上具有十分重要的地位。"},{"t":"pt","n":"（2）","x":"习近平新时代中国特色社会主义思想是中华文化和中国精神的时代精华，在中华文化发展史上具有十分重要的地位。"},{"t":"pt","n":"（3）","x":"习近平新时代中国特色社会主义思想是全人类共同的思想财富，在人类思想发展史上具有十分重要的地位。"},{"t":"p","x":"习近平新时代中国特色社会主义思想，既牢牢立足中国实际又放眼当今世界，既坚定维护中国的核心利益又推动世界的共同发展，既为中国人民谋幸福又为世界人民谋发展，既为中华民族谋复兴又为人类进步事业作贡献，既是中国人民的行动指南也是全人类共同的思想财富，具有重大的历史意义和世界意义。"}]},{"id":3,"ch":1,"no":1,"q":"为什么说中国特色社会主义是历史和人民的选择？","keys":["历史和人民的选择","改革开放40多年","新中国成立70多年","伟大社会革命100多年","世界社会主义500多年","中华文明5000多年"],"blocks":[{"t":"p","x":"中国特色社会主义具有深厚的历史渊源和广泛的现实基础，是实现中华民族伟大复兴的正确道路。"},{"t":"pt","n":"（1）","x":"以毛泽东同志为主要代表的中国共产党人，把马克思列宁主义基本原理同中国具体实际相结合，提出经过新民主主义革命走向社会主义的正确理论，为中国革命指明了方向。经过长期浴血奋斗，我们党团结带领全国各族人民，完成了新民主主义革命，建立了中华人民共和国，确立了社会主义基本制度，对适合中国国情的社会主义道路进行了初步探索，实现了中华民族有史以来最为广泛而深刻的社会变革。中国共产党带领中国人民进行的伟大奋斗，彻底改变了中国人民的命运和中国的面貌，使中国走上了社会主义这条康庄大道。"},{"t":"pt","n":"（2）","x":"以邓小平同志为主要代表的中国共产党人，在中国发展的重大历史关头，作出把党和国家工作中心转移到经济建设上来、实行改革开放的历史性决策，提出走自己的路、建设中国特色社会主义的科学论断，成功开创了中国特色社会主义。"},{"t":"pt","n":"（3）","x":"以江泽民同志为主要代表的中国共产党人，加深了对什么是社会主义、怎样建设社会主义和建设什么样的党、怎样建设党的认识，成功把中国特色社会主义推向21世纪。"},{"t":"pt","n":"（4）","x":"以胡锦涛同志为主要代表的中国共产党人，深刻认识和回答了新形势下实现什么样的发展、怎样发展等重大问题，成功在新形势下坚持和发展了中国特色社会主义。实践证明，中国特色社会主义道路是中国走向发展繁荣的正确道路。"},{"t":"pt","n":"（5）","x":"以习近平同志为主要代表的中国共产党人，准确把握历史新方位、时代新变化、实践新要求，不断深化对中国特色社会主义建设规律的认识，科学回答新时代坚持和发展中国特色社会主义的一系列重大理论和实践问题，明确新时代坚持和发展中国特色社会主义的基本方略，作出新时代中国特色社会主义发展的战略安排，统揽伟大斗争、伟大工程、伟大事业、伟大梦想，推进中国特色社会主义事业总体布局和战略布局，推动党和国家事业取得历史性成就、发生历史性变革，开创了中国特色社会主义新时代。"},{"t":"p","x":"中国特色社会主义不是从天上掉下来的，而是在改革开放40多年的伟大实践中得来的，是在新中国成立70多年的持续探索中得来的，是在中国共产党领导人民进行伟大社会革命100多年的实践中得来的，是在近代以来中华民族由衰到盛180多年的历史进程中得来的，是在世界社会主义500多年波澜壮阔的发展历程中得来的，是在对中华文明5000多年的传承发展中得来的。这是历史的结论、人民的选择。"}]},{"id":4,"ch":1,"no":2,"q":"为什么要坚定中国特色社会主义道路自信、理论自信、制度自信、文化自信？","keys":["举世瞩目的成就","正确理论","先进制度","独特的精神标识"],"blocks":[{"t":"pt","n":"（1）","x":"坚定道路自信，是因为中国特色社会主义道路引领中国取得了举世瞩目的成就，为推动中国发展进步开辟了广阔前景。只有这条道路而没有别的道路，能够引领中国进步、增进人民福祉、实现民族复兴。"},{"t":"pt","n":"（2）","x":"坚定理论自信，是因为中国特色社会主义理论体系是指导党和人民实现中华民族伟大复兴的正确理论，是立于时代前沿、与时俱进的科学理论。纵观世界政党发展史，没有哪一个政党像中国共产党这样如此重视理论创新，在实践基础上创造出如此系统丰富的科学理论，推动中华民族迎来了从站起来、富起来到强起来的伟大飞跃。这是我们理直气壮地坚定理论自信的坚实基础。"},{"t":"pt","n":"（3）","x":"坚定制度自信，是因为中国特色社会主义制度是具有鲜明中国特色、明显制度优势、强大自我完善能力的先进制度。事实证明，中国特色社会主义制度具有强大生命力和巨大优越性，是一套行得通、真管用、有效率的制度体系。"},{"t":"pt","n":"（4）","x":"坚定文化自信，是因为中国特色社会主义文化积淀着中华民族最深沉的精神追求，代表着中华民族独特的精神标识，是激励全党全国各族人民奋勇前进的强大精神力量。可以说，没有高度的文化自信，没有文化的繁荣兴盛，就没有中华民族伟大复兴。"}]},{"id":5,"ch":1,"no":3,"q":"“四个全面”战略布局的具体内容是什么？","keys":["全面建设社会主义现代化国家","全面深化改革","全面依法治国","全面从严治党","战略目标","战略举措"],"blocks":[{"t":"p","x":"“四个全面”战略布局，即全面建设社会主义现代化国家、全面深化改革、全面依法治国、全面从严治党。"},{"t":"pt","n":"（1）","x":"战略目标：全面建设社会主义现代化国家。"},{"t":"pt","n":"（2）","x":"三大战略举措：全面深化改革、全面依法治国、全面从严治党。"},{"t":"pt","n":"（3）","x":"相互关系：“四个全面”是新时代治国理政的总方略，战略目标与三大战略举措相互联系、相互促进，共同构成有机整体。"}]},{"id":6,"ch":2,"no":1,"q":"怎样理解中国式现代化的中国特色和本质要求？","keys":["人口规模巨大","全体人民共同富裕","物质文明和精神文明相协调","人与自然和谐共生","走和平发展道路","坚持中国共产党领导","实现高质量发展","全过程人民民主","人类命运共同体","人类文明新形态"],"blocks":[{"t":"p","x":"中国式现代化，是中国共产党领导的社会主义现代化，既有各国现代化的共同特征，更有基于自己国情的中国特色。"},{"t":"pt","n":"（1）","x":"中国特色：中国式现代化是人口规模巨大的现代化，是全体人民共同富裕的现代化，是物质文明和精神文明相协调的现代化，是人与自然和谐共生的现代化，是走和平发展道路的现代化。"},{"t":"pt","n":"（2）","x":"本质要求：坚持中国共产党领导，坚持中国特色社会主义，实现高质量发展，发展全过程人民民主，丰富人民精神世界，实现全体人民共同富裕，促进人与自然和谐共生，推动构建人类命运共同体，创造人类文明新形态。"},{"t":"p","x":"这一重要论断是我们党对中国式现代化理论的重要创新，为推进中国式现代化实践提供了行动指南，体现了我国现代化的内在规定性、本质属性、合规律性。"}]},{"id":7,"ch":2,"no":2,"q":"如何理解中国式现代化的重大意义？","keys":["立下标准指明方向","文明内涵","发展中国家现代化的新模式","谁的现代化、为了谁、依靠谁","苟日新、日日新"],"blocks":[{"t":"p","x":"中国式现代化为人类实现现代化立下标准指明方向，从人类文明史和中华文明史高度赋予现代化以文明内涵，开创了发展中国家现代化的新模式。中国式现代化的本质是中国共产党领导的社会主义现代化，回答了西方现代化不愿回答也无法回答的三个基本问题：谁的现代化、为了谁、依靠谁的现代化？中国式现代化不仅学习借鉴又超越了西方现代化模式，开创了文明古国、发展中国家现代化的新模式，而且以“苟日新、日日新”的文明底蕴赋予现代化新的内涵：文明如何适应时代之变、世界之变，如何回应人民之问？"}]},{"id":8,"ch":3,"no":1,"q":"如何理解中国共产党领导是中国特色社会主义制度的最大优势？","keys":["最大国情","最本质的特征","最大优势","领导一切的","法治之魂"],"blocks":[{"t":"p","x":"办好中国的事情，关键在党，中国最大的国情就是中国共产党领导。深刻阐明了中国共产党的领导是中国发展的根本保证，为我们正确认识党在领导文化事业、坚持和巩固文化主体性方面的重要作用提供了根本遵循。中国共产党领导是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势。党政军民学，东西南北中，党是领导一切的。要深刻认识党的领导是我国社会主义法治之魂，是我国法治同西方资本主义国家法治最大的区别。必须坚持党对全面依法治国的领导，把党的领导贯彻到全面依法治国全过程和各方面。"}]},{"id":9,"ch":3,"no":2,"q":"如何理解加强党的全面领导为新时代党和国家事业发展提供了坚强保证？","keys":["根本保证","党中央集中统一领导","最高政治原则","总揽全局、协调各方","四梁八柱"],"blocks":[{"t":"p","x":"坚持党对一切工作的领导体现在党的科学理论和正确路线方针政策、党的执政能力和执政水平、党的严密组织体系和强大组织能力等各方面，具体的就突出体现在促进政治稳定、经济发展、民族团结、社会稳定上。习近平总书记指出：党的领导是做好党和国家各项工作的根本保证，是我国政治稳定、经济发展、民族团结、社会稳定的根本点，绝对不能有丝毫动摇。"},{"t":"p","x":"坚持党中央集中统一领导是党的最高政治原则，是一个成熟的马克思主义政党必须坚持的根本要求，任何时候、任何情况下都不能含糊和动摇。新时代党和国家事业之所以取得历史性成就、发生历史性变革，根本在于有习近平总书记作为党中央的核心、全党的核心，在于坚持和加强党中央集中统一领导。"},{"t":"p","x":"坚持党的全面领导，是因为中国共产党是统领中国特色社会主义各领域各方面的最高政治领导力量。中国特色社会主义大厦需要四梁八柱来支撑，党是贯穿其中的总的骨架；中国特色社会主义巨轮需要不断破浪前进，党是自始至终的领航力量。在改革发展稳定、内政外交国防、治党治国治军各项事业中，我们党始终处于总揽全局、协调各方的核心统领地位。无论是创造了世所罕见的经济快速发展奇迹和社会长期稳定奇迹，还是我国脱贫攻坚取得全面胜利，完成了消除绝对贫困的艰巨任务；无论是提出小康社会目标，不断改善人民生活，还是全面建成小康社会，开启全面建设社会主义现代化国家新征程，中国特色社会主义取得的一切进步和成就根本在于始终坚持党的全面领导。"}]},{"id":10,"ch":4,"no":1,"q":"如何理解“江山就是人民，人民就是江山”的深刻内涵？","keys":["主体力量","最大底气","主体地位","赤子之心","人心向背"],"blocks":[{"t":"p","x":"人民是历史发展和社会进步的主体力量，是真正的英雄，必须紧紧依靠人民创造历史伟业。党的根基在人民、血脉在人民、力量在人民，人民是党执政兴国的最大底气。党的一切执政活动，国家的一切治理活动，都要尊重人民主体地位，尊重人民首创精神，拜人民为师，把政治智慧的增长、治国理政本领的增强深深扎根于人民的创造性实践之中。历史充分证明，坚持人民主体地位，充分调动人民积极性，始终是我们党立于不败之地的强大根基。中国共产党自成立以来，始终坚持一切为了人民、一切依靠人民，永远保持对人民的赤子之心，永远同人民站在一起，始终代表中国最广大人民根本利益，没有任何自己特殊的利益，从来不代表任何利益集团、任何权势团体、任何特权阶层的利益。人心向背关系党的生死存亡。赢得人民信任，得到人民支持，党就能够克服任何困难，就能够无往而不胜。丢掉党的初心和使命，党就会改变性质、改变颜色，就会失去人民、失去未来，甚至走向失败。"}]},{"id":11,"ch":5,"no":1,"q":"新发展阶段要继续全面深化改革开放的原因与意义？","keys":["适应经济发展需要","美好生活的向往","国际合作与交流","社会进步与发展","国家治理水平","深刻革命","全面深化改革开放"],"blocks":[{"t":"pt","n":"（1）","x":"适应经济发展需要。随着中国经济的不断发展壮大，改革开放是适应经济发展需要的必然选择，只有不断深化改革开放，才能推动经济结构调整，提高经济效率，增强国家发展的活力和竞争力。"},{"t":"pt","n":"（2）","x":"满足人民对美好生活的向往。改革开放为人民提供了更多的机会和选择，改善了人民的生活水平。继续深化改革开放可以进一步释放生产力，提供更多就业机会，增加人民的收入，满足人民对美好生活的需求。"},{"t":"pt","n":"（3）","x":"促进国际合作与交流。随着全球化的发展，各国之间的相互依存程度日益加深。继续深化改革开放可以促进中国与其他国家的交流合作，实现互利共赢，共同应对全球性挑战。"},{"t":"pt","n":"（4）","x":"推动社会进步与发展。深化改革开放可以促进社会制度的完善，提高社会治理能力，增进社会公平正义，推动社会进步与发展。"},{"t":"pt","n":"（5）","x":"提高国家治理水平。继续深化改革开放可以完善国家治理体系和治理能力，提高国家治理水平，推动国家现代化建设。"},{"t":"p","x":"改革开放是中国取得巨大发展成就的根本动力和制度保障。全面深化改革开放可以不断激发市场活力和社会创造力，推动经济社会发展迈向更高水平。改革开放也是应对国际挑战和变化的重要手段。随着全球化的深入发展，中国需要更加乐观的态度面对国际挑战，继续推动改革开放，增强自身发展动力和国际竞争力。全面深化改革开放可以不断优化经济结构，提升产业竞争力，推动经济实现更高质量的发展，同时改革开放也有利于不断完善政府治理能力，提高社会管理水平，增强国家治理的现代化水平。"},{"t":"p","x":"新时代全面深化改革开放是一场深刻革命，是决定当代中国命运的关键一招，也是决定实现“两个一百年”奋斗目标、实现中华民族伟大复兴的关键一招。新征程上必须坚定不移把全面深化改革引向深入，坚定不移扩大高水平对外开放。"}]},{"id":12,"ch":5,"no":2,"q":"全面深化改革路线图（“六个紧紧围绕”）的主要内容是什么？","keys":["使市场在资源配置中起决定性作用","更好发挥政府作用","党的领导、人民当家作主、依法治国有机统一","社会主义核心价值体系","保障和改善民生","美丽中国","科学执政、民主执政、依法执政"],"blocks":[{"t":"p","x":"全面深化改革必须牢牢把握总目标，实施好“六个紧紧围绕”的路线图："},{"t":"pt","n":"（1）","x":"紧紧围绕使市场在资源配置中起决定性作用和更好发挥政府作用，深化经济体制改革。"},{"t":"pt","n":"（2）","x":"紧紧围绕坚持党的领导、人民当家作主、依法治国有机统一，深化政治体制改革。"},{"t":"pt","n":"（3）","x":"紧紧围绕建设社会主义核心价值体系和社会主义文化强国，深化文化体制改革。"},{"t":"pt","n":"（4）","x":"紧紧围绕更好保障和改善民生、促进社会公平正义，深化社会体制改革。"},{"t":"pt","n":"（5）","x":"紧紧围绕建设美丽中国，深化生态文明体制改革。"},{"t":"pt","n":"（6）","x":"紧紧围绕提高科学执政、民主执政、依法执政水平，深化党的建设制度改革。"}]},{"id":13,"ch":6,"no":1,"q":"为什么说我国经济发展进入了新阶段？","keys":["客观条件与环境发生巨大变化","社会主要矛盾","后发优势递减","高质量发展"],"blocks":[{"t":"p","x":"经过改革开放40年的发展，我国经济发展进入新时代，所面临的客观条件与环境发生了巨大变化：一方面，我国经济实力、科技实力、国防实力、综合国力进入世界前列，社会主要矛盾已经转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾，另一方面，经济发展的后发优势递减等问题凸显，迫切需要采取切实措施解决突出问题，按照高质量发展的要求，推动经济转型升级、持续健康发展。我国经济由高速增长阶段转向高质量发展阶段是经济发展客观规律使然，推动高质量发展是适应我国社会主要矛盾变化、如期全面建成小康社会和全面建成社会主义现代化强国的必然要求。"}]},{"id":14,"ch":6,"no":2,"q":"如何贯彻新发展理念？","keys":["统一思想、协调行动","以人民为中心","深化改革开放","系统观念","从政治上看问题"],"blocks":[{"t":"pt","n":"（1）","x":"切实提高贯彻新发展理念的自觉性。习近平总书记强调，新发展理念是一个整体，坚持新发展理念，全党全国要统一思想、协调行动、开拓前进。"},{"t":"pt","n":"（2）","x":"落实以人民为中心的发展思想。进入新发展阶段，完整、准确、全面贯彻新发展理念，必须更加注重共同富裕问题。"},{"t":"pt","n":"（3）","x":"继续深化改革开放。完整、准确、全面贯彻新发展理念，既要以新发展理念指导引领全面深化改革，又要通过深化改革为完整、准确、全面贯彻新发展理念提供体制机制保障。"},{"t":"pt","n":"（4）","x":"坚持系统观念。完整、准确、全面贯彻新发展理念，必须坚持系统观念，统筹国内国际两个大局，统筹“五位一体”总体布局和“四个全面”战略布局，加强前瞻性思考、全局性谋划、战略性布局、整体性推进。"},{"t":"pt","n":"（5）","x":"善于从政治上看问题。完整、准确、全面贯彻新发展理念，是经济社会发展的工作要求，也是十分重要的政治要求。越是形势复杂、任务艰巨，越要坚持党的全面领导和党中央集中统一领导，越要把党中央关于贯彻新发展理念的要求落实到工作中去。"}]},{"id":15,"ch":6,"no":3,"q":"如何理解构建新发展格局？怎样构建新发展格局？","keys":["国内大循环","国内国际双循环","战略基点","先手棋","扩大内需战略同深化供给侧结构性改革","实体经济","科技自立自强","自贸试验区","必然性"],"blocks":[{"t":"pt","n":"（1）","x":"深刻内涵：构建以国内大循环为主体、国内国际双循环相互促进的新发展格局。以国内大循环为主体，绝不是关起门来封闭运行，而是通过发挥内需潜力，使国内市场和国际市场更好联通，更好利用国内国际两个市场两种资源，提高在全球配置资源的能力。"},{"t":"pt","n":"（2）","x":"重大意义：构建新发展格局是推动高质量发展的战略基点，是把握未来发展主动权的战略部署、先手棋，是事关全局的系统性、深层次变革，是立足当前、着眼长远的战略谋划，也是塑造我国国际合作和竞争新优势的战略抉择。"},{"t":"pt","n":"（3）","x":"着力点：着力推动实施扩大内需战略同深化供给侧结构性改革有机结合；着力发展实体经济，坚持把发展经济的着力点放在实体经济上；着力加快科技自立自强，打好关键核心技术攻坚战，实现产业链供应链自主可控和安全稳定；着力推动产业链供应链优化升级。"},{"t":"pt","n":"（4）","x":"建设更高水平的开放型经济新体制：打造自贸试验区、自由贸易港等高水平开放平台，优化营商环境，深化双边、多边、区域合作，维护多边贸易体制，推动完善全球经济治理体系。"},{"t":"p","x":"从必然性看，构建新发展格局是适应我国发展新阶段要求、塑造国际合作和竞争新优势的必然选择，是把握未来发展主动权的战略部署和先手棋，是事关全局的系统性、深层次变革。"}]},{"id":16,"ch":6,"no":4,"q":"为什么必须要推进高质量发展？","keys":["新常态","新发展理念","社会主要矛盾变化","现代化经济体系"],"blocks":[{"t":"p","x":"中国特色社会主义进入了新时代，我国经济发展也进入了新时代。推动高质量发展既是保持经济持续健康发展的必然要求，也是适应我国社会主要矛盾变化和全面建设社会主义现代化国家的必然要求，更是遵循经济规律发展的必然要求。"},{"t":"pt","n":"（1）","x":"高质量发展是适应经济发展新常态的主动选择。我国经济发展进入了新常态，在这一大背景下，我们要立足大局、抓住根本，看清长期趋势、遵循经济规律，主动适应把握引领经济发展新常态。要牢固树立正确政绩观，不简单以GDP论英雄，不被短期经济指标的波动所左右，坚定不移实施创新驱动发展战略，主动担当、积极作为，推动我国经济在实现高质量发展上不断取得新进展。"},{"t":"pt","n":"（2）","x":"高质量发展是贯彻新发展理念的根本体现。发展理念是否对头，从根本上决定着发展成效乃至成败。党的十八大以来，以习近平同志为核心的党中央直面我国经济发展的深层次矛盾和问题，提出创新、协调、绿色、开放、共享的新发展理念，只有贯彻新发展理念才能增强发展动力、推动高质量发展。应该说，高质量发展，就是能够很好满足人民日益增长的美好生活需要的发展，是体现新发展理念的发展，是创新成为第一动力、协调成为内生特点、绿色成为普遍形态、开放成为必由之路、共享成为根本目的的发展。"},{"t":"pt","n":"（3）","x":"高质量发展是适应我国社会主要矛盾变化的必然要求。中国特色社会主义进入新时代，我国社会主要矛盾已经转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾，不平衡不充分的发展就是发展质量不高的直接表现，更好满足人民日益增长的美好生活需要，必须推动高质量发展。我们要重视量的发展，但更要解决质的问题，在质的大幅度提升中实现量的有效增长，给人民群众带来更多的获得感、幸福感、安全感。"},{"t":"pt","n":"（4）","x":"高质量发展是建设现代化经济体系的必由之路。建设现代化经济体系是跨越关口的迫切要求和我国发展的战略目标，实现这一战略目标，必须坚持质量第一、效益优先，推动经济发展质量变革、效率变革、动力变革，提高全要素生产率，不断增强我国经济创新力和竞争力。归根结底，就是要推动高质量发展，推动高质量发展是当前和今后一个时期确定发展思路、制定经济政策、实施宏观调控的根本要求。遵循这一根本要求，我们必须适应新时代、聚焦新目标、落实新部署，推动经济高质量发展，为全面建成小康社会、全面建设社会主义现代化强国奠定坚实物质基础。"}]},{"id":17,"ch":6,"no":5,"q":"社会主义基本经济制度包括什么？如何进一步坚持和完善社会主义基本经济制度？","keys":["公有制为主体","多种所有制经济共同发展","按劳分配为主体","多种分配方式并存","社会主义市场经济体制"],"blocks":[{"t":"p","x":"社会主义基本经济制度包括公有制为主体、多种所有制经济共同发展，按劳分配为主体、多种分配方式并存，社会主义市场经济体制。"},{"t":"pt","n":"（1）","x":"必须毫不动摇巩固和发展公有制经济，毫不动摇鼓励、支持、引导非公有制经济发展。"},{"t":"pt","n":"（2）","x":"坚持按劳分配为主体、多种分配方式并存。"},{"t":"pt","n":"（3）","x":"加快完善社会主义市场经济体制，充分发挥市场在资源配置中的决定性作用，更好发挥政府作用，让有效市场和有为政府相结合，让“看得见的手”和“看不见的手”相得益彰。"}]},{"id":18,"ch":7,"no":1,"q":"如何理解坚持教育优先发展、科技自立自强、人才引领驱动是中国式现代化的必然选择？","keys":["内在一致性","基础性、战略性支撑","关键基础","关键力量","关键支撑","第一生产力、第一资源、第一动力"],"blocks":[{"t":"p","x":"教育优先发展、科技自立自强、人才引领驱动具有内在一致性和相互支撑性，要把三者有机结合起来、一体统筹推进，形成推动高质量发展的倍增效应。“教育、科技、人才是全面建设社会主义现代化国家的基础性、战略性支撑。”其中，教育是推进中国式现代化的关键基础，科技是推进中国式现代化的关键力量，人才是推进中国式现代化的关键支撑。三者有机联系，通过协同配合、系统集成，共同塑造发展的新动能新优势。立足新时代、贯彻新要求、走好新征程，必须深刻把握教育、科技、人才工作的重要意义、重大使命和内在联系，必须坚持科技是第一生产力、人才是第一资源、创新是第一动力，以科教兴国、人才强国、创新驱动为重要着力点，为实现中国式现代化提供深厚基础、源源动力和坚实保障。"}]},{"id":19,"ch":7,"no":2,"q":"怎样办好人民满意教育？","keys":["新形势新任务","培养什么人、怎样培养人、为谁培养人","立德树人根本任务","教师队伍建设","教育高质量发展"],"blocks":[{"t":"pt","n":"（1）","x":"办好人民满意的教育，必须把握新形势新任务提出的新要求。进入新时代，改革开放和社会主义现代化建设、促进人的全面发展和社会全面进步对教育和学习提出了新的更高的要求。教育事关国家发展、事关民族未来。只有抓住机遇、超前布局，以更高远的历史站位、更宽广的国际视野、更深邃的战略眼光，对加快推进教育现代化、建设教育强国作出总体部署和战略设计，坚持把优先发展教育事业作为推动党和国家各项事业发展的重要先手棋，才能不断使教育同党和国家事业发展要求相适应、同人民群众期待相契合、同我国综合国力和国际地位相匹配。"},{"t":"pt","n":"（2）","x":"办好人民满意的教育，必须系统回答和解决“培养什么人、怎样培养人、为谁培养人”这一根本问题。我国是中国共产党领导的社会主义国家，这就决定了我们的教育必须把培养社会主义建设者和接班人作为根本任务，培养一代又一代拥护中国共产党领导和我国社会主义制度、立志为中国特色社会主义奋斗终身的有用人才。教师是立教之本、兴教之源，必须把教师队伍建设作为基础工作，建设一支宏大的高素质专业化教师队伍。改革是教育事业发展的根本动力，必须更加注重教育改革的系统性、整体性、协同性，以改革激活力、增动力。加强党对教育工作的全面领导，是办好教育的根本保证，必须牢牢掌握党对教育工作的领导权，坚持党对教育事业的全面领导。"},{"t":"pt","n":"（3）","x":"教育是提高人民综合素质、促进人的全面发展的重要途径，是民族振兴、社会进步的重要基石，是对中华民族伟大复兴具有决定性意义的事业。教育高质量发展，对于着力保持国泰民安的社会环境、进一步厚植经济社会发展底蕴、不断提升人民群众的教育获得感、幸福感、安全感具有重要意义。教育工作要立足新发展阶段，完整、准确、全面贯彻新发展理念，服务构建新发展格局，为全区经济社会发展作出新的贡献。教育高质量发展是关系长远、赢得未来的全局性战略，是开启现代化、迈向新征程的先导性工程，是顺应群众期盼、促进共同富裕的普惠性民生。切实把教育事业放在更加突出的位置，更加坚定地推进教育高质量发展，努力交出一份让党和人民满意的教育答卷。"}]},{"id":20,"ch":7,"no":3,"q":"如何理解实现高水平科技自立自强的重大意义？","keys":["提升科技创新能力","加强产业竞争力","增强国家安全","提升国际地位和形象"],"blocks":[{"t":"p","x":"加快实现高水平科技自立自强是一个国家科技发展的重要指向。这是因为，提升国家科技水平，不仅能够推动经济发展，促进社会进步，而且还能增强国家核心竞争力，提高国际地位和声誉。进一步地，高水平科技自立自强能够带来许多实质性的好处，具体如下："},{"t":"pt","n":"（1）","x":"提升科技创新能力。自主研发能力越强，国家在科技领域的竞争优势就越大，能够推动不同领域的科技创新。"},{"t":"pt","n":"（2）","x":"加强产业竞争力。高水平科技自立自强可以改善国家产业的技术结构和增加科技含量，从而提高产品的质量、降低成本，进而满足国内市场需求，提高产业竞争力。"},{"t":"pt","n":"（3）","x":"增强国家安全。高水平科技自立自强可以减少对于外来技术和装置的依赖，从而保障国家的安全。"},{"t":"pt","n":"（4）","x":"为提升国际地位和形象铺平道路。高水平科技研发和创新能力越强，国家在全球科技领域的影响力就越大，国际地位与声誉亦会得到提升。"},{"t":"p","x":"综上所述，高水平科技自立自强在推动国家发展、促进社会进步、提高竞争力、提升安全保障和增强国际地位等方面都具有重要的作用。"}]},{"id":21,"ch":7,"no":4,"q":"如何加快建设世界人才中心和创新高地？","keys":["人才是第一资源","破除体制机制障碍","全方位培养引进用好人才","优秀青年人才队伍","人才成长发展良好环境"],"blocks":[{"t":"pt","n":"（1）","x":"深化认识，牢固树立“人才是第一资源”的理念。深入学习领会习近平总书记关于人才工作的重要论述，增强贯彻落实的思想自觉、政治自觉、行动自觉，加大人才队伍建设方方面面的投入，完善党管人才工作机制，牢牢把握正确政治方向，全面建立人才工作目标责任制，抓好人才政策落地生根。"},{"t":"pt","n":"（2）","x":"综合改革，大力破除人才发展体制机制障碍。根据需要和实际向用人主体充分授权，同时完善用人单位自我约束和外部监督机制。积极为人才减负松绑，完善人才评价体系，建立差异化、分层分类的评价体系，统筹人才发展布局，完善人才调配机制。"},{"t":"pt","n":"（3）","x":"系统推进，全方位培养引进用好人才。提高人才自主培养能力，发挥高校主力军作用，统筹好基础研究人才、应用研究人才培养，完善学科交叉和交叉学科引导机制，鼓励社会参与，深化产学研紧密结合，坚持“走出去、引进来”相结合，建立以信任为基础的人才使用机制，为各级各类人才搭建干事创业平台。"},{"t":"pt","n":"（4）","x":"突出重点，持续加强优秀青年人才队伍培养。把造就规模宏大的青年人才队伍“四个面向”任务面前人人平等并向青年倾斜，统筹好事业留人、感情留人、待遇留人，设身处地为青年人才着想，支持青年人才更多参与国际合作，以实际行动讲好中国故事、发出中国声音、树立中国形象。"},{"t":"pt","n":"（5）","x":"形成合力，积极营造人才成长发展良好环境。厚植人才成长发展沃土，大力弘扬科学家精神，推动形成尊重知识、尊重人才、热爱科学、崇尚创新的社会风尚。"}]},{"id":22,"ch":8,"no":1,"q":"为什么我国不能搬来一座政治制度上的“飞来峰”？","keys":["物之不齐，物之情也","国情和性质相适应","普世价值","水土不服","扎根中国土壤"],"blocks":[{"t":"p","x":"政治制度不能盲目照搬。“物之不齐，物之情也。”一个国家的政治制度是由这个国家的经济社会基础所决定的。当今世界，有200多个国家和地区、2500多个民族，各国历史条件、经济基础、文化传统、价值观念等国情不同，决定了世界上不存在完全相同的政治制度，也不存在适用于一切国家的政治制度模式。一个国家实行什么样的政治制度，必须与这个国家的国情和性质相适应。古今中外，由于选错政治制度而导致社会动荡、国家分裂、人亡政息的例子比比皆是。回顾本世纪初，一些西方国家大肆宣扬所谓“普世价值”，疯狂推销所谓的民主制度，一些亚非拉国家受了蛊惑、纷纷效仿，结果不是陷入休克状态，就是跌入“中等收入陷阱”，如此“民主之殇”，究其根源就是盲目照搬他国政治制度，造成水土不服。中国也有类似教训。近代以来，无数仁人志士为探寻救国出路，照搬过西方政治制度模式的各种方案，尝试过君主立宪制、议会制、多党制等多种形式，但最终都没有成功。这些惨痛教训一再证明，世界上从来就没有定于一尊的政治制度，盲目照搬、刻意模仿，只能画虎类犬、东施效颦，从来都行不通。中国政治制度的巨大优势，就在于扎根中国土壤。事非经过不知难。中国共产党为“索我理想之中华”矢志不渝，带领中国人民经过艰苦卓绝的斗争，建立了人民当家作主的新中国。实行人民代表大会制度、中国共产党领导的多党合作和政治协商制度、民族区域自治制度以及基层群众自治制度等，成功建立起一套适合中国国情、符合人民利益的社会主义政治制度，走出了一条中国特色社会主义政治发展道路。"}]},{"id":23,"ch":8,"no":2,"q":"如何理解坚持党的领导、人民当家作主、依法治国有机统一？","keys":["有机统一","根本保证","本质特征","基本方式"],"blocks":[{"t":"p","x":"坚持党的领导、人民当家作主、依法治国有机统一是走中国特色社会主义政治发展道路的必然要求，是相互联系、内在统一、不可分割的有机整体，三者统一于我国社会主义民主政治伟大实践。"},{"t":"pt","n":"（1）","x":"党的领导是人民当家作主和依法治国的根本保证。只有坚持党的领导，才能坚持我国发展的社会主义方向，人民当家作主和依法治国才能有可靠的保证。因此，发展社会主义民主政治，建设社会主义政治文明，核心在于坚持党的领导。推进政治建设和政治体制改革，必须有利于坚持和改善党的领导，增强党和国家的活力，而决不能削弱党的领导。坚持党的领导，就要发挥党总揽全局、协调各方的领导核心作用，改进党的领导方式和执政方式，保证党领导人民有效治理国家。"},{"t":"pt","n":"（2）","x":"人民当家作主是社会主义民主政治的本质特征。党只有领导人民创造各种有效的当家作主的实现形式，坚持依法治国，才能充分实现人民当家作主的权利，巩固和发展党的执政地位。实现人民当家作主，就要扩大人民有序政治参与，保证人民依法实行民主选举、民主协商、民主决策、民主管理、民主监督，巩固基层政权，完善基层民主制度，保障人民知情权、参与权、表达权、监督权。"},{"t":"pt","n":"（3）","x":"依法治国是党领导人民治理国家的基本方式。人民在党的领导下，以宪法和法律治理国家，管理社会事务和经济文化事业，保障自己当家作主的各项权利，这是依法治国的实质。坚持依法治国，就要维护国家法制的统一、尊严、权威，加强人权法治保障，保证人民依法享有广泛权利和自由，健全依法决策机制，构建决策科学、执行坚决、监督有力的权力运行机制。党领导人民通过国家权力机关制定宪法和各项法律，又在宪法和法律范围内活动，严格依法办事，保证法律的实施，从而使党的领导、人民当家作主和依法治国有机统一起来。"},{"t":"p","x":"总之，党的领导、人民当家作主和依法治国应有机统一于建设中国特色社会主义民主政治的伟大实践之中，决不能把它们分割开来或对立起来。"}]},{"id":24,"ch":8,"no":3,"q":"如何健全和完善人民当家作主的制度体系？","keys":["人民代表大会制度","多党合作和政治协商制度","民族区域自治制度","基层群众自治制度","协商民主","爱国统一战线"],"blocks":[{"t":"p","x":"健全人民当家作主的制度体系，必须坚持和完善我国根本政治制度、基本政治制度，全面发展协商民主，巩固和发展最广泛的爱国统一战线。"},{"t":"pt","n":"（1）","x":"坚持和完善人民代表大会制度这一根本政治制度，支持和保证人民通过人民代表大会行使国家权力，扩大人民有序政治参与。"},{"t":"pt","n":"（2）","x":"坚持和完善中国共产党领导的多党合作和政治协商制度，发挥人民政协作为专门协商机构的作用，全面发展协商民主，广聚民意。"},{"t":"pt","n":"（3）","x":"坚持和完善民族区域自治制度，以铸牢中华民族共同体意识为主线，促进各民族共同团结奋斗、共同繁荣发展；坚持和完善基层群众自治制度，发展基层民主。"},{"t":"pt","n":"（4）","x":"巩固和发展最广泛的爱国统一战线，调动各方面积极性，凝聚起推进中华民族伟大复兴的磅礴力量。"}]},{"id":25,"ch":9,"no":1,"q":"如何正确认识建设社会主义法治国家必须坚持党的领导？","keys":["根本保障","中国特色社会主义道路","使命和责任","建设目标和方向"],"blocks":[{"t":"pt","n":"（1）","x":"坚持党的领导是建设社会主义法治国家的根本保障。作为中国特色社会主义的最高领导力量，党对国家法治建设的领导是保障国家长治久安的重要保证。在建设法治国家的过程中，必须坚持党的集中统一领导，确保党领导一切工作的原则得到全面贯彻和落实。"},{"t":"pt","n":"（2）","x":"坚持党的领导是确保法治建设走中国特色社会主义道路的根本保证。中国特色社会主义法治建设必须立足中国国情，符合中国实际，综合运用法治和党的领导相结合的原则。坚持党的领导，保证法治建设符合中国国情，有利于中国特色社会主义事业的顺利推进。"},{"t":"pt","n":"（3）","x":"坚持党的领导是确保法治国家的使命和责任得到贯彻的根本保障。作为中国特色社会主义法治国家，必须坚决维护党的领导地位，维护国家法治的根本利益，保证法治国家的使命和责任得到顺利贯彻。"},{"t":"pt","n":"（4）","x":"坚持党的领导是确保法治国家的建设目标和方向得到贯彻的根本保证。党是中国特色社会主义事业的领导核心，必须坚定不移地坚持党的领导，确保法治国家建设的目标和方向得到贯彻执行，为实现中华民族伟大复兴的中国梦不断努力。"}]},{"id":26,"ch":10,"no":1,"q":"如何理解意识形态工作是为国家立心、为民族立魂的工作？","keys":["观念的上层建筑","极端重要的工作","政治安全","根本制度"],"blocks":[{"t":"p","x":"“意识形态”是一个哲学范畴的词汇，是指一种观念的集合，简单来说就是对事物的认知。我们每个人都对这个世界都有着不同的认知，但是我们的认知终究会通过实践过程趋向真实的世界。在生活中我们在进行判断正误时，起作用的就是我们的意识形态。"},{"t":"p","x":"马克思主义认为，意识形态是“观念的上层建筑”，包括政治、法律、道德、哲学、艺术、宗教等。意识形态工作是为国家立心、为民族立魂的工作。意识形态安全是政治安全的重要组成部分，是实现国家利益的重要手段和维护国家安全的重要屏障。意识形态工作是党的一项极端重要的工作。能否做好意识形态工作事关党的前途命运，事关国家的长治久安，事关民族凝聚力和向心力。对马克思主义的信仰，对社会主义和共产主义的信念，是共产党人的政治灵魂；坚持马克思主义在意识形态领域指导地位的根本制度是根本保障。"}]},{"id":27,"ch":10,"no":2,"q":"结合自身实际，谈谈如何将社会主义核心价值观内化为精神追求，外化为自觉行动？","keys":["理论学习","反思自省","志愿活动","言传身教","社会实践"],"blocks":[{"t":"p","x":"可以通过学习相关的理论知识，如马克思主义、社会主义理论等，加深对社会主义核心价值观的理解，也可以通过反思自身的生活和行为，审视自己的思想与行为是否与社会主义核心价值观相契合，不断提升自己的思想境界和道德修养，力求将其内化为自己的精神追求。"},{"t":"p","x":"外化社会主义核心价值观为自觉行动则意味着将内在的追求转化为实际行动，影响他人、传播正能量。可以通过参与志愿活动、参加社会实践等方式，将社会主义核心价值观贯穿于实际行动中，比如热心公益、助人为乐、互帮互助等。也可以通过言传身教的方式，与他人分享社会主义核心价值观对自己的影响，鼓励他人积极践行社会主义核心价值观，共同营造和谐、文明的社会风气。"},{"t":"p","x":"作为新时代青年，内化社会主义核心价值观为精神追求，外化为自觉行动，需要我们不断学习、反思、传播和实践，只有在理论与实践相结合的过程中，才能真正将社会主义核心价值观融入到自己的思想和行为中。"}]},{"id":28,"ch":10,"no":3,"q":"马克思主义基本原理同中华优秀传统文化的高度契合体现在哪里？二者如何结合？","keys":["彼此依托、彼此融通、彼此成就","对人类社会发展规律的认识","人的解放和人的全面发展"],"blocks":[{"t":"p","x":"马克思主义基本原理体现着科学的世界观和方法论，贯穿着马克思主义的立场观点方法。马克思主义基本原理同中华优秀传统文化彼此依托、彼此融通、彼此成就。马克思主义基本原理倡导着社会主义制度，强调阶级斗争、生产方式和生产关系的矛盾，以及历史唯物主义和辩证唯物主义等理论。而中华优秀传统文化强调人文关怀、道德修养天人合一、和谐发展等观念，体现了中华民族的智慧和价值观。"},{"t":"p","x":"二者的高度契合体现在以下几个方面："},{"t":"pt","n":"（1）","x":"对人类社会发展规律的认识。马克思主义和中华优秀传统文化都强调了历史的辩证发展和社会的变革。马克思主义通过阶级斗争和生产方式的变革来解释历史的发展，而中华优秀传统文化则以天人合一、阴阳互补的观念来诠释历史和社会的演进。"},{"t":"pt","n":"（2）","x":"对人的解放和人的全面发展的追求。马克思主义强调了解放生产力，实现共产主义社会的理想。而中华优秀传统文化注重个体的内心修养和心灵的升华，追求人的全面发展和人的自由解放。"},{"t":"p","x":"结合马克思主义基本原理和中华优秀传统文化，可以实现对社会主义核心价值观和中华传统价值观的综合，通过吸收中华优秀传统文化中的人文关怀、道德修养等观念可以丰富和完善马克思主义的理论体系，使之更加符合中国国情。同时，马克思主义也为中华优秀传统文化提供了新的理论和实践基础，为中华文化的传承和发展提供了新的动力和方向。"}]},{"id":29,"ch":11,"no":1,"q":"为什么要“在发展中增进民生福祉”？","keys":["根本利益","出发点和落脚点","根和魂","全心全意为人民服务","政治密码"],"blocks":[{"t":"p","x":"在发展中增进民生福祉，要求必须坚持从人民的根本利益出发思考问题，把维护人民根本利益作为我们党最为重要的价值取向与目标追求。"},{"t":"p","x":"“为人民谋幸福为民族谋复兴，这既是我们党领导现代化建设的出发点和落脚点，也是新发展理念的‘根’和‘魂’。只有坚持以人民为中心的发展思想，坚持发展为了人民、发展依靠人民、发展成果由人民共享，才会有正确的发展观、现代化观。”在发展中增进民生福祉正是无数人秉持“不负人民”之心而作出的坚守与奋斗，汇聚成新时代中国昂扬奋进的洪流。"},{"t":"p","x":"在发展中增进民生福祉，充分体现了我们党全心全意为人民服务的根本宗旨，充分彰显出我们党坚持人民至上的执政理念和价值追求，深刻揭示了我们党历经考验磨难无往而不胜的“政治密码”。始终保持同人民群众的血肉联系，与人民心连心同呼吸、共命运，把人民立场和群众路线植根于思想、落实于行动，才能不断赢得了人民的衷心拥护和支持，拥有了无坚不摧、无往不胜的强大力量。"}]},{"id":30,"ch":12,"no":1,"q":"如何理解生态与文明之间的关系？","keys":["生态兴则文明兴，生态衰则文明衰","取之不尽用之不竭","效天法地","天人之际，合而为一"],"blocks":[{"t":"p","x":"“生态兴则文明兴，生态衰则文明衰”是习近平总书记在全国生态环境保护大会上关于生态文明的这一表述，既是对文明变迁的历史反思，也是对当今世界的现实观照。中华传统文化包含丰富的生态智慧，其内涵历久弥新，可以为我们今天建设生态文明提供有益启示和借鉴。"},{"t":"pt","n":"（1）","x":"大自然的资源并不是取之不尽用之不竭的。如果不加节制，取之过度，就会竭泽而渔。只有对生态加以保护、合理开发利用，才不会因伤害自然而最终伤害人类自身。"},{"t":"pt","n":"（2）","x":"自然法则不可违，人道必须顺应天道。人只能“效天法地”，将天之法则转化为人之准则，不妄为、不强为、不乱为，顺其自然，因势利导地处理好人与自然的关系。"},{"t":"pt","n":"（3）","x":"“天人之际，合而为一”。作为万物之灵的人类，“不可以立天下王”，而应尽人之性，赞助天地万物的变化和生长，使万物生生不息，这样人就可同天地并列三才，实现天地人和谐发展。"}]},{"id":31,"ch":12,"no":2,"q":"如何理解绿水青山与金山银山之间的关系？","keys":["绿水青山就是金山银山","辩证统一","保护生产力","发展生产力"],"blocks":[{"t":"p","x":"绿水青山就是金山银山，这是重要的发展理念，是实现可持续发展的内在要求，也是推进现代化建设的重大原则。习近平总书记指出：“我们既要绿水青山，也要金山银山。宁要绿水青山，不要金山银山，而且绿水青山就是金山银山。”这一重要论述阐明了经济发展和生态环境保护的关系，揭示了保护生态环境就是保护生产力、改善生态环境就是发展生产力的道理，指明了实现发展和保护协同共生的新路径。"},{"t":"p","x":"生态环境保护与经济发展不是矛盾对立的关系，而是辩证统一的关系。发展经济不能对资源和生态环境竭泽而渔，生态环境保护也不是舍弃经济发展而缘木求鱼。实践证明，经济发展不能以破坏生态为代价，不能把生态环境保护与经济发展割裂开来，更不能对立起来。表面上看，保护生态环境和发展经济存在一定矛盾，但从根本上讲，生态环境保护与经济发展是辩证统一、相辅相成的。保护生态环境就是保护自然价值和增值自然资本，就是保护经济社会发展潜力和后劲，使绿水青山得以持续转化为金山银山。"}]},{"id":32,"ch":12,"no":3,"q":"中国为全球环境治理作出了哪些重要贡献？","keys":["转变经济增长方式","巴黎气候协议","碳中和","清洁能源","科技投入"],"blocks":[{"t":"pt","n":"（1）","x":"转变经济增长方式，由消耗资源发展向注重生态文明发展转变。过去经济发展靠掠夺式开发，破坏了生态环境，现在则强调保护生态环境，强调人与自然和谐共生，不以牺牲生态环境为代价的发展。"},{"t":"pt","n":"（2）","x":"积极响应《巴黎气候协议》约定书，制定了低碳环保经济、碳中和等指标，并为此积极发展太阳能、风能、水电等清洁能源。"},{"t":"pt","n":"（3）","x":"加大科技投入，积极研究全球环境治理的新技术、新装备，并积极培养环境治理科技人才，特别是近年来向其他发展中国家提供技术装备、人才支持，帮助很多发展中国家参与全球环境治理工作。"}]},{"id":33,"ch":13,"no":1,"q":"为什么说政治安全是国家安全的根本？","keys":["首要任务","国家主权、政权、制度和意识形态的稳固","心脏","基础条件"],"blocks":[{"t":"p","x":"构建统筹各领域安全的新安全格局，必须把维护政治安全作为应对各领域安全风险挑战的首要任务。政治安全是国家安全的根本。政治安全涉及国家主权、政权、制度和意识形态的稳固，是一个国家最根本的需求，是一切国家生存和发展的基础条件。政治安全决定和影响着国家的经济安全、军事安全、社会安全等各个领域的安全。形象地说，在国家安全这一肌体中，政治安全是心脏，心脏停止了跳动，再强壮的肌体也会失去生机。没有政治安全的保障，其他领域的安全就无从谈起，其他领域的安全问题最终也会反映到维护政治安全上来。"}]},{"id":34,"ch":13,"no":2,"q":"如何理解统筹发展和安全的重要意义？","keys":["重大原则","战略选择","重要支点","必然要求","宝贵经验"],"blocks":[{"t":"p","x":"习近平总书记指出：“统筹发展和安全，增强忧患意识，做到居安思危，是我们党治国理政的一个重大原则。”统筹发展和安全，是我们党立足我国发展所处的新阶段、国家安全面临的新形势作出的战略选择，是统筹中华民族伟大复兴战略全局和世界百年未有之大变局的重要支点，是贯彻总体国家安全观的必然要求。"},{"t":"p","x":"统筹发展和安全是我们党历经磨难、不懈奋斗积累的宝贵经验，统筹发展和安全是有效应对外部风险挑战、赢得发展优势的必然要求，统筹发展和安全是全面建设社会主义现代化国家、实现中华民族伟大复兴的战略选择。"}]},{"id":35,"ch":14,"no":1,"q":"党在新时代的强军目标是什么？","keys":["听党指挥","能打胜仗","作风优良","世界一流军队","建军一百年"],"blocks":[{"t":"p","x":"党在新时代的强军目标是建设一支听党指挥、能打胜仗、作风优良的人民军队，把人民军队建设成为世界一流军队。"},{"t":"pt","n":"（1）","x":"听党指挥是灵魂，决定军队建设的政治方向。"},{"t":"pt","n":"（2）","x":"能打胜仗是核心，反映军队的根本职能和军队建设的根本指向。"},{"t":"pt","n":"（3）","x":"作风优良是保证，关系军队的性质、宗旨、本色。"},{"t":"pt","n":"（4）","x":"战略安排：确保2027年实现建军一百年奋斗目标，到2035年基本实现国防和军队现代化，到本世纪中叶把人民军队全面建成世界一流军队。"}]},{"id":36,"ch":15,"no":1,"q":"为什么说“一国两制”是中国特色社会主义的一个伟大创举？","keys":["伟大创举","新思路新方案","中国智慧","行得通、办得到、得人心","最佳方案","最佳制度"],"blocks":[{"t":"p","x":"习近平总书记指出，“一国两制”是中国特色社会主义的一个伟大创举，是中国为国际社会解决类似问题提供的一个新思路新方案，是中华民族为世界和平与发展作出的新贡献，凝结了海纳百川、有容乃大的中国智慧。"},{"t":"p","x":"“一国两制”是中国特色社会主义制度创新的重要成果。“一国两制”的成功实践维护了港澳的长期繁荣稳定。“一国两制”作为中国特色社会主义的一个伟大创举，已被历史证明是完全行得通、办得到、得人心的。随着中国特色社会主义进入新时代，“一国两制”事业也进入了新时代。"},{"t":"p","x":"“一国两制”实践取得了举世公认的成功。事实证明，“一国两制”这一伟大创举，是解决历史遗留的香港、澳门问题的最佳方案，也是香港、澳门回归后保持长期繁荣稳定的最佳制度，具有强大生命力。"}]},{"id":37,"ch":16,"no":1,"q":"为什么说当今世界百年未有之大变局加速演进？","keys":["大国博弈日趋激烈","不稳定性、不确定性","世纪疫情和乌克兰危机","新一轮科技和产业革命","战略机遇期","世界多极化","经济全球化","国际力量对比深刻变化","国际体系和国际秩序深度调整"],"blocks":[{"t":"pt","n":"（1）","x":"世界多极化、经济全球化、社会信息化、文化多样化深入发展，和平、发展、合作、共赢的历史潮流不可阻挡；同时，世界面临的不稳定性不确定性突出，全球性问题加剧，人类处在一个危机交织叠加、风险日益增多的时代。"},{"t":"pt","n":"（2）","x":"国际力量对比深刻变化。"},{"t":"pt","n":"（3）","x":"新一轮科技革命和产业变革深入发展。"},{"t":"pt","n":"（4）","x":"国际体系和国际秩序深度调整。"},{"t":"p","x":"当前，世界百年未有之大变局加速演进，大国博弈日趋激烈，国际环境更加错综复杂，不稳定性、不确定性明显增加。世纪疫情和乌克兰危机相互交织，全球产业链供应链紊乱，大宗商品价格高企，能源供应紧张等风险频发，国际政治经济格局和全球治理体系加速演变。与此同时，新一轮科技和产业革命迅猛推进，正在重构全球创新版图、重塑全球经济结构。"},{"t":"p","x":"世界之变、时代之变、历史之变深刻揭示了百年变局变化范围之宏阔、变化程度之深刻、变化影响之久远，既为我们带来了大机遇，也为我们带来了大挑战。新征程上谋划和推进党和国家各项工作，必须深入分析国际国内大势，科学把握我们面临的战略机遇和风险挑战。未来5年是我国全面建设社会主义现代化国家开局起步的关键时期，国际政治经济形势错综复杂，充满变数，国内改革发展稳定的任务艰巨繁重。我们要增强机遇意识和风险意识，深刻认识和把握发展规律，因势利导、顺势而为，紧紧抓住并切实用好我国发展的重要战略机遇期，以正确的战略策略应变局、育新机、开新局。"}]},{"id":38,"ch":16,"no":2,"q":"构建人类命运共同体的丰富内涵和价值理念是什么？","keys":["持久和平","普遍安全","共同繁荣","开放包容","清洁美丽","合作共赢","平等互利","和平发展","文明交流互鉴"],"blocks":[{"t":"pt","n":"（1）","x":"坚持对话协商，建设一个持久和平的世界。建设一个持久和平的世界，根本要义在于国家之间构建平等相待、互商互谅的伙伴关系。"},{"t":"pt","n":"（2）","x":"坚持共建共享，建设一个普遍安全的世界。世上没有绝对安全的世外桃源，一国的安全不能建立在别国的动荡之上，他国的威胁也可能成为本国的挑战。"},{"t":"pt","n":"（3）","x":"坚持合作共赢，建设一个共同繁荣的世界。同舟共济，促进贸易和投资自由化便利化，推动经济全球化朝着更加开放、包容、普惠、平衡、共赢的方向发展。"},{"t":"pt","n":"（4）","x":"坚持交流互鉴，建设一个开放包容的世界。人类文明多样性是世界的基本特征，也是人类进步的源泉。"},{"t":"pt","n":"（5）","x":"坚持绿色低碳，建设一个清洁美丽的世界。人与自然共生共存，伤害自然最终将伤及人类。建设生态文明关乎人类未来。"},{"t":"p","x":"习近平新时代中国特色社会主义思想强调构建人类命运共同体的重要性，提出了系列与之相关的价值理念，首先强调了合作共赢的理念，认为国与国之间应该携手合作，共同应对全球性挑战，推动世界各国共同发展。其次提出了平等互利的原则，强调国与国之间应该平等相待，互利共赢，共同分享发展成果。同时强调了开放包容的态度，主张各国应该开放包容，相互交流合作，实现互利共赢。此外还强调了和平发展的理念，认为各国应该以和平发展为目标，推动全球和平与安全，最后提出了文明交流互鉴的理念，强调各国应该尊重彼此的文明，加强文明交流互鉴，实现多元共存。这些价值理念构建了人类命运共同体的基本框架，为推动全球合作与发展提供了重要的理论指导。"}]},{"id":39,"ch":16,"no":3,"q":"如何理解高质量共建“一带一路”是实现人类命运共同体目标的重要实践平台？","keys":["合作共赢","基础设施、贸易投资、金融合作","文明交流互鉴","重要实践平台"],"blocks":[{"t":"p","x":"高质量共建“一带一路”是实现人类命运共同体目标的重要实践平台，是因为“一带一路”倡议本身就是通过加强国际合作，促进共同发展，实现共赢的目标而提出的。"},{"t":"pt","n":"（1）","x":"以合作共赢为核心，通过互利共赢的方式推动各参与国家的经济发展和民生改善。这种合作模式不仅有助于解决各国发展不平衡和不充分的问题，也有助于增进各国人民的福祉，从而实现人类命运共同体的愿景。"},{"t":"pt","n":"（2）","x":"推动了基础设施建设、贸易投资、金融合作等领域的深度合作，为世界各国提供了更多的发展机遇。这种合作不仅有助于推动全球经济的繁荣，也有助于促进世界各国之间的和平与稳定，推动构建人类命运共同体的进程。"},{"t":"pt","n":"（3）","x":"提供了文明交流互鉴，促进不同文明之间的交流合作。这种文明交流有助于增进各国人民的相互了解和友谊，有助于促进世界文明的多样性与和谐共存，从而为构建人类命运共同体奠定了文化基础。"},{"t":"p","x":"因此，高质量共建“一带一路”不仅是实现经济繁荣的平台，更是构建人类命运共同体的重要实践平台。只有通过深化国际合作，促进共同发展，才能真正实现各国人民的共同利益，推动人类命运共同体的建设。"}]},{"id":40,"ch":17,"no":1,"q":"如何理解以伟大自我革命引领伟大社会革命？","keys":["人民性和革命性的必然要求","主心骨","最鲜明的品格","建党97年","古田会议","延安整风运动","四大考验","四种危险"],"blocks":[{"t":"pt","n":"（1）","x":"以党的伟大自我革命推动伟大社会革命，是马克思主义执政党人民性和革命性的必然要求。党的十九大报告指出，我们党的诞生，使得“中国人民谋求民族独立、人民解放和国家富强、人民幸福的斗争就有了主心骨”，究其原因就在于我们党作为马克思主义政党的人民性，除了国家、民族、人民的利益，我们党没有任何自己的特殊利益，不谋私利才能谋根本、谋大利，才能从党的性质和根本宗旨出发，从人民根本利益出发，从而不断推动伟大社会革命滚滚向前。另外，与马克思主义革命性相一致的，勇于自我革命，从严管党治党，是我们党最鲜明的品格。我们党97年历史，既是持续推进伟大社会革命的进步史，也是不断开展党的自我革命的奋斗史。在波澜壮阔的中国革命、建设、改革伟大实践中，我们党从不掩饰缺点、不回避问题、不文过饰非，有缺点克服缺点，有问题解决问题，有错误承认并纠正错误，才能历久弥坚、不断与时俱进。"},{"t":"pt","n":"（2）","x":"以党的伟大自我革命推动伟大社会革命，是我们党建党97年来得出的宝贵实践经验。自成立以来，我们党带领人民进行新民主主义革命，建立新中国，进行社会主义革命，建立社会主义基本制度，进行改革开放新的伟大革命，开辟中国特色社会主义道路。与伟大社会革命相呼应的，是在不同历史时期我们党开展的伟大自我革命。从1929年召开的古田会议，到1942年开始的延安整风运动，再到1978年关于真理与标准大讨论，等等，都是我们党自我革命的成功实践。特别是党的十八大以来，党中央作出全面从严治党的战略部署，以壮士断腕的决心和刮骨疗毒的勇气开展伟大自我革命，党在革命性锻造中更加坚强，从而确保了党始终走在时代前列，得到人民衷心拥护，始终成为中国特色社会主义事业的坚强领导核心。"},{"t":"pt","n":"（3）","x":"进行新时代伟大社会革命的使命任务，要求我们党必须继续进行伟大自我革命。“时代是出卷人，我们是答卷人，人民是阅卷人。”中国特色社会主义进入新时代，实现全面建成小康社会和中华民族伟大复兴的使命任务，要求我们党“自身必须始终过硬”。"},{"t":"p","x":"当前，我们党面临的执政环境复杂多变，影响党的先进性、弱化党的纯洁性的因素也复杂多变；同时，我们党面临的“四大考验”“四种危险”具有长期性复杂性，都要求我们重整行装再出发，以“越是艰险越向前”的英雄气概和“狭路相逢勇者胜”的斗争精神，以永远在路上的执着把全面从严治党引向深入，为新的起点上推动伟大社会革命提供坚强保障。"}]},{"id":41,"ch":1,"no":4,"q":"如何理解中国特色社会主义是党和人民取得的根本成就？","keys":["根本成就","根本原因","中国特色社会主义道路","理论体系","中国特色社会主义制度","中国特色社会主义文化","必由之路"],"blocks":[{"t":"p","x":"中国特色社会主义是党和人民历经千辛万苦、付出巨大代价取得的根本成就。改革开放以来我们取得一切成绩和进步的根本原因，归结起来就是：开辟了中国特色社会主义道路，形成了中国特色社会主义理论体系，确立了中国特色社会主义制度，发展了中国特色社会主义文化。"},{"t":"pt","n":"（1）","x":"中国特色社会主义道路是实现社会主义现代化的必由之路，是创造人民美好生活的必由之路。"},{"t":"pt","n":"（2）","x":"中国特色社会主义理论体系是指导党和人民实现中华民族伟大复兴的正确理论，是立于时代前沿、与时俱进的科学理论。"},{"t":"pt","n":"（3）","x":"中国特色社会主义制度是当代中国发展进步的根本制度保障，是具有鲜明中国特色、明显制度优势、强大自我完善能力的先进制度。"},{"t":"pt","n":"（4）","x":"中国特色社会主义文化是激励全党全国各族人民奋勇前进的强大精神力量。"},{"t":"p","x":"中国特色社会主义是科学社会主义理论逻辑和中国社会发展历史逻辑的辩证统一，是根植于中国大地、反映中国人民意愿、适应中国和时代发展进步要求的科学社会主义，是全面建成社会主义现代化强国、实现中华民族伟大复兴的必由之路。"}],"src":"教材课后思考"},{"id":42,"ch":1,"no":5,"q":"怎样认识我国发展新的历史方位？","keys":["新的历史方位","中国特色社会主义进入新时代","社会主要矛盾","美好生活需要","不平衡不充分的发展","社会主义初级阶段","最大发展中国家"],"blocks":[{"t":"p","x":"党的十八大以来，中国特色社会主义进入新时代，这是我国发展新的历史方位。"},{"t":"pt","n":"（1）","x":"新时代的科学内涵：是承前启后、继往开来、在新的历史条件下继续夺取中国特色社会主义伟大胜利的时代，是决胜全面建成小康社会、进而全面建设社会主义现代化强国的时代，是全国各族人民团结奋斗、不断创造美好生活、逐步实现全体人民共同富裕的时代，是全体中华儿女勠力同心、奋力实现中华民族伟大复兴中国梦的时代，是我国日益走近世界舞台中央、不断为人类作出更大贡献的时代。"},{"t":"pt","n":"（2）","x":"新时代我国社会主要矛盾已经转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾。我国社会主要矛盾的变化，没有改变我们对我国社会主义所处历史阶段的判断，我国仍处于并将长期处于社会主义初级阶段的基本国情没有变，我国是世界最大发展中国家的国际地位没有变。"},{"t":"pt","n":"（3）","x":"新时代是奋斗者的时代。要牢牢把握社会主义初级阶段这个基本国情，牢牢立足社会主义初级阶段这个最大实际，牢牢坚持党的基本路线这条党和国家的生命线、人民的幸福线。"}],"src":"教材课后思考"},{"id":43,"ch":1,"no":6,"q":"如何把握统筹推进“五位一体”总体布局和协调推进“四个全面”战略布局的重要意义？","keys":["五位一体","经济建设、政治建设、文化建设、社会建设、生态文明建设","四个全面","战略目标","战略举措","治国理政","全面发展、全面进步"],"blocks":[{"t":"p","x":"“五位一体”总体布局和“四个全面”战略布局是新时代治国理政的总方略，是习近平新时代中国特色社会主义思想的重要内容。"},{"t":"pt","n":"（1）","x":"“五位一体”总体布局：经济建设、政治建设、文化建设、社会建设、生态文明建设相互联系、相互促进，必须统筹推进，推动物质文明、政治文明、精神文明、社会文明、生态文明全面提升。"},{"t":"pt","n":"（2）","x":"“四个全面”战略布局：全面建设社会主义现代化国家、全面深化改革、全面依法治国、全面从严治党。其中，全面建设社会主义现代化国家是战略目标，全面深化改革、全面依法治国、全面从严治党是三大战略举措。"},{"t":"pt","n":"（3）","x":"重要意义：统筹推进“五位一体”总体布局和协调推进“四个全面”战略布局，体现了目标导向和问题导向的统一、战略和策略的统一，为全面建设社会主义现代化国家提供了根本遵循和行动指南，有利于推动中国特色社会主义事业全面发展、全面进步。"}],"src":"教材课后思考"},{"id":44,"ch":2,"no":3,"q":"如何理解中国梦与个人梦的关系？","keys":["国家富强、民族振兴、人民幸福","归根到底是人民的梦","创造者和享有者","紧紧依靠人民","国家好、民族好，大家才会好","个人梦","融入"],"blocks":[{"t":"p","x":"实现中华民族伟大复兴的中国梦，本质是国家富强、民族振兴、人民幸福。中国梦是历史的、现实的，也是未来的；是国家的、民族的，也是每一个中国人的。"},{"t":"pt","n":"（1）","x":"中国梦归根到底是人民的梦。人民是中国梦的主体，是中国梦的创造者和享有者。中国梦必须紧紧依靠人民来实现，必须不断为人民造福。"},{"t":"pt","n":"（2）","x":"中国梦是国家的梦、民族的梦，也是每一个中国人的梦。国家好、民族好，大家才会好。每个人的前途命运都与国家和民族的前途命运紧密相连。"},{"t":"pt","n":"（3）","x":"中国梦为个人梦提供了广阔舞台。把个人的理想追求融入国家和民族的事业中，把人生理想融入实现中华民族伟大复兴的中国梦，才能汇聚起实现中国梦的磅礴力量。广大青年要立志做有理想、敢担当、能吃苦、肯奋斗的新时代好青年。"}],"src":"教材课后思考"},{"id":45,"ch":2,"no":4,"q":"如何认识全面建成小康社会在我国社会主义现代化进程中的重大意义？","keys":["第一个百年奋斗目标","绝对贫困","中华民族伟大复兴","新的一大步","坚实基础","显著优势","里程碑"],"blocks":[{"t":"p","x":"全面建成小康社会是党的第一个百年奋斗目标，是我国社会主义现代化进程中的一个重要里程碑。"},{"t":"pt","n":"（1）","x":"全面建成小康社会，历史性地解决了绝对贫困问题，我国人民生活水平大幅提高，综合国力显著增强。"},{"t":"pt","n":"（2）","x":"全面建成小康社会，使中华民族伟大复兴向前迈出新的一大步，为全面建设社会主义现代化国家、向第二个百年奋斗目标进军奠定了坚实基础。"},{"t":"pt","n":"（3）","x":"如期全面建成小康社会，充分彰显了中国共产党领导和中国特色社会主义制度的显著优势，展现了中国人民的奋斗精神和中国力量，极大增强了全党全国各族人民的自信心和自豪感。"}],"src":"教材课后思考"},{"id":46,"ch":2,"no":5,"q":"为什么说中国式现代化创造了人类文明新形态？","keys":["人类文明新形态","物质文明、政治文明、精神文明、社会文明、生态文明","全体人民共同富裕","物质文明和精神文明相协调","人与自然和谐共生","走和平发展道路","以人民为中心","新的选择"],"blocks":[{"t":"p","x":"中国式现代化是中国共产党领导的社会主义现代化，既遵循现代化的一般规律，又具有鲜明的中国特色，创造了人类文明新形态。"},{"t":"pt","n":"（1）","x":"中国式现代化推动物质文明、政治文明、精神文明、社会文明、生态文明协调发展，坚持全体人民共同富裕、物质文明和精神文明相协调、人与自然和谐共生、走和平发展道路，实现了对西方现代化模式的超越。"},{"t":"pt","n":"（2）","x":"中国式现代化坚持以人民为中心，把实现人民对美好生活的向往作为现代化建设的出发点和落脚点，避免了西方现代化以资本为中心、两极分化、物质主义膨胀、对外扩张掠夺的弊端。"},{"t":"pt","n":"（3）","x":"中国式现代化拓展了发展中国家走向现代化的途径，为人类实现现代化提供了新的选择，为解决人类面临的共同问题贡献了中国智慧、中国方案、中国力量。"}],"src":"教材课后思考"},{"id":47,"ch":3,"no":3,"q":"如何认识中国最大的国情就是中国共产党的领导？","keys":["最大的国情","最本质的特征","最大优势","最高政治领导力量","历史和人民的选择","领导一切的","全面的、系统的、整体的"],"blocks":[{"t":"p","x":"中国最大的国情就是中国共产党的领导。中国共产党领导是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势，党是最高政治领导力量。"},{"t":"pt","n":"（1）","x":"中国共产党的领导是历史和人民的选择。没有中国共产党，就没有新中国，就没有中国特色社会主义，就没有中华民族伟大复兴。"},{"t":"pt","n":"（2）","x":"中国共产党是中国特色社会主义事业的领导核心。党政军民学，东西南北中，党是领导一切的。党的领导是全面的、系统的、整体的，必须落实到国家治理各领域各方面各环节。"},{"t":"pt","n":"（3）","x":"坚持和加强党的全面领导，关系党和国家前途命运。我们的全部事业都建立在这个基础之上，都根植于这个最本质特征和最大优势。办好中国的事情，关键在党。"}],"src":"教材课后思考"},{"id":48,"ch":3,"no":4,"q":"坚持党对一切工作的领导主要体现在哪些方面？","keys":["总揽全局、协调各方","把方向、谋大局、定政策、促改革、保落实","政治领导、思想领导、组织领导","大政方针","重大决策","推荐重要干部","健全党的领导制度体系"],"blocks":[{"t":"p","x":"坚持党对一切工作的领导，主要体现在把党的领导落实到治国理政的各领域各方面各环节。"},{"t":"pt","n":"（1）","x":"坚持党总揽全局、协调各方，发挥党把方向、谋大局、定政策、促改革、保落实的作用。"},{"t":"pt","n":"（2）","x":"坚持党的政治领导、思想领导、组织领导，把党的领导贯穿于经济工作、政治工作、文化工作、社会工作和生态文明建设以及国防和军队建设、外交工作等各个方面。"},{"t":"pt","n":"（3）","x":"党通过制定大政方针、作出重大决策、推荐重要干部、开展思想政治工作、发挥基层党组织和党员作用等方式，实施对一切工作的领导。"},{"t":"pt","n":"（4）","x":"坚持党对一切工作的领导，必须健全党的领导制度体系，完善党的领导体制机制，提高党科学执政、民主执政、依法执政水平。"}],"src":"教材课后思考"},{"id":49,"ch":3,"no":5,"q":"如何理解党中央集中统一领导是党的领导的最高原则？","keys":["最高原则","党中央集中统一领导","从胜利走向胜利","总揽全局、协调各方","政治意识、大局意识、核心意识、看齐意识","坚决维护","民主集中制"],"blocks":[{"t":"p","x":"党中央集中统一领导是党的领导的最高原则。维护党中央权威和集中统一领导，保证全党团结统一和行动一致，是我们党不断从胜利走向胜利的重要保证。"},{"t":"pt","n":"（1）","x":"事在四方，要在中央。党中央是坐镇中军帐的“帅”，车马炮各展其长，一盘棋大局分明。坚持党中央集中统一领导，才能确保党发挥总揽全局、协调各方的领导核心作用。"},{"t":"pt","n":"（2）","x":"坚持党中央集中统一领导，必须增强政治意识、大局意识、核心意识、看齐意识，坚定中国特色社会主义道路自信、理论自信、制度自信、文化自信，坚决维护习近平总书记党中央的核心、全党的核心地位，坚决维护党中央权威和集中统一领导。"},{"t":"pt","n":"（3）","x":"维护党中央权威和集中统一领导，同坚持民主集中制是一致的。必须坚持民主基础上的集中和集中指导下的民主相结合，确保党中央政令畅通、令行禁止。"}],"src":"教材课后思考"},{"id":50,"ch":3,"no":6,"q":"为什么要健全党中央对重大工作的领导体制？","keys":["党中央对重大工作的领导体制","党的领导制度体系","贯彻落实机制","决策议事协调","总揽全局、协调各方","把方向、谋大局、定政策、促改革","制度保障"],"blocks":[{"t":"p","x":"健全党中央对重大工作的领导体制，是坚持和加强党的全面领导、提高党的领导水平和执政能力的必然要求。"},{"t":"pt","n":"（1）","x":"健全党中央对重大工作的领导体制，是党的领导制度体系的重要组成部分，有利于把党的领导落实到党和国家事业各领域各方面各环节。"},{"t":"pt","n":"（2）","x":"通过完善党中央重大决策部署的贯彻落实机制、健全党中央决策议事协调机构等，有利于加强党中央对重大工作的集中统一领导，做到总揽全局、协调各方。"},{"t":"pt","n":"（3）","x":"有利于提高党把方向、谋大局、定政策、促改革的能力，确保党中央决策部署不折不扣落到实处，为全面建设社会主义现代化国家提供坚强制度保障。"}],"src":"教材课后思考"},{"id":51,"ch":4,"no":2,"q":"为什么说“党的根基在人民、血脉在人民、力量在人民”？","keys":["人民是历史的创造者","真正的英雄","根本政治立场","根基在人民、血脉在人民、力量在人民","全心全意为人民服务","最大底气","想在一起、干在一起"],"blocks":[{"t":"p","x":"人民是历史的创造者，是真正的英雄。人民立场是中国共产党的根本政治立场，党的根基在人民、血脉在人民、力量在人民。"},{"t":"pt","n":"（1）","x":"从党的性质宗旨看，中国共产党是中国工人阶级的先锋队，同时是中国人民和中华民族的先锋队，全心全意为人民服务是党的根本宗旨，党除了工人阶级和最广大人民的利益，没有自己特殊的利益。"},{"t":"pt","n":"（2）","x":"从党的历史和根基看，党来自人民、植根人民、服务人民，党的百年奋斗取得的伟大成就，是党团结带领人民共同奋斗的结果。"},{"t":"pt","n":"（3）","x":"从党的生机活力看，人民是党执政兴国的最大底气。只有始终同人民想在一起、干在一起，风雨同舟、同甘共苦，党才能始终赢得人民拥护和支持，永远立于不败之地。"}],"src":"教材课后思考"},{"id":52,"ch":4,"no":3,"q":"如何理解人民对美好生活的向往是党的奋斗目标？","keys":["人民对美好生活的向往","奋斗目标","以人民为中心的发展思想","发展为了人民、发展依靠人民、发展成果由人民共享","美好生活需要","共同富裕","获得感、幸福感、安全感"],"blocks":[{"t":"p","x":"习近平总书记指出，人民对美好生活的向往，就是我们的奋斗目标。这是由党的性质宗旨和初心使命决定的。"},{"t":"pt","n":"（1）","x":"人民对美好生活的向往是党的奋斗目标，体现了坚持以人民为中心的发展思想，要坚持发展为了人民、发展依靠人民、发展成果由人民共享。"},{"t":"pt","n":"（2）","x":"进入新时代，人民美好生活需要日益广泛，人民对美好生活的向往更加强烈、要求更加多样，期待更好的教育、更稳定的工作、更满意的收入、更可靠的社会保障、更高水平的医疗卫生服务、更舒适的居住条件、更优美的环境等。"},{"t":"pt","n":"（3）","x":"顺应人民对美好生活的向往，必须在发展中保障和改善民生，着力解决好人民群众急难愁盼问题，扎实推动全体人民共同富裕，不断增强人民群众的获得感、幸福感、安全感。"}],"src":"教材课后思考"},{"id":53,"ch":4,"no":4,"q":"如何理解“时代是出卷人，我们是答卷人，人民是阅卷人”？","keys":["时代是出卷人","我们是答卷人","人民是阅卷人","时代课题","初心使命","人民拥护不拥护、赞成不赞成","群众路线"],"blocks":[{"t":"p","x":"“时代是出卷人，我们是答卷人，人民是阅卷人”，是习近平总书记对中国共产党人初心使命的深刻阐述，回答了中国共产党人为谁执政、靠谁执政、怎样执政的根本问题。"},{"t":"pt","n":"（1）","x":"时代是出卷人，意味着党必须顺应时代潮流、回应时代课题，不断回答时代和实践提出的重大课题，始终站在时代前列。"},{"t":"pt","n":"（2）","x":"我们是答卷人，意味着党必须不忘初心、牢记使命，勇于担当、善于作为，以时不我待、只争朝夕的精神状态推进党和国家事业。"},{"t":"pt","n":"（3）","x":"人民是阅卷人，意味着党的工作成效必须由人民来评判，必须把人民拥护不拥护、赞成不赞成、高兴不高兴、答应不答应作为衡量一切工作得失的根本标准。"},{"t":"pt","n":"（4）","x":"要始终保持党同人民群众的血肉联系，贯彻党的群众路线，永远保持对人民的赤子之心，向历史和人民交出优异答卷。"}],"src":"教材课后思考"},{"id":54,"ch":4,"no":5,"q":"为什么要推动全体人民共同富裕取得更为明显的实质性进展？","keys":["共同富裕","本质要求","以人民为中心的发展思想","全体人民的富裕","物质生活和精神生活都富裕","高质量发展","三次分配","共建共享"],"blocks":[{"t":"p","x":"共同富裕是社会主义的本质要求，是中国式现代化的重要特征，是全体人民的共同愿望。"},{"t":"pt","n":"（1）","x":"推动共同富裕是坚持和发展中国特色社会主义的本质要求，体现了我们党以人民为中心的发展思想，是我们党始终不渝的奋斗目标。"},{"t":"pt","n":"（2）","x":"共同富裕是全体人民的富裕，是人民群众物质生活和精神生活都富裕，不是少数人的富裕，也不是整齐划一的平均主义。要在高质量发展中促进共同富裕，正确处理效率和公平的关系，构建初次分配、再分配、三次分配协调配套的基础性制度安排。"},{"t":"pt","n":"（3）","x":"要鼓励勤劳创新致富，坚持在发展中保障和改善民生，做到共建共享，分阶段推进，把促进全体人民共同富裕作为为人民谋幸福的着力点，不断取得更为明显的实质性进展。"}],"src":"教材课后思考"},{"id":55,"ch":5,"no":3,"q":"如何理解全面深化改革总目标？","keys":["完善和发展中国特色社会主义制度","推进国家治理体系和治理能力现代化","总目标","根本方向","实现路径","制度优势","治理效能"],"blocks":[{"t":"p","x":"全面深化改革的总目标是完善和发展中国特色社会主义制度，推进国家治理体系和治理能力现代化。"},{"t":"pt","n":"（1）","x":"总目标由两句话组成：前一句规定了根本方向，即中国特色社会主义道路；后一句规定了实现路径，即推进国家治理体系和治理能力现代化。两句话都讲，才是完整的。"},{"t":"pt","n":"（2）","x":"国家治理体系和治理能力是一个国家制度和制度执行能力的集中体现。推进国家治理体系和治理能力现代化，要适应时代变化，改革不适应实践发展要求的体制机制、法律法规，不断构建新的体制机制、法律法规。"},{"t":"pt","n":"（3）","x":"实现总目标，必须坚持党的领导、坚持中国特色社会主义制度，把制度优势转化为治理效能，为实现中华民族伟大复兴提供坚强制度保障。"}],"src":"教材课后思考"},{"id":56,"ch":5,"no":4,"q":"如何理解中国特色社会主义制度和国家治理体系的显著优势？","keys":["显著优势","集中统一领导","人民当家作主","全面依法治国","集中力量办大事","各民族一律平等","基本依据"],"blocks":[{"t":"p","x":"中国特色社会主义制度和国家治理体系具有多方面显著优势，是我们坚定“四个自信”的基本依据。"},{"t":"pt","n":"（1）","x":"坚持党的集中统一领导，坚持党的科学理论，保持政治稳定，确保国家始终沿着社会主义方向前进的显著优势。"},{"t":"pt","n":"（2）","x":"坚持人民当家作主，发展人民民主，密切联系群众，紧紧依靠人民推动国家发展的显著优势。"},{"t":"pt","n":"（3）","x":"坚持全面依法治国，建设社会主义法治国家，切实保障社会公平正义和人民权利的显著优势。"},{"t":"pt","n":"（4）","x":"坚持全国一盘棋，调动各方面积极性，集中力量办大事的显著优势；坚持各民族一律平等，铸牢中华民族共同体意识，实现共同团结奋斗、共同繁荣发展的显著优势。"},{"t":"pt","n":"（5）","x":"坚持公有制为主体、多种所有制经济共同发展和按劳分配为主体、多种分配方式并存，把社会主义制度和市场经济有机结合起来，不断解放和发展社会生产力的显著优势。这些显著优势，是我们坚定中国特色社会主义道路自信、理论自信、制度自信、文化自信的基本依据。"}],"src":"教材课后思考"},{"id":57,"ch":5,"no":5,"q":"如何理解“中国开放的大门只会越开越大”？","keys":["基本国策","开放的大门","经济全球化","高水平对外开放","制度型开放","共建“一带一路”","互利共赢","开放型世界经济"],"blocks":[{"t":"p","x":"开放带来进步，封闭必然落后。对外开放是我国的基本国策，中国开放的大门不会关闭，只会越开越大。"},{"t":"pt","n":"（1）","x":"实行对外开放是顺应经济全球化潮流、实现我国高质量发展的必然选择。中国的发展离不开世界，世界的发展也需要中国。"},{"t":"pt","n":"（2）","x":"新时代推进高水平对外开放，要稳步扩大制度型开放，加快建设贸易强国，推动共建“一带一路”高质量发展，维护多元稳定的国际经济格局和经贸关系。"},{"t":"pt","n":"（3）","x":"中国坚持对外开放的基本国策，奉行互利共赢的开放战略，以开放促改革、促发展、促创新，推动建设开放型世界经济，以中国新发展为世界提供新机遇。"}],"src":"教材课后思考"},{"id":58,"ch":6,"no":6,"q":"如何理解以新发展理念引领高质量发展？","keys":["创新、协调、绿色、开放、共享","第一动力","内在要求","必要条件","必由之路","根本目的","高质量发展","质量第一、效益优先"],"blocks":[{"t":"p","x":"发展是党执政兴国的第一要务。新时代我国经济发展的基本特征是由高速增长阶段转向高质量发展阶段，贯彻新发展理念是关系我国发展全局的一场深刻变革，必须以新发展理念引领高质量发展。"},{"t":"pt","n":"（1）","x":"新发展理念就是创新、协调、绿色、开放、共享的发展理念。创新是引领发展的第一动力，解决发展动力问题；协调是持续健康发展的内在要求，解决发展不平衡问题；绿色是永续发展的必要条件，解决人与自然和谐共生问题；开放是国家繁荣发展的必由之路，解决发展内外联动问题；共享是中国特色社会主义的本质要求，解决社会公平正义问题。"},{"t":"pt","n":"（2）","x":"高质量发展是体现新发展理念的发展，是创新成为第一动力、协调成为内生特点、绿色成为普遍形态、开放成为必由之路、共享成为根本目的的发展。"},{"t":"pt","n":"（3）","x":"必须完整、准确、全面贯彻新发展理念，坚持质量第一、效益优先，加快建设现代化经济体系，推动经济发展质量变革、效率变革、动力变革。"}],"src":"教材课后思考"},{"id":59,"ch":6,"no":7,"q":"如何理解我国社会主义基本经济制度的新概括及其重大意义？","keys":["公有制为主体、多种所有制经济共同发展","按劳分配为主体、多种分配方式并存","社会主义市场经济体制","新概括","内在联系","“两个毫不动摇”","制度保障"],"blocks":[{"t":"p","x":"党的十九届四中全会把“公有制为主体、多种所有制经济共同发展，按劳分配为主体、多种分配方式并存，社会主义市场经济体制”三项制度并列，作为社会主义基本经济制度，这是对社会主义基本经济制度的新概括。"},{"t":"pt","n":"（1）","x":"新概括把所有制结构、分配制度、资源配置方式统一起来，揭示了三者之间的内在联系，使基本经济制度的内涵更加完整、体系更加科学。"},{"t":"pt","n":"（2）","x":"新概括是对中国特色社会主义经济制度建设经验的科学总结，标志着我们党对社会主义经济建设规律的认识达到新高度。"},{"t":"pt","n":"（3）","x":"新概括有利于更好发挥社会主义制度优势，坚持“两个毫不动摇”，坚持按劳分配为主体、多种分配方式并存，加快完善社会主义市场经济体制，为高质量发展提供制度保障。"}],"src":"教材课后思考"},{"id":60,"ch":6,"no":8,"q":"如何认识建设现代化产业体系、全面推进乡村振兴、促进区域协调发展？","keys":["现代化产业体系","实体经济","新型工业化","乡村振兴","农业农村优先发展","农业强国","区域协调发展","优势互补"],"blocks":[{"t":"p","x":"建设现代化产业体系、全面推进乡村振兴、促进区域协调发展，是建设现代化经济体系、推动高质量发展的重要任务。"},{"t":"pt","n":"（1）","x":"建设现代化产业体系，要坚持把发展经济的着力点放在实体经济上，推进新型工业化，加快建设制造强国、质量强国、航天强国、交通强国、网络强国、数字中国。"},{"t":"pt","n":"（2）","x":"全面推进乡村振兴，要坚持农业农村优先发展，巩固拓展脱贫攻坚成果，加快建设农业强国，扎实推动乡村产业、人才、文化、生态、组织振兴，促进城乡融合发展。"},{"t":"pt","n":"（3）","x":"促进区域协调发展，要深入实施区域协调发展战略、区域重大战略、主体功能区战略、新型城镇化战略，优化重大生产力布局，构建优势互补、高质量发展的区域经济布局和国土空间体系。"}],"src":"教材课后思考"},{"id":61,"ch":7,"no":5,"q":"如何理解建设教育强国、科技强国、人才强国的内在一致性和相互支撑性？","keys":["基础性、战略性支撑","内在一致性","相互支撑","教育是国之大计、党之大计","科技是第一生产力","人才是第一资源","创新是第一动力","一体推进"],"blocks":[{"t":"p","x":"教育、科技、人才是全面建设社会主义现代化国家的基础性、战略性支撑。建设教育强国、科技强国、人才强国具有内在一致性和相互支撑性。"},{"t":"pt","n":"（1）","x":"教育是国之大计、党之大计，科技是第一生产力，人才是第一资源，创新是第一动力。三者相互联系、相互促进，统一于中国式现代化建设的伟大实践。"},{"t":"pt","n":"（2）","x":"教育是基础，科技是关键，人才是根本。教育培养人才、人才支撑科技、科技反哺教育，必须坚持教育发展、科技创新、人才培养一体推进。"},{"t":"pt","n":"（3）","x":"要深入实施科教兴国战略、人才强国战略、创新驱动发展战略，坚持教育优先发展、科技自立自强、人才引领驱动，形成推动高质量发展的倍增效应。"}],"src":"教材课后思考"},{"id":62,"ch":7,"no":6,"q":"如何理解教育在国家发展中的基础性先导性全局性地位？","keys":["民族振兴、社会进步的基石","基础性","先导性","全局性","教育优先发展","立德树人","教育强国"],"blocks":[{"t":"p","x":"教育是民族振兴、社会进步的基石，是提高国民素质、促进人的全面发展的根本途径，在国家发展中具有基础性、先导性、全局性地位。"},{"t":"pt","n":"（1）","x":"基础性：教育是培养人才的基础，是科技进步和经济社会发展的重要基础，必须坚持教育优先发展。"},{"t":"pt","n":"（2）","x":"先导性：教育引领未来，今天的教育就是明天的科技、后天的发展，必须适度超前发展教育。"},{"t":"pt","n":"（3）","x":"全局性：教育关系党和国家事业全局，关系亿万人民群众的切身利益。必须全面贯彻党的教育方针，落实立德树人根本任务，培养德智体美劳全面发展的社会主义建设者和接班人，加快建设教育强国，办好人民满意的教育。"}],"src":"教材课后思考"},{"id":63,"ch":7,"no":7,"q":"怎样建设人才强国？","keys":["人才强国","党管人才","尊重劳动、尊重知识、尊重人才、尊重创造","人才发展体制机制改革","人才评价体系","世界重要人才中心和创新高地","聚天下英才而用之"],"blocks":[{"t":"p","x":"人才是实现民族振兴、赢得国际竞争主动的战略资源。建设人才强国，必须坚持党管人才原则，深入实施人才强国战略。"},{"t":"pt","n":"（1）","x":"坚持党管人才，坚持尊重劳动、尊重知识、尊重人才、尊重创造，把各方面优秀人才集聚到党和人民事业中来。"},{"t":"pt","n":"（2）","x":"深化人才发展体制机制改革，向用人主体授权、为人才松绑，完善人才评价体系，营造识才爱才敬才用才的良好环境。"},{"t":"pt","n":"（3）","x":"加快建设世界重要人才中心和创新高地，培养造就大批德才兼备的高素质人才，聚天下英才而用之，为全面建设社会主义现代化国家提供人才支撑。"}],"src":"教材课后思考"},{"id":64,"ch":8,"no":4,"q":"怎样理解全过程人民民主是最广泛、最真实、最管用的民主？","keys":["全过程人民民主","最广泛","最真实","最管用","全链条、全方位、全覆盖","民主选举、民主协商、民主决策、民主管理、民主监督","人民当家作主","治理效能"],"blocks":[{"t":"p","x":"全过程人民民主是社会主义民主政治的本质属性，是最广泛、最真实、最管用的民主。"},{"t":"pt","n":"（1）","x":"最广泛：全过程人民民主是全链条、全方位、全覆盖的民主，贯穿民主选举、民主协商、民主决策、民主管理、民主监督各环节，覆盖国家政治生活和社会生活各方面。"},{"t":"pt","n":"（2）","x":"最真实：全过程人民民主不仅有完整的制度程序，而且有完整的参与实践，人民享有广泛的民主权利，人民当家作主具体地、现实地体现到党治国理政的政策措施上，体现到实现人民对美好生活向往的工作上。"},{"t":"pt","n":"（3）","x":"最管用：全过程人民民主能够有效防止选举时漫天许诺、选举后无人过问的现象，能够集中民智、反映民意、凝聚共识，把民主优势转化为治理效能。"}],"src":"教材课后思考"},{"id":65,"ch":8,"no":5,"q":"如何理解统一战线是凝聚人心、汇聚力量的强大法宝？","keys":["统一战线","强大法宝","大团结大联合","爱国统一战线","一致性和多样性","最大公约数","最大同心圆","铸牢中华民族共同体意识"],"blocks":[{"t":"p","x":"统一战线是党的总路线总政策的重要组成部分，是凝聚人心、汇聚力量的强大法宝。"},{"t":"pt","n":"（1）","x":"统一战线因团结而生，靠团结而兴。建立最广泛的统一战线，是党克敌制胜的重要法宝，也是党执政兴国的重要法宝。"},{"t":"pt","n":"（2）","x":"新时代爱国统一战线，是中国共产党领导的最广泛的爱国统一战线，以凝聚人心、汇聚力量为根本任务，坚持大团结大联合，正确处理一致性和多样性关系，寻求最大公约数，画出最大同心圆。"},{"t":"pt","n":"（3）","x":"必须巩固和发展最广泛的爱国统一战线，铸牢中华民族共同体意识，促进政党关系、民族关系、宗教关系、阶层关系、海内外同胞关系和谐，最大限度把全体中华儿女智慧和力量汇聚起来，为全面建设社会主义现代化国家、实现中华民族伟大复兴而团结奋斗。"}],"src":"教材课后思考"},{"id":66,"ch":9,"no":2,"q":"为什么说全面依法治国是国家治理的一场深刻革命？","keys":["深刻革命","治国理政的基本方式","本质要求","关系党执政兴国","关系人民幸福安康","关系党和国家长治久安","法治轨道","中国特色社会主义法治道路"],"blocks":[{"t":"p","x":"全面依法治国是国家治理的一场深刻革命，关系党执政兴国，关系人民幸福安康，关系党和国家长治久安。"},{"t":"pt","n":"（1）","x":"法治是治国理政的基本方式。全面依法治国是坚持和发展中国特色社会主义的本质要求和重要保障。"},{"t":"pt","n":"（2）","x":"全面依法治国是一场深刻革命，意味着国家治理方式和治理体系的深刻变革，要从传统的治理方式转向法治化治理，坚持在法治轨道上推进国家治理体系和治理能力现代化。"},{"t":"pt","n":"（3）","x":"坚持全面依法治国，必须坚持党的领导、人民当家作主、依法治国有机统一，坚持走中国特色社会主义法治道路，建设中国特色社会主义法治体系，建设社会主义法治国家。"}],"src":"教材课后思考"},{"id":67,"ch":9,"no":3,"q":"如何理解中国特色社会主义法治道路是全面依法治国的唯一正确道路？","keys":["唯一正确道路","中国特色社会主义法治道路","核心要义","坚持党的领导","坚持中国特色社会主义制度","中国特色社会主义法治理论","依法治国和以德治国相结合","从中国实际出发"],"blocks":[{"t":"p","x":"中国特色社会主义法治道路是社会主义法治建设成就和经验的集中体现，是建设社会主义法治国家的唯一正确道路。"},{"t":"pt","n":"（1）","x":"坚持中国特色社会主义法治道路，核心要义是坚持党的领导，坚持中国特色社会主义制度，贯彻中国特色社会主义法治理论。"},{"t":"pt","n":"（2）","x":"坚持中国特色社会主义法治道路，必须坚持党对全面依法治国的领导，坚持人民主体地位，坚持法律面前人人平等，坚持依法治国和以德治国相结合，坚持从中国实际出发。"},{"t":"pt","n":"（3）","x":"走中国特色社会主义法治道路，必须借鉴国外法治有益经验，但决不照搬照抄西方国家的法治理论和法治模式，要坚定不移走自己的路，在法治轨道上全面建设社会主义现代化国家。"}],"src":"教材课后思考"},{"id":68,"ch":9,"no":4,"q":"如何建设和完善中国特色社会主义法治体系？","keys":["中国特色社会主义法治体系","完备的法律规范体系","高效的法治实施体系","严密的法治监督体系","有力的法治保障体系","完善的党内法规体系","科学立法、严格执法、公正司法、全民守法","依规治党"],"blocks":[{"t":"p","x":"建设中国特色社会主义法治体系是全面依法治国的总目标和总抓手。"},{"t":"pt","n":"（1）","x":"加快形成完备的法律规范体系，加强重点领域、新兴领域、涉外领域立法，以良法促进发展、保障善治。"},{"t":"pt","n":"（2）","x":"加快形成高效的法治实施体系，深入推进科学立法、严格执法、公正司法、全民守法。"},{"t":"pt","n":"（3）","x":"加快形成严密的法治监督体系，健全党内监督、人大监督、民主监督、行政监督、司法监督、审计监督、社会监督、舆论监督等监督机制。"},{"t":"pt","n":"（4）","x":"加快形成有力的法治保障体系，加强政治保障、思想保障、组织保障、制度保障和人才保障；加快形成完善的党内法规体系，坚持依法治国和依规治党有机统一。"}],"src":"教材课后思考"},{"id":69,"ch":9,"no":5,"q":"怎样建设更高水平的法治中国？","keys":["法治中国","科学立法","严格执法","公正司法","全民守法","依宪治国、依宪执政","法治国家、法治政府、法治社会","司法体制综合配套改革","涉外法治"],"blocks":[{"t":"p","x":"建设更高水平的法治中国，必须围绕法治中国建设的总体目标，全面推进科学立法、严格执法、公正司法、全民守法。"},{"t":"pt","n":"（1）","x":"坚持依宪治国、依宪执政，坚持依法治国、依法执政、依法行政共同推进，坚持法治国家、法治政府、法治社会一体建设。"},{"t":"pt","n":"（2）","x":"推进科学立法，完善以宪法为核心的中国特色社会主义法律体系；推进严格执法，建设法治政府，做到严格规范公正文明执法。"},{"t":"pt","n":"（3）","x":"推进公正司法，深化司法体制综合配套改革，努力让人民群众在每一个司法案件中感受到公平正义；推进全民守法，使尊法学法守法用法成为全体人民的共同追求和自觉行动。"},{"t":"pt","n":"（4）","x":"加强涉外法治建设，加快涉外法治工作战略布局，运用法治手段维护国家主权、安全、发展利益。"}],"src":"教材课后思考"},{"id":70,"ch":10,"no":4,"q":"为什么说文化自信是一个国家、一个民族发展中最基本、最深沉、最持久的力量？","keys":["灵魂","文化自信","最基本、最深沉、最持久","更基础、更广泛、更深厚的自信","国运兴衰","独特的精神标识","社会主义文化强国"],"blocks":[{"t":"p","x":"文化是一个国家、一个民族的灵魂。没有高度的文化自信，没有文化的繁荣兴盛，就没有中华民族伟大复兴。"},{"t":"pt","n":"（1）","x":"文化自信是更基础、更广泛、更深厚的自信，是一个国家、一个民族发展中最基本、最深沉、最持久的力量。"},{"t":"pt","n":"（2）","x":"坚定文化自信，是事关国运兴衰、事关文化安全、事关民族精神独立性的大问题。国家、民族的强盛，总是以文化兴盛为支撑的。"},{"t":"pt","n":"（3）","x":"中国特色社会主义文化积淀着中华民族最深沉的精神追求，代表着中华民族独特的精神标识，是激励全党全国各族人民奋勇前进的强大精神力量。要坚定文化自信，推动中华文化繁荣兴盛，建设社会主义文化强国。"}],"src":"教材课后思考"},{"id":71,"ch":10,"no":5,"q":"如何理解以伟大建党精神为源头的中国共产党人精神谱系是中华民族的宝贵精神财富？","keys":["伟大建党精神","精神之源","坚持真理、坚守理想","践行初心、担当使命","不怕牺牲、英勇斗争","对党忠诚、不负人民","中国共产党人的精神谱系","宝贵精神财富"],"blocks":[{"t":"p","x":"一百多年前，中国共产党的先驱们创建了中国共产党，形成了坚持真理、坚守理想，践行初心、担当使命，不怕牺牲、英勇斗争，对党忠诚、不负人民的伟大建党精神，这是中国共产党的精神之源。"},{"t":"pt","n":"（1）","x":"在伟大建党精神引领下，我们党在长期奋斗中构建起中国共产党人的精神谱系，锤炼出鲜明的政治品格。"},{"t":"pt","n":"（2）","x":"中国共产党人精神谱系是中国共产党人践行初心使命、推进伟大事业的强大精神动力，是中华民族的宝贵精神财富，深深融入我们党、国家、民族、人民的血脉之中。"},{"t":"pt","n":"（3）","x":"新时代要弘扬以伟大建党精神为源头的中国共产党人精神谱系，赓续红色血脉，传承红色基因，坚定理想信念，为全面建设社会主义现代化国家、实现中华民族伟大复兴提供强大精神力量。"}],"src":"教材课后思考"},{"id":72,"ch":10,"no":6,"q":"如何推动中华优秀传统文化创造性转化、创新性发展？","keys":["中华优秀传统文化","创造性转化","创新性发展","守正创新","第二个结合","新的时代内涵","现代表达形式","不忘本来、吸收外来、面向未来"],"blocks":[{"t":"p","x":"中华优秀传统文化是中华民族的根和魂。推动中华优秀传统文化创造性转化、创新性发展，是建设社会主义文化强国的必然要求。"},{"t":"pt","n":"（1）","x":"坚持守正创新，坚持马克思主义基本原理同中华优秀传统文化相结合（即“第二个结合”），用马克思主义激活中华优秀传统文化中富有生命力的优秀因子并赋予新的时代内涵。"},{"t":"pt","n":"（2）","x":"推动创造性转化，就是要按照时代特点和要求，对那些至今仍有借鉴价值的内涵和陈旧的表现形式加以改造，赋予其新的时代内涵和现代表达形式。"},{"t":"pt","n":"（3）","x":"推动创新性发展，就是要按照时代的新进步新进展，对中华优秀传统文化的内涵加以补充、拓展、完善，增强其影响力和感召力。"},{"t":"pt","n":"（4）","x":"坚持不忘本来、吸收外来、面向未来，推动中华优秀传统文化同社会主义现代化建设相适应、同现代社会相协调，让中华文化展现出永久魅力和时代风采。"}],"src":"教材课后思考"},{"id":73,"ch":10,"no":7,"q":"为什么要像爱惜自己的生命一样保护好文化遗产？","keys":["文化遗产","基因和血脉","文脉","不可再生、不可替代","保护第一","挖掘价值","让文物活起来","文化自信"],"blocks":[{"t":"p","x":"文化遗产是老祖宗留下的宝贵财富，是中华文明源远流长、生生不息的见证，是不可再生、不可替代的珍贵资源。"},{"t":"pt","n":"（1）","x":"文化遗产承载着中华民族的基因和血脉，蕴含着丰富的历史信息、文化价值和民族精神，保护好文化遗产就是保护和传承中华文脉。"},{"t":"pt","n":"（2）","x":"保护文化遗产有利于坚定文化自信，增强民族认同感和自豪感，铸牢中华民族共同体意识，推动中华优秀传统文化创造性转化、创新性发展。"},{"t":"pt","n":"（3）","x":"要坚持保护第一、加强管理、挖掘价值、有效利用、让文物活起来的工作方针，健全文化遗产保护传承体制机制，像爱惜自己的生命一样保护好历史文化遗产，守护好中华文明的根脉。"}],"src":"教材课后思考"},{"id":74,"ch":11,"no":2,"q":"如何理解让人民生活幸福是“国之大者”？","keys":["国之大者","人民生活幸福","以人民为中心的发展思想","立党为公、执政为民","守的是人民的心","人民幸福之基","获得感、幸福感、安全感"],"blocks":[{"t":"p","x":"增进民生福祉是发展的根本目的。让人民生活幸福是“国之大者”，体现了我们党坚持以人民为中心的发展思想。"},{"t":"pt","n":"（1）","x":"为民造福是立党为公、执政为民的本质要求。中国共产党领导人民打江山、守江山，守的是人民的心。"},{"t":"pt","n":"（2）","x":"民生是人民幸福之基、社会和谐之本。只有把人民的安居乐业、安危冷暖放在心上，才能不断实现人民对美好生活的向往。"},{"t":"pt","n":"（3）","x":"必须把让人民过上好日子作为一切工作的出发点和落脚点，在发展中保障和改善民生，办好人民满意的教育、健全社会保障体系、推进健康中国建设，不断增强人民群众的获得感、幸福感、安全感。"}],"src":"教材课后思考"},{"id":75,"ch":11,"no":3,"q":"保障和改善民生应重点从哪些方面着手？","keys":["完善分配制度","就业优先战略","高质量充分就业","健全社会保障体系","健康中国","办好人民满意的教育","最关心最直接最现实的利益问题","尽力而为、量力而行"],"blocks":[{"t":"p","x":"保障和改善民生，要紧紧抓住人民最关心最直接最现实的利益问题，尽力而为、量力而行。"},{"t":"pt","n":"（1）","x":"完善分配制度，坚持按劳分配为主体、多种分配方式并存，努力提高居民收入在国民收入分配中的比重，增加低收入者收入，扩大中等收入群体。"},{"t":"pt","n":"（2）","x":"实施就业优先战略，强化就业优先政策，健全就业促进机制，促进高质量充分就业。"},{"t":"pt","n":"（3）","x":"健全社会保障体系，健全覆盖全民、统筹城乡、公平统一、安全规范、可持续的多层次社会保障体系。"},{"t":"pt","n":"（4）","x":"推进健康中国建设，把保障人民健康放在优先发展的战略位置；办好人民满意的教育，促进教育公平。加强和创新社会治理，在共建共治共享中增进人民福祉。"}],"src":"教材课后思考"},{"id":76,"ch":11,"no":4,"q":"为什么在推进社会治理现代化过程中要坚持共建共治共享？","keys":["共建共治共享","社会治理","以人民为中心","人人有责、人人尽责、人人享有","社会治理共同体","社会治理体系","平安中国"],"blocks":[{"t":"p","x":"共建共治共享是社会治理的基本格局，是推进社会治理现代化的重要原则。"},{"t":"pt","n":"（1）","x":"共建共治共享体现了以人民为中心的发展思想，社会治理必须为了人民、依靠人民、成果由人民共享。"},{"t":"pt","n":"（2）","x":"坚持共建共治共享，有利于建设人人有责、人人尽责、人人享有的社会治理共同体，调动各方面的积极性、主动性、创造性。"},{"t":"pt","n":"（3）","x":"有利于完善党委领导、政府负责、民主协商、社会协同、公众参与、法治保障、科技支撑的社会治理体系，提高社会治理社会化、法治化、智能化、专业化水平，建设更高水平的平安中国，维护社会和谐稳定。"}],"src":"教材课后思考"},{"id":77,"ch":12,"no":4,"q":"怎样加快发展方式绿色转型？","keys":["绿色化、低碳化","绿色生产方式和生活方式","产业结构、能源结构、交通运输结构","碳达峰碳中和","先立后破","能源革命","全面节约战略","循环经济"],"blocks":[{"t":"p","x":"推动经济社会发展绿色化、低碳化是实现高质量发展的关键环节。加快发展方式绿色转型，必须协同推进降碳、减污、扩绿、增长。"},{"t":"pt","n":"（1）","x":"加快形成绿色生产方式和生活方式，推动产业结构、能源结构、交通运输结构等调整优化，发展绿色低碳产业。"},{"t":"pt","n":"（2）","x":"积极稳妥推进碳达峰碳中和，坚持先立后破，深入推进能源革命，构建清洁低碳安全高效的能源体系。"},{"t":"pt","n":"（3）","x":"实施全面节约战略，推进各类资源节约集约利用，发展循环经济，加快构建废弃物循环利用体系。"},{"t":"pt","n":"（4）","x":"健全绿色发展的体制机制和政策体系，完善生态保护补偿制度，推动形成绿色低碳的生产方式和生活方式，建设人与自然和谐共生的现代化。"}],"src":"教材课后思考"},{"id":78,"ch":13,"no":3,"q":"如何认识新时代我国国家安全形势的新变化？","keys":["百年未有之大变局","深刻复杂变化","传统安全和非传统安全","相互交织","内涵和外延","战略机遇期","总体国家安全观","统筹发展和安全"],"blocks":[{"t":"p","x":"进入新时代，我国国家安全形势发生深刻复杂变化，我国面临的国家安全问题的复杂程度、艰巨程度明显加大。"},{"t":"pt","n":"（1）","x":"从国际看，世界百年未有之大变局加速演进，国际环境日趋复杂，外部环境不稳定不确定性明显增加，各种可以预见和难以预见的风险挑战增多。"},{"t":"pt","n":"（2）","x":"从国内看，我国改革发展稳定任务艰巨繁重，发展不平衡不充分问题仍然突出，各类矛盾风险交织叠加。"},{"t":"pt","n":"（3）","x":"从安全领域看，传统安全和非传统安全风险相互交织、相互影响，国家安全的内涵和外延比历史上任何时候都要丰富，时空领域比历史上任何时候都要宽广，内外因素比历史上任何时候都要复杂。"},{"t":"pt","n":"（4）","x":"总体来看，我国发展仍处于重要战略机遇期，机遇和挑战前所未有。必须坚持总体国家安全观，统筹发展和安全，增强忧患意识，做到居安思危。"}],"src":"教材课后思考"},{"id":79,"ch":13,"no":4,"q":"如何理解总体国家安全观的丰富内涵？","keys":["总体国家安全观","以人民安全为宗旨","以政治安全为根本","以经济安全为基础","以军事、科技、文化、社会安全为保障","以促进国际安全为依托","统筹发展和安全","中国特色国家安全道路"],"blocks":[{"t":"p","x":"总体国家安全观是一个内容丰富、开放包容、不断发展的思想体系。"},{"t":"pt","n":"（1）","x":"总体国家安全观以人民安全为宗旨，以政治安全为根本，以经济安全为基础，以军事、科技、文化、社会安全为保障，以促进国际安全为依托。"},{"t":"pt","n":"（2）","x":"坚持统筹发展和安全，统筹外部安全和内部安全、国土安全和国民安全、传统安全和非传统安全、自身安全和共同安全，统筹维护和塑造国家安全。"},{"t":"pt","n":"（3）","x":"总体国家安全观强调以整体、系统、辩证的思维认识和把握国家安全，走中国特色国家安全道路，构建统筹各领域安全的新安全格局，为新时代国家安全工作提供了根本遵循。"}],"src":"教材课后思考"},{"id":80,"ch":14,"no":2,"q":"为什么说“强国必须强军，军强才能国安”？","keys":["强国必须强军","军强才能国安","战略支撑","中华民族伟大复兴","世界一流军队","听党指挥、能打胜仗、作风优良","坚强力量保证"],"blocks":[{"t":"p","x":"强国必须强军，军强才能国安。巩固国防和强大人民军队是新时代坚持和发展中国特色社会主义、实现中华民族伟大复兴的战略支撑。"},{"t":"pt","n":"（1）","x":"军事力量是国家实力和国际地位的重要支撑。实现中华民族伟大复兴，必须有一支强大的军队作后盾。"},{"t":"pt","n":"（2）","x":"当前世界百年未有之大变局加速演进，我国安全形势复杂严峻，强军兴军是维护国家主权、安全、发展利益的必然要求。"},{"t":"pt","n":"（3）","x":"必须把强军事业摆在重要位置，坚持党对人民军队的绝对领导，建设一支听党指挥、能打胜仗、作风优良的人民军队，把人民军队建设成为世界一流军队，为实现中华民族伟大复兴提供坚强力量保证。"}],"src":"教材课后思考"},{"id":81,"ch":14,"no":3,"q":"为什么必须坚持党对人民军队的绝对领导？","keys":["党对人民军队的绝对领导","建军之本、强军之魂","本质特征","重要政治优势","政治上、思想上、组织上","听党话、跟党走","绝对忠诚、绝对纯洁、绝对可靠"],"blocks":[{"t":"p","x":"坚持党对人民军队的绝对领导是中国特色社会主义的本质特征，是党和国家的重要政治优势，是人民军队的建军之本、强军之魂。"},{"t":"pt","n":"（1）","x":"党对人民军队的绝对领导是人民军队的立军之本、建军之魂，是人民军队始终保持性质、宗旨、本色的根本保证。"},{"t":"pt","n":"（2）","x":"坚持党对人民军队的绝对领导，必须把党对人民军队的绝对领导贯彻到军队建设各领域全过程，确保全军在政治上、思想上、组织上完全掌握在党的手中。"},{"t":"pt","n":"（3）","x":"要全面加强军队党的建设，坚持党要管党、全面从严治党，锻造坚强的军队党组织体系，确保人民军队永远听党话、跟党走，做到绝对忠诚、绝对纯洁、绝对可靠。"}],"src":"教材课后思考"},{"id":82,"ch":14,"no":4,"q":"怎样坚持政治建军、改革强军、科技强军、人才强军、依法治军？","keys":["政治建军","改革强军","科技强军","人才强军","依法治军","思想政治建设","战斗力","国防和军队现代化"],"blocks":[{"t":"p","x":"坚持政治建军、改革强军、科技强军、人才强军、依法治军，是全面推进国防和军队现代化的战略举措。"},{"t":"pt","n":"（1）","x":"坚持政治建军，把思想政治建设摆在首位，坚持党对人民军队的绝对领导，永葆人民军队性质、宗旨、本色。"},{"t":"pt","n":"（2）","x":"坚持改革强军，深入推进国防和军队改革，构建中国特色现代军事力量体系，完善中国特色社会主义军事制度。"},{"t":"pt","n":"（3）","x":"坚持科技强军，加快推进国防科技创新，提高国防和军队现代化水平；坚持人才强军，培养造就高素质新型军事人才。"},{"t":"pt","n":"（4）","x":"坚持依法治军，构建中国特色军事法治体系，提高国防和军队建设法治化水平。要聚焦能打仗、打胜仗，把提高战斗力作为根本标准，全面加强练兵备战，巩固提高一体化国家战略体系和能力，不断开创国防和军队现代化新局面。"}],"src":"教材课后思考"},{"id":83,"ch":15,"no":2,"q":"如何准确把握“一国”和“两制”的关系？","keys":["“一国”是根","“一国”是本","前提和基础","中央全面管治权","高度自治权","爱国者治港","爱国者治澳","行稳致远"],"blocks":[{"t":"p","x":"“一国两制”方针是一个完整的体系。“一国”是根，根深才能叶茂；“一国”是本，本固才能枝荣。"},{"t":"pt","n":"（1）","x":"“一国”是实行“两制”的前提和基础，“两制”从属和派生于“一国”，并统一于“一国”之内。"},{"t":"pt","n":"（2）","x":"必须把坚持“一国”原则和尊重“两制”差异、维护中央权力和保障特别行政区高度自治权、发挥祖国内地坚强后盾作用和提高港澳自身竞争力有机结合起来。"},{"t":"pt","n":"（3）","x":"必须坚持中央全面管治权和保障特别行政区高度自治权相统一，落实特别行政区维护国家安全的法律制度和执行机制，落实“爱国者治港”“爱国者治澳”原则，确保“一国两制”实践行稳致远。"}],"src":"教材课后思考"},{"id":84,"ch":15,"no":3,"q":"如何理解香港、澳门与祖国内地同发展、共繁荣的道路必将越走越宽广？","keys":["同发展、共繁荣","背靠祖国、联通世界","坚强后盾","融入国家发展大局","粤港澳大湾区","共建“一带一路”","长期繁荣稳定"],"blocks":[{"t":"p","x":"香港、澳门回归以来，“一国两制”实践取得举世公认的成功，香港、澳门与祖国内地同发展、共繁荣的道路必将越走越宽广。"},{"t":"pt","n":"（1）","x":"背靠祖国、联通世界，是香港、澳门的独特优势。祖国内地是香港、澳门发展的坚强后盾，国家改革开放和现代化建设为港澳发展提供了广阔空间和强大动力。"},{"t":"pt","n":"（2）","x":"香港、澳门要抓住新时代国家发展的重大机遇，主动融入国家发展大局，参与粤港澳大湾区建设和共建“一带一路”，发挥自身所长、服务国家所需。"},{"t":"pt","n":"（3）","x":"中央坚持和完善“一国两制”制度体系，支持香港、澳门发展经济、改善民生，保持香港、澳门长期繁荣稳定。港澳同胞与内地人民同心同德，必将共同书写“一国两制”事业新篇章。"}],"src":"教材课后思考"},{"id":85,"ch":15,"no":4,"q":"为什么说祖国完全统一一定要实现，也一定能够实现？","keys":["共同愿望","民族复兴","历史潮流","一个中国原则","“九二共识”","“和平统一、一国两制”","“台独”分裂","最大底气"],"blocks":[{"t":"p","x":"实现祖国完全统一是全体中华儿女的共同愿望，是民族复兴的题中之义，是不可阻挡的历史潮流。"},{"t":"pt","n":"（1）","x":"台湾是中国的台湾，解决台湾问题是中国人自己的事，要由中国人来决定。坚持一个中国原则和“九二共识”，推动两岸关系和平发展、推进祖国和平统一进程。"},{"t":"pt","n":"（2）","x":"我们坚持“和平统一、一国两制”基本方针，争取和平统一的前景，但决不承诺放弃使用武力，保留采取一切必要措施的选项，针对的是外部势力干涉和极少数“台独”分裂分子及其分裂活动。"},{"t":"pt","n":"（3）","x":"中国特色社会主义事业取得的伟大成就，我国经济、科技、国防实力的持续增强，包括台湾人民在内的全国各族人民万众一心、同仇敌忾，是我们解决台湾问题的最大底气。国家统一、民族复兴的历史车轮滚滚向前，祖国完全统一一定要实现，也一定能够实现。"}],"src":"教材课后思考"},{"id":86,"ch":16,"no":4,"q":"为什么我国要坚定奉行独立自主的和平外交政策？","keys":["独立自主的和平外交政策","和平发展道路","根本原则","和平共处五项原则","新型国际关系","国家主权、安全、发展利益","人类命运共同体"],"blocks":[{"t":"p","x":"中国坚定奉行独立自主的和平外交政策，走和平发展道路，这是由我国社会主义国家性质和中华文明传统决定的。"},{"t":"pt","n":"（1）","x":"独立自主是我国外交政策的根本原则。中国始终坚持独立思考、自主判断，根据事情本身的是非曲直决定自己的立场和政策。"},{"t":"pt","n":"（2）","x":"和平发展是中国式现代化的重要特征。中国坚持在和平共处五项原则基础上同各国发展友好合作，推动构建新型国际关系，反对霸权主义和强权政治。"},{"t":"pt","n":"（3）","x":"坚定奉行独立自主的和平外交政策，有利于维护国家主权、安全、发展利益，为我国发展营造良好外部环境，也有利于促进世界和平与发展，推动构建人类命运共同体。"}],"src":"教材课后思考"},{"id":87,"ch":16,"no":5,"q":"如何理解构建人类命运共同体是世界各国人民前途所在？","keys":["人类命运共同体","前途所在","时代之问","相互依存","持久和平、普遍安全、共同繁荣、开放包容、清洁美丽","对话协商","共建共享","合作共赢"],"blocks":[{"t":"p","x":"构建人类命运共同体是当代中国共产党人回答和解决关乎人类前途命运的时代之问的中国方案，是世界各国人民前途所在。"},{"t":"pt","n":"（1）","x":"当今世界，各国相互联系、相互依存的程度空前加深，人类生活在同一个地球村里，各国命运紧密相连，没有哪个国家能够独自应对人类面临的各种挑战。"},{"t":"pt","n":"（2）","x":"构建人类命运共同体，建设持久和平、普遍安全、共同繁荣、开放包容、清洁美丽的世界，顺应了人类社会发展趋势，反映了各国人民共同愿望。"},{"t":"pt","n":"（3）","x":"推动构建人类命运共同体，要坚持对话协商、共建共享、合作共赢、交流互鉴、绿色低碳，推动建设一个更加美好的世界，为人类和平与发展的崇高事业作出新的更大贡献。"}],"src":"教材课后思考"},{"id":88,"ch":16,"no":6,"q":"如何理解全球发展倡议、全球安全倡议、全球文明倡议？","keys":["全球发展倡议","全球安全倡议","全球文明倡议","发展优先","共同、综合、合作、可持续的安全观","尊重世界文明多样性","人类命运共同体","中国方案"],"blocks":[{"t":"p","x":"全球发展倡议、全球安全倡议、全球文明倡议是推动构建人类命运共同体的重要举措，为解决人类面临的共同问题贡献了中国方案。"},{"t":"pt","n":"（1）","x":"全球发展倡议，坚持发展优先、以人民为中心、普惠包容、创新驱动、人与自然和谐共生、行动导向，推动构建全球发展共同体。"},{"t":"pt","n":"（2）","x":"全球安全倡议，坚持共同、综合、合作、可持续的安全观，强调以合作谋安全、以发展促安全，推动构建全球安全共同体。"},{"t":"pt","n":"（3）","x":"全球文明倡议，倡导尊重世界文明多样性、弘扬全人类共同价值、重视文明传承和创新、加强国际人文交流合作，推动构建全球文明共同体。三大倡议相互呼应、相得益彰，为推动构建人类命运共同体提供了重要支撑。"}],"src":"教材课后思考"},{"id":89,"ch":16,"no":7,"q":"如何坚持真正的多边主义，完善全球治理体系？","keys":["真正的多边主义","联合国宪章宗旨和原则","以联合国为核心的国际体系","以国际法为基础的国际秩序","共商共建共享","全球治理观","国际关系民主化","负责任大国"],"blocks":[{"t":"p","x":"坚持真正的多边主义，完善全球治理体系，是推动构建人类命运共同体的必然要求。"},{"t":"pt","n":"（1）","x":"真正的多边主义，就是坚持联合国宪章宗旨和原则，坚持国际上的事由大家共同商量着办，世界前途命运由各国共同掌握。"},{"t":"pt","n":"（2）","x":"要维护以联合国为核心的国际体系、以国际法为基础的国际秩序、以联合国宪章宗旨和原则为基础的国际关系基本准则，反对霸权主义、单边主义、保护主义。"},{"t":"pt","n":"（3）","x":"秉持共商共建共享的全球治理观，推动全球治理体系朝着更加公正合理的方向发展，推动国际关系民主化。中国积极参与全球治理，展现负责任大国担当，为世界和平与发展注入更多确定性。"}],"src":"教材课后思考"},{"id":90,"ch":17,"no":2,"q":"如何认识全面从严治党的重大意义？","keys":["全面从严治党","鲜明主题","四个全面","关键在党","先进性和纯洁性","核心是加强党的领导","基础在全面","自我革命"],"blocks":[{"t":"p","x":"全面从严治党是新时代党的建设的鲜明主题，是党永葆生机活力、走好新的赶考之路的必由之路。"},{"t":"pt","n":"（1）","x":"全面从严治党是“四个全面”战略布局的重要内容。全面建设社会主义现代化国家、全面推进中华民族伟大复兴，关键在党。"},{"t":"pt","n":"（2）","x":"全面从严治党是党的建设的优良传统和成功经验，是党永葆先进性和纯洁性、不断巩固长期执政地位的根本保障。"},{"t":"pt","n":"（3）","x":"全面从严治党，核心是加强党的领导，基础在全面，关键在严，要害在治。必须以党的自我革命引领社会革命，确保党始终成为中国特色社会主义事业的坚强领导核心。"}],"src":"教材课后思考"},{"id":91,"ch":17,"no":3,"q":"为什么要把党的政治建设摆在首位？","keys":["政治建设","根本性建设","首位","旗帜鲜明讲政治","政治方向","政治立场","政治能力","统领"],"blocks":[{"t":"p","x":"党的政治建设是党的根本性建设，决定党的建设方向和效果。把党的政治建设摆在首位，是坚持和加强党的全面领导的必然要求。"},{"t":"pt","n":"（1）","x":"政治建设是党的根本性建设。旗帜鲜明讲政治，是我们党作为马克思主义政党的根本要求。"},{"t":"pt","n":"（2）","x":"把党的政治建设摆在首位，能确保全党坚定政治信仰、坚持党的政治领导、提高政治能力、净化政治生态，保证全党服从中央，维护党中央权威和集中统一领导。"},{"t":"pt","n":"（3）","x":"党的政治建设是灵魂、是统领。必须以党的政治建设统领党的建设各项工作，保证党的政治方向、政治立场、政治路线正确，永葆党的先进性和纯洁性。"}],"src":"教材课后思考"},{"id":92,"ch":17,"no":4,"q":"如何理解一体推进不敢腐、不能腐、不想腐？","keys":["不敢腐","不能腐","不想腐","一体推进","反腐败斗争","无禁区、全覆盖、零容忍","把权力关进制度的笼子里","不想腐的自觉"],"blocks":[{"t":"p","x":"一体推进不敢腐、不能腐、不想腐，是反腐败斗争的基本方针，也是新时代全面从严治党的重要方略。"},{"t":"pt","n":"（1）","x":"不敢腐，侧重惩治和威慑，坚持无禁区、全覆盖、零容忍，坚持重遏制、强高压、长震慑，持续保持惩治腐败高压态势。"},{"t":"pt","n":"（2）","x":"不能腐，侧重制约和监督，完善制度、强化监督、堵塞漏洞，把权力关进制度的笼子里，扎紧不能腐的笼子。"},{"t":"pt","n":"（3）","x":"不想腐，侧重教育和引导，加强党性教育、提高思想觉悟，增强不想腐的自觉。三者相互依存、相互促进，必须一体推进、同向发力，坚决打赢反腐败斗争攻坚战持久战。"}],"src":"教材课后思考"}]};
+
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const LS_KEY = 'xigai_subjective_v1';
+const CH = DATA.chapters, QS = DATA.questions;
+const CH_FULL = i => CH[i].no === '导论' ? '导论' : `${CH[i].no}　${CH[i].title}`;
+
+/* ==================== 批改核心（纯函数，可单独测试） ==================== */
+const PUNCT_RE = /[\s\u3000，。；、：:,.!?！？;'"“”‘’（）()《》〈〉【】\[\]\-—…·~`@#$%^&*+=|\\\/<>]/g;
+function normT(s){ return String(s == null ? '' : s).toLowerCase().replace(PUNCT_RE, ''); }
+
+// 常见简称 → 展开成标准表述，减少“写对了但字面不一样”的误判
+const ALIASES = {
+  '双碳': '碳中和',
+  '两个结合': '马克思主义基本原理同中国具体实际相结合 同中华优秀传统文化相结合',
+  '全国人大': '人民代表大会',
+  '政协': '政治协商',
+  '绿水青山': '绿水青山就是金山银山'
+};
+const SPLIT_RE = /[\s\u3000，。；、：:,.!?！？;'"“”‘’（）()《》〈〉【】\[\]\-—…·~`@#$%^&*+=|\\\/<>]+/;
+// 返回：去标点后的整段文本 + 按标点/空格切出的词块（词块用于短关键词的精确部分匹配，避免“背景”这类公共词误命中）
+function prepInput(raw){
+  const s = String(raw == null ? '' : raw);
+  const chunks = s.split(SPLIT_RE);
+  let n = normT(s);
+  for(const k in ALIASES){ if(n.includes(k)){ chunks.push(ALIASES[k]); n += normT(ALIASES[k]); } }
+  const toks = chunks.map(normT).filter(t => t.length >= 2);
+  return {n, toks};
+}
+
+function lcsLen(a, b){
+  if(!a || !b) return 0;
+  let prev = new Uint16Array(b.length + 1), best = 0;
+  for(let i=1; i<=a.length; i++){
+    const cur = new Uint16Array(b.length + 1);
+    const ca = a.charCodeAt(i-1);
+    for(let j=1; j<=b.length; j++){
+      if(ca === b.charCodeAt(j-1)){
+        const v = prev[j-1] + 1;
+        cur[j] = v;
+        if(v > best) best = v;
+      }
+    }
+    prev = cur;
+  }
+  return best;
+}
+function bigramRecall(key, input){
+  if(key.length < 2) return input.includes(key) ? 1 : 0;
+  const seen = new Set();
+  let total = 0, hit = 0;
+  for(let i=0; i<key.length-1; i++){
+    const bg = key.slice(i, i+2);
+    if(seen.has(bg)) continue;
+    seen.add(bg); total++;
+    if(input.includes(bg)) hit++;
+  }
+  return total ? hit / total : 0;
+}
+// 单个关键词匹配度：1 完整命中 / 0.88 基本命中 / 0.65·0.6 部分 / 0.5·0.4 沾边 / 0
+function matchKey(K, input, toks){
+  if(!K || !input) return 0;
+  if(input.includes(K)) return 1;
+  // 带数字的关键词（如“建党97年”“改革开放40多年”）：数字对不上就不算命中，避免 500 与 5000 这类串台
+  const kd = K.match(/\d+/g);
+  if(kd){
+    const id = input.match(/\d+/g) || [];
+    if(id.length && !kd.every(d => id.includes(d))) return 0;
+  }
+  if(K.length <= 4){
+    let cov = 0;
+    for(const t of (toks || [])){
+      if(t.includes(K)) return 1;
+      if(K.includes(t)) cov = Math.max(cov, t.length / K.length);
+    }
+    const L = lcsLen(K, input);
+    if(L >= K.length - 1 && L >= 3) cov = Math.max(cov, L / K.length);
+    if(cov >= 0.66) return 0.65;
+    if(cov >= 0.45) return 0.5;
+    return 0;
+  }
+  const L = lcsLen(K, input);
+  const r = bigramRecall(K, input);
+  const raw = Math.max(L / K.length, r);
+  if(raw >= 0.62) return 0.88;
+  if(raw >= 0.38) return 0.6;
+  if(raw >= 0.34) return 0.4;
+  return 0;
+}
+function gradeAnswer(q, rawText){
+  const {n: input, toks} = prepInput(rawText);
+  const res = q._keys.map(({k, n}) => ({k, s: matchKey(n, input, toks)}));
+  const full = res.filter(x => x.s >= 0.85).length;
+  const part = res.filter(x => x.s > 0 && x.s < 0.85).length;
+  const keyScore = res.reduce((a, x) => a + x.s, 0) / Math.max(1, res.length);
+  // 补充：按参考答案字符片段覆盖度给分，照顾“换成自己的话但要点齐全”的写法
+  let cov = 0;
+  if(q._ref && q._ref.size && input.length >= 20){
+    let hit = 0;
+    q._ref.forEach(bg => { if(input.includes(bg)) hit++; });
+    cov = hit / q._ref.size;
+  }
+  let score = Math.round(Math.max(keyScore, Math.min(1, cov)) * 100);
+  if(input.length < 4) score = Math.min(score, 20);
+  if(!input.length) score = 0;
+  return {score, res, full, part, miss: res.length - full - part};
+}
+function gradeMeta(score){
+  if(score >= 80) return {g:'A', label:'背得很熟', cls:'gA', comment:'核心关键词基本都写到了，保持这个状态，可以过下一题。'};
+  if(score >= 60) return {g:'B', label:'基本掌握', cls:'gB', comment:'大部分要点都在，把下面标红的关键词补上就稳了。'};
+  if(score >= 40) return {g:'C', label:'还差口气', cls:'gC', comment:'写到了一些要点，对照标色的参考答案再串一遍。'};
+  return {g:'D', label:'建议再背', cls:'gD', comment:'覆盖的关键词偏少，先把参考答案的要点读熟再来提交。'};
+}
+const masteryFromScore = s => s >= 80 ? 2 : s >= 40 ? 1 : 0;
+/* ==================== 批改核心结束 ==================== */
+
+// 预计算：关键词归一化 + 参考答案去标点的二元片段集合
+QS.forEach(q => {
+  q._keys = q.keys.map(k => ({k, n: normT(k)}));
+  const ref = normT(q.blocks.map(b => b.x).join(''));
+  const set = new Set();
+  for(let i=0; i<ref.length-1; i++) set.add(ref.slice(i, i+2));
+  q._ref = set;
+});
+
+/* ---------- 本地存储 ---------- */
+let store = { mastery:{}, drafts:{}, subs:{} };
+function loadStore(){
+  try{
+    const s = JSON.parse(localStorage.getItem(LS_KEY));
+    if(s && typeof s === 'object'){
+      store.mastery = s.mastery || {};
+      store.drafts = s.drafts || {};
+      store.subs = s.subs || {};
+    }
+  }catch(e){}
+}
+function saveStore(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }catch(e){} }
+const getM = id => Number(store.mastery[id] || 0);
+const getSub = id => (store.subs[id] && typeof store.subs[id] === 'object') ? store.subs[id] : null;
+function avgScore(ids){
+  const arr = (ids || QS.map(q => q.id)).filter(id => { const s = getSub(id); return s && !s.peek && s.score != null; }).map(id => getSub(id).score);
+  return arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : null;
+}
+
+/* ---------- 全局状态 ---------- */
+let view = 'home';
+let selCh = -1;         // -1 = 全部章节
+let orderMode = 'seq';  // seq | rand
+let weakOnly = false;
+let libTerm = '';
+let libSrcOnly = false;  // 题库清单：只看教材课后思考
+let session = null;     // { ids, idx, label }
+
+/* ---------- 工具 ---------- */
+function shuffle(a){ a = a.slice(); for(let i=a.length-1; i>0; i--){ const j = Math.floor(Math.random() * (i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function statusBadge(m){
+  if(m === 2) return '<span class="badge s2">已掌握</span>';
+  if(m === 1) return '<span class="badge s1">待巩固</span>';
+  return '<span class="badge s0">未掌握</span>';
+}
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1700);
+}
+// keyStates: null/元素 s==null → 中性高亮；否则按命中度上色
+function highlightKeys(text, keyStates){
+  let list = [];
+  if(keyStates && keyStates.length){
+    list = keyStates.filter(x => x.k && x.k.length >= 2).slice().sort((a, b) => b.k.length - a.k.length);
+  }
+  let out = '', i = 0;
+  while(i < text.length){
+    let hit = null;
+    for(const x of list){ if(text.startsWith(x.k, i)){ hit = x; break; } }
+    if(hit){
+      let cls = 'key';
+      if(hit.s != null) cls += hit.s >= 0.85 ? ' hit' : hit.s > 0 ? ' part' : ' miss';
+      out += `<mark class="${cls}">${esc(hit.k)}</mark>`;
+      i += hit.k.length;
+    } else {
+      out += esc(text[i]); i++;
+    }
+  }
+  return out;
+}
+function renderBlocks(q, keyStates){
+  return q.blocks.map(b => {
+    const inner = highlightKeys(b.x, keyStates);
+    if(b.t === 'pt') return `<div class="ans-pt"><span class="pt-n">${esc(b.n)}</span><span class="pt-x">${inner}</span></div>`;
+    return `<p class="ans-p">${inner}</p>`;
+  }).join('');
+}
+function updateTopStats(){
+  $('#tsMastered').textContent = QS.filter(q => getM(q.id) === 2).length;
+  $('#tsFuzzy').textContent = QS.filter(q => getM(q.id) === 1).length;
+  const avg = avgScore();
+  $('#tsAvg').textContent = avg == null ? '—' : avg;
+  const sub = $('#topSub');
+  if(sub) sub.textContent = '2026—2027 学年第一学期 · ' + QS.length + ' 道主观题';
+}
+
+/* ---------- 首页 ---------- */
+function renderHome(){
+  const total = QS.length;
+  const tbCount = QS.filter(q => q.src).length;
+  const mastered = QS.filter(q => getM(q.id) === 2).length;
+  const fuzzy = QS.filter(q => getM(q.id) === 1).length;
+  const rest = total - mastered - fuzzy;
+  const avg = avgScore();
+
+  const chips = [];
+  chips.push(`<button class="chip all ${selCh === -1 ? 'sel' : ''}" data-ch="-1">
+      <div class="c-top"><span class="c-no">全部</span><span class="c-cnt">${mastered}/${total} 题</span></div>
+      <div class="c-title">导论 + 第一至十七章 · 整本题库</div>
+      <div class="c-bar"><i style="width:${total ? mastered / total * 100 : 0}%"></i></div>
+    </button>`);
+  CH.forEach((c, ci) => {
+    const list = QS.filter(q => q.ch === ci);
+    const m = list.filter(q => getM(q.id) === 2).length;
+    chips.push(`<button class="chip ${selCh === ci ? 'sel' : ''}" data-ch="${ci}">
+      <div class="c-top"><span class="c-no">${esc(c.no)}</span><span class="c-cnt">${m}/${list.length} 题</span></div>
+      <div class="c-title">${esc(c.title)}</div>
+      <div class="c-bar"><i style="width:${list.length ? m / list.length * 100 : 0}%"></i></div>
+    </button>`);
+  });
+
+  const pool = QS.filter(q => selCh === -1 || q.ch === selCh).filter(q => !weakOnly || getM(q.id) !== 2);
+  const scopeLabel = selCh === -1 ? '全部章节' : `${CH[selCh].no}　${CH[selCh].title}`;
+
+  $('#app').innerHTML = `
+    <section class="hero">
+      <div class="eyebrow">期末主观题 · 关键词自测</div>
+      <h2>写下关键词，<br>提交后自动批改</h2>
+      <p>${QS.length} 道主观题按章节整理，其中 ${tbCount} 道对照教材各章“课后思考”补齐。看完题目，把记忆里的关键词、要点写进框里，点“提交批改”，系统会标出你写到的和漏掉的关键词，给出一个参考分。记录保存在本机，关掉再打开还在。</p>
+      <div class="hero-tags"><span>${QS.length} 道主观题</span><span>教材课后思考 ${tbCount} 题</span><span>${CH.length} 个章节</span><span>提交即批改</span><span>本地保存</span></div>
+    </section>
+
+    <div class="stats">
+      <div class="stat green"><div class="num">${mastered}<small>/ ${total}</small></div><div class="lab">已掌握</div></div>
+      <div class="stat gold"><div class="num">${fuzzy}</div><div class="lab">待巩固</div></div>
+      <div class="stat"><div class="num">${rest}</div><div class="lab">未掌握</div></div>
+      <div class="stat red"><div class="num">${avg == null ? '—' : avg}${avg == null ? '' : '<small>分</small>'}</div><div class="lab">平均得分</div></div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><b class="n">1</b><div><b>看题写关键词</b>把想到的要点、术语写下来，不必成句</div></div>
+      <div class="step"><b class="n">2</b><div><b>提交自动批改</b>对照关键词与参考答案，给出参考分</div></div>
+      <div class="step"><b class="n">3</b><div><b>看标色答案补漏</b>绿=写到，黄=沾边，红=漏掉，重点记红色</div></div>
+    </div>
+
+    <section class="panel">
+      <h3>选择章节</h3>
+      <p class="sub">点击章节可筛选；进度条 = 该章节已掌握比例</p>
+      <div class="chip-grid" id="chips">${chips.join('')}</div>
+
+      <div class="mode-row">
+        <span class="lbl">出题顺序</span>
+        <div class="seg" id="segMode">
+          <button data-mode="seq" class="${orderMode === 'seq' ? 'on' : ''}">顺序</button>
+          <button data-mode="rand" class="${orderMode === 'rand' ? 'on' : ''}">随机打乱</button>
+        </div>
+        <button class="toggle ${weakOnly ? 'on' : ''}" id="weakToggle">只练未掌握${weakOnly ? ' · 开' : ''}</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="startBtn" ${pool.length ? '' : 'disabled'}>开始练习 · ${pool.length} 题</button>
+        <button class="btn btn-ghost btn-sm" id="resetBtn">清空全部记录</button>
+        <span style="font-size:12px;color:var(--muted)">范围：${esc(scopeLabel)}</span>
+      </div>
+    </section>
+  `;
+
+  $('#chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if(!b) return;
+    selCh = parseInt(b.dataset.ch, 10);
+    renderHome();
+  });
+  $('#segMode').addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    orderMode = b.dataset.mode; renderHome();
+  });
+  $('#weakToggle').addEventListener('click', () => { weakOnly = !weakOnly; renderHome(); });
+  $('#startBtn').addEventListener('click', () => {
+    const qs = QS.filter(q => selCh === -1 || q.ch === selCh).filter(q => !weakOnly || getM(q.id) !== 2).map(q => q.id);
+    if(!qs.length) return;
+    startSession(qs, scopeLabel + (weakOnly ? ' · 未掌握' : ''), orderMode);
+  });
+  $('#resetBtn').addEventListener('click', () => {
+    if(!confirm('确定清空所有批改结果、掌握状态和已写的草稿吗？此操作不可恢复。')) return;
+    store = { mastery:{}, drafts:{}, subs:{} };
+    saveStore(); renderHome(); updateTopStats(); toast('已清空全部记录');
+  });
+}
+
+/* ---------- 练习 ---------- */
+function startSession(ids, label, mode, startIdx = 0){
+  if(!ids.length) return;
+  const qids = mode === 'rand' ? shuffle(ids) : ids.slice();
+  session = { ids: qids, idx: startIdx, label };
+  view = 'practice';
+  render();
+}
+
+function renderGrade(g){
+  const meta = gradeMeta(g.score);
+  const ok = g.res.filter(x => x.s >= 0.85);
+  const part = g.res.filter(x => x.s > 0 && x.s < 0.85);
+  const miss = g.res.filter(x => x.s === 0);
+  const row = (lab, arr, cls) => arr.length
+    ? `<div class="kr-row"><span class="kr-lab ${cls}">${lab}</span><div class="kr-chips">${arr.map(x => `<span class="kchip ${cls}">${esc(x.k)}</span>`).join('')}</div></div>`
+    : '';
+  return `
+    <div class="grade-card ${meta.cls}" id="gradeCard">
+      <div class="grade-main">
+        <div class="score-ring" style="--p:${g.score}"><div class="score-in"><b>${g.score}</b><span>分</span></div></div>
+        <div class="grade-info">
+          <div class="grade-title"><span class="grade-tag">${meta.g}</span>${meta.label}</div>
+          <div class="grade-comment">${meta.comment}</div>
+          <div class="grade-meta">关键词命中 ${g.full} / ${g.res.length}${g.part ? ` · ${g.part} 个提到一点` : ''}${g.miss ? ` · ${g.miss} 个漏掉` : ''}</div>
+        </div>
+      </div>
+      <div class="key-review">
+        ${row('已写到', ok, 'ok')}
+        ${row('提到一点', part, 'part')}
+        ${row('漏掉', miss, 'miss')}
+      </div>
+    </div>`;
+}
+
+function renderPractice(){
+  if(!session){ view = 'home'; render(); return; }
+  const { ids, idx } = session;
+  const qid = ids[idx];
+  const q = QS[qid];
+  const chInfo = CH[q.ch];
+  const m = getM(qid);
+  const sub = getSub(qid);
+  const graded = !!(sub && !sub.peek && sub.score != null);
+  const peeked = !!(sub && sub.peek);
+  const text = graded ? (sub.text || '') : (store.drafts[qid] || '');
+  const g = graded ? gradeAnswer(q, sub.text || '') : null;
+  const pct = Math.round(idx / ids.length * 100);
+  const isFirst = idx === 0, isLast = idx === ids.length - 1;
+  const done = graded || peeked;
+  const keyStates = graded ? g.res : (peeked ? q._keys.map(x => ({k: x.k, s: null})) : null);
+
+  const ansKeys = graded
+    ? `<div class="ans-head">
+         <div class="ans-title">参考答案</div>
+         <div class="legend"><span><i class="dot hit"></i>已写到</span><span><i class="dot part"></i>提到一点</span><span><i class="dot miss"></i>漏掉</span></div>
+       </div>`
+    : `<div class="ans-head"><div class="ans-title">参考答案</div></div>
+       <div class="ans-keys"><span class="klab">自查关键词</span>${q.keys.map(k => `<span class="kchip">${esc(k)}</span>`).join('')}</div>`;
+
+  $('#app').innerHTML = `
+    <div class="quiz-top">
+      <button class="btn btn-ghost btn-sm" id="backHome">← 返回选题</button>
+      <div class="session-label">${esc(session.label)} · 第 ${idx + 1} / ${ids.length} 题</div>
+      ${statusBadge(m)}
+    </div>
+    <div class="progress"><i style="width:${Math.max(4, pct)}%"></i></div>
+
+    <div class="qcard" id="qcard">
+      <div class="qmeta">
+        <span><span class="badge chap">${esc(chInfo.no)} · 第 ${q.no} 题</span>${q.src ? `<span class="badge src" title="取自教材该章章末课后思考">${esc(q.src)}</span>` : ''}</span>
+        <span>主观题 · ${graded ? '已提交批改' : peeked ? '已直接看答案' : '写完点“提交批改”'}</span>
+      </div>
+      <h2 class="qtext">${esc(q.q)}</h2>
+
+      <div class="write-box ${done ? 'done' : ''}">
+        <div class="write-head">
+          <span>① 写下你记住的关键词 / 要点</span>
+          <small>${graded ? '本次作答已保存' : peeked ? '本题未提交批改，不计成绩' : '用顿号或空格隔开即可，自动保存在本机'}</small>
+        </div>
+        <textarea id="scratch" placeholder="例如：理论背景、实践背景、时代背景、文化背景……（写关键词或完整句子都可以）" ${done ? 'readonly' : ''}>${esc(text)}</textarea>
+      </div>
+
+      ${!done ? `
+      <div class="reveal-row">
+        <button class="btn btn-primary" id="submitBtn">② 提交批改 <kbd>Ctrl</kbd>+<kbd>Enter</kbd></button>
+        <span class="hint">自动标出命中与遗漏，结果仅供参考</span>
+        <button class="btn btn-ghost btn-sm" id="peekBtn">不会，直接看答案</button>
+      </div>` : ''}
+
+      ${graded ? renderGrade(g) : ''}
+      ${peeked ? `<div class="peek-note">你选择了直接看答案，本题还没有成绩。点“重新作答”可以写关键词提交批改。</div>` : ''}
+
+      ${done ? `
+      <div class="answer show" id="answer">
+        ${ansKeys}
+        <div class="ans-body">${renderBlocks(q, keyStates)}</div>
+      </div>` : ''}
+    </div>
+
+    <div class="qnav">
+      <button class="btn btn-ghost" id="prevBtn" ${isFirst ? 'disabled' : ''}>← 上一题</button>
+      <span class="qnav-pos">${idx + 1} / ${ids.length}</span>
+      <div class="qnav-right">
+        ${done ? `<button class="btn btn-soft" id="redoBtn">重新作答</button>` : ''}
+        <button class="btn ${done ? 'btn-primary' : 'btn-ink'}" id="nextBtn">${isLast ? '完成本组 →' : '下一题 →'}</button>
+      </div>
+    </div>
+  `;
+
+  const ta = $('#scratch');
+  if(ta && !done){
+    ta.addEventListener('input', () => { store.drafts[qid] = ta.value; saveStore(); });
+  }
+  const submitBtn = $('#submitBtn');
+  if(submitBtn) submitBtn.addEventListener('click', submitCurrent);
+  const peekBtn = $('#peekBtn');
+  if(peekBtn) peekBtn.addEventListener('click', peekCurrent);
+  const redoBtn = $('#redoBtn');
+  if(redoBtn) redoBtn.addEventListener('click', redoCurrent);
+  $('#backHome').addEventListener('click', () => { view = 'home'; render(); });
+  $('#prevBtn').addEventListener('click', prevQuestion);
+  $('#nextBtn').addEventListener('click', nextQuestion);
+}
+
+function submitCurrent(){
+  if(!session || view !== 'practice') return;
+  const qid = session.ids[session.idx];
+  const ta = $('#scratch');
+  if(ta && !ta.readOnly){ store.drafts[qid] = ta.value; }
+  const raw = (ta && !ta.readOnly ? ta.value : (store.drafts[qid] || '')).trim();
+  if(!normT(raw)){
+    toast('先写几个关键词再提交');
+    if(ta) ta.focus();
+    return;
+  }
+  const g = gradeAnswer(QS[qid], raw);
+  store.subs[qid] = { text: raw, score: g.score, peek: false, at: Date.now() };
+  store.mastery[qid] = masteryFromScore(g.score);
+  saveStore();
+  updateTopStats();
+  renderPractice();
+  requestAnimationFrame(() => {
+    const el = $('#gradeCard');
+    if(el) el.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  });
+  toast(g.score >= 80 ? `批改完成：${g.score} 分 · 已掌握` : `批改完成：${g.score} 分`);
+}
+
+function peekCurrent(){
+  if(!session) return;
+  const qid = session.ids[session.idx];
+  const ta = $('#scratch');
+  const keep = ta ? ta.value : (store.drafts[qid] || '');
+  store.drafts[qid] = keep;
+  store.subs[qid] = { text: keep.trim(), score: 0, peek: true, at: Date.now() };
+  saveStore();
+  renderPractice();
+}
+
+function redoCurrent(){
+  if(!session) return;
+  const qid = session.ids[session.idx];
+  delete store.subs[qid];
+  saveStore();
+  renderPractice();
+  requestAnimationFrame(() => {
+    const ta = $('#scratch');
+    if(ta){
+      ta.focus();
+      try{ ta.setSelectionRange(ta.value.length, ta.value.length); }catch(e){}
+    }
+  });
+}
+
+function nextQuestion(){
+  if(!session) return;
+  if(session.idx < session.ids.length - 1){ session.idx++; render(); }
+  else { view = 'summary'; render(); }
+}
+function prevQuestion(){
+  if(!session || session.idx <= 0) return;
+  session.idx--; render();
+}
+
+/* ---------- 本组总结 ---------- */
+function renderSummary(){
+  if(!session){ view = 'home'; render(); return; }
+  const ids = session.ids;
+  const mastered = ids.filter(id => getM(id) === 2).length;
+  const fuzzy = ids.filter(id => getM(id) === 1).length;
+  const rest = ids.length - mastered - fuzzy;
+  const weak = ids.filter(id => getM(id) !== 2);
+  const avg = avgScore(ids);
+
+  $('#app').innerHTML = `
+    <section class="panel summary-box">
+      <div class="done-mark">✓</div>
+      <h3>本组完成</h3>
+      <p class="sub">${esc(session.label)} · 共 ${ids.length} 题</p>
+      <div class="sum-grid">
+        <div class="sum-cell g"><b>${mastered}</b><span>已掌握</span></div>
+        <div class="sum-cell y"><b>${fuzzy}</b><span>待巩固</span></div>
+        <div class="sum-cell r"><b>${rest}</b><span>未掌握</span></div>
+        <div class="sum-cell"><b>${avg == null ? '—' : avg}</b><span>平均得分</span></div>
+      </div>
+      ${weak.length ? `<p class="weak-note">还有 ${weak.length} 题没掌握，建议趁热再练一遍</p>` : `<p class="weak-note">本组全部掌握，可以换下一章或随机抽题巩固</p>`}
+      <div class="actions center">
+        ${weak.length ? `<button class="btn btn-primary" id="againWeak">重练未掌握的 ${weak.length} 题</button>` : ''}
+        <button class="btn btn-ink" id="againSame">按原顺序再背一遍</button>
+        <button class="btn btn-ghost" id="sumHome">返回选题</button>
+      </div>
+    </section>
+  `;
+  const weakBtn = $('#againWeak');
+  if(weakBtn) weakBtn.addEventListener('click', () => startSession(weak, session.label + ' · 未掌握', 'seq'));
+  $('#againSame').addEventListener('click', () => startSession(ids, session.label, 'seq'));
+  $('#sumHome').addEventListener('click', () => { view = 'home'; render(); });
+}
+
+/* ---------- 题库清单 ---------- */
+function renderLibrary(){
+  const term = libTerm.trim();
+  const tl = term.toLowerCase();
+  const match = q => !tl || (q.q + q.keys.join('') + q.blocks.map(b => b.x).join('')).toLowerCase().includes(tl);
+  const list = QS.filter(match).filter(q => !libSrcOnly || q.src);
+  const tbTotal = QS.filter(q => q.src).length;
+  const highlightHit = text => {
+    if(!term) return esc(text);
+    try{
+      const re = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig');
+      return esc(text).replace(re, m => `<mark class="hit">${m}</mark>`);
+    }catch(e){ return esc(text); }
+  };
+
+  let body = '';
+  if(!list.length){
+    body = `<div class="empty"><div class="big">🔍</div>没有找到匹配“${esc(term)}”的题目，换个关键词试试</div>`;
+  } else {
+    CH.forEach((c, ci) => {
+      const items = list.filter(q => q.ch === ci);
+      if(!items.length) return;
+      const done = items.filter(q => getM(q.id) === 2).length;
+      body += `<div class="lib-ch"><span class="n">${esc(c.no)}</span><span class="t">${esc(c.title)}</span><span class="c">${done}/${items.length} 已掌握</span></div>`;
+      items.forEach(q => {
+        const m = getM(q.id);
+        const sub = getSub(q.id);
+        const scored = sub && !sub.peek && sub.score != null;
+        const txt = (m === 2 ? '已掌握' : m === 1 ? '待巩固' : '未掌握') + (scored ? ` · ${sub.score}分` : '');
+        body += `<button class="lib-item" data-qid="${q.id}">
+          <span class="li-no">${q.no}</span>
+          ${q.src ? `<span class="li-src" title="${esc(q.src)}">教材</span>` : ''}
+          <span class="li-text">${highlightHit(q.q)}</span>
+          <span class="li-stat st${m}">${txt}</span>
+        </button>`;
+      });
+    });
+  }
+
+  $('#app').innerHTML = `
+    <section class="panel">
+      <h3>题库清单</h3>
+      <p class="sub">共 ${QS.length} 题（其中教材各章“课后思考” ${tbTotal} 题）· 按导论与十七章顺序排列 · 支持搜题干、关键词和答案原文</p>
+      <div class="search"><input id="libInput" type="search" placeholder="搜索题目，如：两个结合、新发展格局、生态文明、自我革命…" value="${esc(libTerm)}"></div>
+      <div class="lib-tools">
+        <button class="toggle ${libSrcOnly ? 'on' : ''}" id="libSrcToggle">只看教材课后思考${libSrcOnly ? ' · 开' : ''}</button>
+        <span style="font-size:12px;color:var(--muted)">当前显示 ${list.length} 题 · 点击任意题目即可从该题开始练习；右侧显示掌握状态与最近得分</span>
+      </div>
+    </section>
+    <div id="libBody">${body}</div>
+  `;
+
+  const inp = $('#libInput');
+  inp.addEventListener('input', () => {
+    libTerm = inp.value;
+    const pos = inp.selectionStart;
+    renderLibrary();
+    const ni = $('#libInput'); ni.focus();
+    try{ ni.setSelectionRange(pos, pos); }catch(e){}
+  });
+  const st = $('#libSrcToggle');
+  if(st) st.addEventListener('click', () => { libSrcOnly = !libSrcOnly; renderLibrary(); });
+  $('#libBody').addEventListener('click', e => {
+    const b = e.target.closest('.lib-item'); if(!b) return;
+    const qid = parseInt(b.dataset.qid, 10);
+    const ids = list.map(q => q.id);
+    const startIdx = ids.indexOf(qid);
+      const isAll = list.length === QS.length;
+      const label = isAll ? '全部题库' : (libSrcOnly && !term) ? '教材课后思考' : `匹配 ${list.length} 题`;
+      startSession(ids, label, 'seq', startIdx < 0 ? 0 : startIdx);
+  });
+}
+
+/* ---------- 视图切换与渲染 ---------- */
+function setTabs(active){
+  $('#tabPractice').classList.toggle('active', active === 'practice');
+  $('#tabLibrary').classList.toggle('active', active === 'library');
+}
+
+function render(){
+  window.scrollTo({top: 0});
+  updateTopStats();
+  if(view === 'home'){ setTabs('practice'); renderHome(); }
+  else if(view === 'practice'){ setTabs('practice'); renderPractice(); }
+  else if(view === 'summary'){ setTabs('practice'); renderSummary(); }
+  else if(view === 'library'){ setTabs('library'); renderLibrary(); }
+}
+
+$('#tabPractice').addEventListener('click', () => {
+  if(view === 'library'){ view = session ? 'practice' : 'home'; }
+  render();
+});
+$('#tabLibrary').addEventListener('click', () => { view = 'library'; render(); });
+
+/* ---------- 键盘快捷键 ---------- */
+document.addEventListener('keydown', e => {
+  if(view !== 'practice' || !session) return;
+  if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){
+    e.preventDefault();
+    const qid = session.ids[session.idx];
+    if(getSub(qid)) nextQuestion();
+    else submitCurrent();
+    return;
+  }
+  const typing = document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT');
+  if(typing) return;
+  if(e.key === 'ArrowLeft'){ prevQuestion(); }
+  if(e.key === 'ArrowRight'){ nextQuestion(); }
+});
+
+/* ---------- 启动 ---------- */
+loadStore();
+render();
+</script>
+</body>
+</html>

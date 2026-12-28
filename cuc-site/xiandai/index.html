@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>线代刷题器 · 主观题自测</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f6;color:#172d2c;font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+header{position:sticky;top:0;z-index:20;background:rgba(245,247,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e1e8e6}
+.hwrap,main{max-width:960px;margin:0 auto;padding:0 20px}
+header .hwrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--a);color:#fff;display:grid;place-items:center;font:bold 21px Georgia,serif;flex:none}
+header b{font-size:18px}
+header .sp{flex:1}
+.back{text-decoration:none;color:var(--a);font-weight:600;background:#fff;border:1px solid #d9e5e1;padding:8px 14px;border-radius:11px;font-size:14px}
+.hero{background:linear-gradient(135deg,var(--a),var(--deep));color:#fff;border-radius:22px;padding:26px 28px;margin:24px 0 16px}
+.hero small{color:var(--wash);letter-spacing:1.5px;font-weight:600}
+.hero h1{margin:6px 0 10px;font-size:clamp(23px,4vw,32px);line-height:1.35}
+.hero p{margin:0;color:#eef8f5;font-size:15px;opacity:.95}
+.exam-tip{margin:0 0 16px;padding:12px 16px;background:#fffaf0;border:1px solid #f0dfba;color:#6b5216;border-radius:14px;font-size:13.5px}
+.exam-tip b{display:inline-block;margin-right:10px;background:#f3d98b;color:#4d3800;padding:1px 8px;border-radius:6px;font-size:12px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:#46605c;margin:0 2px 12px}
+.stats b{color:var(--a)}
+.pbar{flex:1;min-width:140px;height:8px;background:#e3ece9;border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--a);width:0;transition:width .2s}
+.toolbar{background:#fff;border:1px solid #e0e9e6;border-radius:16px;padding:14px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:67px;z-index:15;box-shadow:0 6px 20px rgba(20,50,45,.05)}
+select,input,button{font:inherit;border-radius:10px;border:1px solid #d6e2df;padding:9px 12px;background:#fff;color:#1c3331}
+select,input{font-size:14px}
+input{flex:1;min-width:170px}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--a);color:var(--a)}
+button.primary{background:var(--a);color:#fff;border-color:var(--a)}
+button.primary:hover{filter:brightness(1.08);color:#fff}
+.card{background:#fff;border:1px solid #e0e9e6;border-radius:20px;padding:24px;margin-bottom:16px;box-shadow:0 3px 12px rgba(16,40,35,.03)}
+.cmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{background:var(--wash);color:var(--a);font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:8px}
+.src{color:#6c8280;font-size:12.5px;margin-left:8px}
+.badge{font-size:12px;padding:3px 10px;border-radius:99px;background:#f1f4f3;color:#6b7c79}
+.badge.ok{background:#dff4e8;color:#167347}
+.badge.todo{background:#fdecd9;color:#b65c12}
+.card h2{font-size:18px;line-height:1.6;margin:14px 0 12px;font-weight:700;color:#142825}
+textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:110px;border:1px solid #d7e4e0;border-radius:13px;padding:13px 15px;font:15px/1.7 inherit;color:#172d2c;background:#fbfdfc;outline:none}
+textarea:focus{border-color:var(--a);background:#fff;box-shadow:0 0 0 3px rgba(0,102,92,.08)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.ans{margin-top:16px;background:#f4faf8;border:1px solid #d7ebe4;border-radius:14px;padding:16px 18px}
+.ans h3{margin:0 0 10px;font-size:15.5px;color:var(--a)}
+.ans ul{margin:0;padding-left:20px}
+.ans li{margin:7px 0;font-size:15px;line-height:1.75}
+.tip{margin-top:12px;background:#fff8ec;border-left:4px solid #e6a93b;padding:10px 12px;border-radius:8px;font-size:13.5px;color:#6d4e10}
+.selfrate{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.selfrate span{font-size:13px;color:#607875;margin-right:4px}
+.selfrate .sel-ok{background:#167347;color:#fff;border-color:#167347}
+.selfrate .sel-todo{background:#d96b10;color:#fff;border-color:#d96b10}
+.empty{text-align:center;padding:44px 20px;color:#6a807d;background:#fff;border-radius:18px;border:1px dashed #cbdad6}
+footer{text-align:center;color:#7a8d89;font-size:12.5px;padding:24px 0 36px}
+@media(max-width:640px){.toolbar{top:67px;padding:11px}.card{padding:18px}.hero{padding:20px}select{max-width:48%}}
+</style>
+<style>body{--a:#722953;--wash:#f9eaf4;--deep:#103b40}</style>
+</head><body>
+<header><div class="hwrap"><div class="logo">λ</div><b>线代刷题器 · 主观题</b><span class="sp"></span><a class="back" href="../">← 返回首页</a></div></header>
+<main>
+<div class="hero"><small>SUBJECTIVE PRACTICE</small><h1>线性代数 · 主观题自测</h1><p>共 10 道线性代数主观题，覆盖行列式、矩阵与逆、方程组、向量组秩、特征值正交对角化与二次型；每章可单独筛选练习。</p></div>
+
+<div class="stats" id="stats"></div>
+<div class="toolbar">
+<select id="chSel" aria-label="章节筛选"></select>
+<input id="kw" type="search" placeholder="搜索题干、知识点或答案关键词" aria-label="搜索关键词">
+<select id="stSel" aria-label="掌握状态筛选">
+<option value="all">全部状态</option>
+<option value="un">未掌握（未标记或待复习）</option>
+<option value="ok">已掌握</option>
+<option value="draft">已写草稿</option>
+</select>
+<button class="primary" id="randBtn" type="button">随机抽 10 题</button>
+<button id="allBtn" type="button">显示全部</button>
+</div>
+<div id="list"></div>
+</main>
+<footer>纯主观题自测 · 草稿与掌握标记仅保存在当前浏览器 · 共 10 题</footer>
+<script>
+const CHAPS=["行列式", "矩阵运算", "线性方程组", "向量组", "特征值与相似", "二次型"], ITEMS=[{"ch": 0, "pages": "行列式", "q": "计算三阶行列式 D，三行分别为 (2,1,0)、(1,2,1)、(0,1,2)。再求以 D 的元素为基础，将每个元素乘以 3 后的行列式值。", "points": ["按第一行展开，D=2(4−1)−1×2=4。三行各提出 3，故新值为 3³×4=108。"], "note": ""}, {"ch": 0, "pages": "行列式", "q": "三阶矩阵的三行是 (1,1,1)、(1,t,2)、(1,2,t)。求其行列式并讨论何时不可逆。", "points": ["后两行分别减第一行，沿第一列展开，得 (t−1)²−1=t(t−2)。所以 t=0 或 2 时不可逆。"], "note": ""}, {"ch": 1, "pages": "矩阵运算", "q": "A=[[1,2],[2,5]]，B=[[1,0],[3,1]]，求解矩阵方程 AX=B。", "points": ["det A=5−4=1。A⁻¹=[[5,−2],[−2,1]]，左乘得 X=A⁻¹B=[[−1,−2],[1,1]]。代回可得 AX=B。"], "note": ""}, {"ch": 1, "pages": "矩阵运算", "q": "已知方阵 A 满足 A²=A。证明 I+2A 可逆，并求其逆矩阵。", "points": ["尝试用 I+kA 与其相乘，利用 A²=A，积为 I+(2+3k)A。取 k=−2/3 即得单位阵。因此逆为 I−(2/3)A。"], "note": ""}, {"ch": 2, "pages": "线性方程组", "q": "解方程组 x+y+z=2，2x+3y+4z=5，3x+4y+5z=7，写出通解。", "points": ["第三式为前两式之和。第二式减第一式的两倍得 y+2z=1，取 z=t 得 (x,y,z)=(1,1,0)+t(1,−2,1)，t 为任意实数。"], "note": ""}, {"ch": 2, "pages": "线性方程组", "q": "讨论 x+y+z=1，x+2y+3z=2，2x+3y+az=b 在什么条件下有唯一解、无解或无穷多解。", "points": ["第三式减前两式得 (a−4)z=b−3。前两式对 x,y 的系数行列式为 1。因此 a≠4 时唯一；a=4 且 b≠3 时无解；a=4 且 b=3 时有无穷多解。"], "note": ""}, {"ch": 3, "pages": "向量组", "q": "求向量组 a=(1,0,1)，b=(0,1,1)，c=(1,1,2)，d=(2,1,3) 的秩和一个极大无关组，并表示其余向量。", "points": ["a,b 的前两分量构成单位阵，故无关。c=a+b，d=2a+b，故秩为 2，一个极大无关组是 a,b。"], "note": ""}, {"ch": 3, "pages": "向量组", "q": "已知 α、β、γ 线性无关，证明 α+β、β+γ、γ+α 线性无关。", "points": ["令三向量的线性组合为零，系数依次为 x,y,z。按 α、β、γ 合并得 x+z=x+y=y+z=0。实数域上解得 x=y=z=0，故无关。"], "note": ""}, {"ch": 4, "pages": "特征值与相似", "q": "将实对称矩阵 A=[[3,1],[1,3]] 正交对角化，写出正交矩阵 P 和对角阵。", "points": ["特征方程 (3−λ)²−1=0，根为 4、2。依次取单位特征向量 (1,1)/√2、(1,−1)/√2 为 P 的两列，则 PᵀAP=diag(4,2)。"], "note": ""}, {"ch": 5, "pages": "二次型", "q": "用配方法化二次型 f=2x²+4xy+5y²−4yz+2z² 为标准形，判断正定性。", "points": ["配方得 2(x+y)²+3(y−2z/3)²+2z²/3。令 u=x+y，v=y−2z/3，w=z，变换行列式为 1。标准形为 2u²+3v²+(2/3)w²，系数全正，故正定。"], "note": ""}], KEY="cuc.written.xiandai.v2";
+const el=id=>document.getElementById(id);
+let S={drafts:{},status:{},open:{}}, temp=false;
+try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&old.drafts)S=Object.assign(S,old)}catch(e){temp=true}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){temp=true}updateStats()}
+let curCh=-1,curKw='',curSt='all',randIds=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function filteredAll(){
+  return ITEMS.map((x,i)=>({...x,id:i})).filter(x=>{
+    if(curCh>=0&&x.ch!==curCh)return false;
+    if(curKw){const s=(x.q+' '+x.pages+' '+x.points.join(' ')).toLowerCase();if(!s.includes(curKw.toLowerCase()))return false}
+    const st=S.status[x.id]||'', d=(S.drafts[x.id]||'').trim();
+    if(curSt==='un'&&st==='ok')return false;
+    if(curSt==='ok'&&st!=='ok')return false;
+    if(curSt==='draft'&&!d)return false;
+    return true;
+  });
+}
+function currentList(){if(randIds)return randIds.map(i=>Object.assign({id:i},ITEMS[i]));return filteredAll()}
+function updateStats(){
+  const done=Object.keys(S.status).filter(i=>S.status[i]==='ok').length;
+  const todo=Object.keys(S.status).filter(i=>S.status[i]==='todo').length;
+  const dr=Object.keys(S.drafts).filter(i=>(S.drafts[i]||'').trim()).length;
+  el('stats').innerHTML='题库 <b>'+ITEMS.length+'</b> 题 · 已写草稿 <b>'+dr+'</b> · 已掌握 <b>'+done+'</b> · 待复习 <b>'+todo+'</b>'+(temp?'（临时模式，无法长期保存）':'')+'<div class="pbar"><i style="width:'+(ITEMS.length?done*100/ITEMS.length:0)+'%"></i></div>';
+}
+function statusPill(id){
+  const st=S.status[id];
+  if(st==='ok')return '<span class="badge ok" data-b="'+id+'">✓ 已掌握</span>';
+  if(st==='todo')return '<span class="badge todo" data-b="'+id+'">↻ 待复习</span>';
+  if((S.drafts[id]||'').trim())return '<span class="badge" data-b="'+id+'">已写草稿</span>';
+  return '<span class="badge" data-b="'+id+'">未练习</span>';
+}
+function cardHTML(x){
+  const open=!!S.open[x.id], id=x.id, st=S.status[x.id]||'';
+  return '<article class="card" data-id="'+id+'">'+
+    '<div class="cmeta"><div><span class="tag">'+(x.ch+1)+' · '+CHAPS[x.ch].replace(/^第\d+章\s*/,'')+'</span><span class="src">'+x.pages+'</span></div>'+statusPill(id)+'</div>'+
+    '<h2>'+x.q.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</h2>'+
+    '<textarea rows="4" data-ta="'+id+'" placeholder="先写下你的作答要点（草稿自动保存在当前浏览器）…">'+esc((S.drafts[id]||''))+'</textarea>'+
+    '<div class="acts"><button type="button" data-reveal="'+id+'">'+(open?'收起参考答案':'核对参考答案与得分要点')+'</button></div>'+
+    (open?ansHTML(x):'')+
+  '</article>';
+}
+function ansHTML(x){
+  const id=x.id, st=S.status[x.id]||'';
+  return '<div class="ans" data-ans="'+id+'"><h3>参考答案与得分要点 · '+x.pages+'</h3><ul>'+x.points.map(p=>'<li>'+p.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</li>').join('')+'</ul>'+
+    (x.note?'<div class="tip"><b>易错提醒：</b>'+x.note.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</div>':'')+
+    '<div class="selfrate"><span>对照自评（自动保存）：</span>'+
+    '<button type="button" data-rate="ok" data-id="'+id+'" class="'+(st==='ok'?'sel-ok':'')+'">✓ 已掌握</button>'+
+    '<button type="button" data-rate="todo" data-id="'+id+'" class="'+(st==='todo'?'sel-todo':'')+'">↻ 还需复习</button></div></div>';
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function render(){
+  const list=currentList();
+  el('list').innerHTML=list.length?list.map(cardHTML).join(''):'<div class="empty">当前筛选条件下没有题目，试试放宽章节、关键词或状态筛选。</div>';
+  updateStats();
+}
+function refreshCard(id){
+  const card=document.querySelector('.card[data-id="'+id+'"]');if(!card)return;
+  card.outerHTML=cardHTML(Object.assign({id},ITEMS[id]));
+}
+el('chSel').innerHTML='<option value="-1">全部章节（'+ITEMS.length+' 题）</option>'+CHAPS.map((c,i)=>'<option value="'+i+'">'+c+'</option>').join('');
+el('chSel').onchange=e=>{curCh=+e.target.value;randIds=null;render()};
+el('kw').oninput=e=>{curKw=e.target.value.trim();randIds=null;render()};
+el('stSel').onchange=e=>{curSt=e.target.value;randIds=null;render()};
+el('randBtn').onclick=()=>{
+  const pool=filteredAll().map(x=>x.id);
+  randIds=shuffle(pool).slice(0,10);
+  render();
+  window.scrollTo({top:el('list').offsetTop-150,behavior:'smooth'});
+};
+el('allBtn').onclick=()=>{randIds=null;render()};
+el('list').addEventListener('input',e=>{
+  const id=e.target.getAttribute('data-ta');if(id===null)return;
+  S.drafts[id]=e.target.value;save();
+  const badge=document.querySelector('[data-b="'+id+'"]');
+  if(badge&&!S.status[id])badge.textContent=S.drafts[id].trim()?'已写草稿':'未练习';
+});
+el('list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.reveal!==undefined){
+    const id=b.dataset.reveal;S.open[id]=!S.open[id];save();refreshCard(+id);
+    if(S.open[id]){const card=document.querySelector('.card[data-id="'+id+'"] .ans');if(card)card.scrollIntoView({block:'nearest'})}
+  }else if(b.dataset.rate){
+    const id=+b.dataset.id;S.status[id]=b.dataset.rate;save();
+    refreshCard(id);
+    if(curSt!=='all'||randIds===null&&curSt!=='all')render();
+  }
+});
+render();
+</script></body></html>
