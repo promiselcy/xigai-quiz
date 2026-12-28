@@ -2,12 +2,112 @@
 
 <style>
 
-*{box-sizing:border-box}body{--a:#722953;--wash:#f9eaf4;--accent:#ffbf77;margin:0 auto;padding:0 4vw 44px;max-width:1200px;color:#19223a;background:#f6f7fb;font:15px/1.6 system-ui,"Microsoft YaHei"}header,nav,.row,footer,big{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:24px 0}a{text-decoration:none;color:var(--a);font-weight:600}b{font-size:21px;letter-spacing:-.5px}i{display:grid;place-items:center;background:var(--a);color:white;border-radius:13px;font:italic bold 29px Georgia;width:44px;height:44px}em{margin-left:auto;font-style:normal}section{border-radius:24px;padding:28px 34px;background:var(--a);color:white;position:relative;overflow:hidden;isolation:isolate}svg{position:absolute;right:0;top:0;height:100%;z-index:-1;color:var(--accent)}small{font:600 12px system-ui;letter-spacing:1px}h1{font-size:30px;margin:5px 0 12px}progress{width:min(60%,380px);height:7px;display:block;margin-top:15px;appearance:none;border:0}progress::-webkit-progress-bar{background:#ffffff38}progress::-webkit-progress-value{background:var(--accent)}main{display:grid;grid-template-columns:255px 1fr;gap:22px;margin-top:22px;align-items:start}aside,article{background:white;border:1px solid #e6e8f0;border-radius:20px;padding:20px}button,select{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;color:inherit;background:white;border:1px solid #dce0ed}aside button{width:100%;border:0;text-align:left;margin-top:4px;font-size:14px;padding:10px}button:hover:not(:disabled),.on{color:var(--a);background:var(--wash);border-color:var(--a)}button:disabled{cursor:default}nav{margin:0 0 16px;gap:7px}nav button{font-size:14px;padding:8px 12px}article{padding:28px}h2{font-size:21px;font-weight:600;overflow-wrap:anywhere}big{color:var(--a);font-size:14px;font-weight:bold}.ans{width:100%;display:flex;align-items:center;text-align:left;margin:10px 0;gap:14px;font-size:17px;overflow-wrap:anywhere}.ans span{background:#f2f4f8;min-width:32px;border-radius:9px;text-align:center;padding:4px;color:#54617c}.ok{background:#e5f8ef;color:#046b49;border-color:#42ad86}.bad{background:#fff0ef;color:#a82e2e;border-color:#de7878}summary{cursor:pointer}#note{padding:15px;border-radius:12px;margin-top:17px}footer{margin-top:24px}footer button:last-child{background:var(--a);color:white;padding-inline:23px}select{display:none;width:100%}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:5px;margin-top:12px}#grid button{padding:7px}details{margin-top:18px;color:#5c6880}p{color:#586582}button:disabled:not(.ans){opacity:.5}
+*{box-sizing:border-box}body{--a:#722953;--wash:#f9eaf4;--accent:#ffbf77;margin:0 auto;padding:0 4vw 44px;max-width:1200px;color:#19223a;background:#f6f7fb;font:15px/1.6 system-ui,"Microsoft YaHei"}header,nav,.row,footer,big{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:24px 0}a{text-decoration:none;color:var(--a);font-weight:600}b{font-size:21px;letter-spacing:-.5px}i{display:grid;place-items:center;background:var(--a);color:white;border-radius:13px;font:italic bold 29px Georgia;width:44px;height:44px}em{margin-left:auto;font-style:normal}section{border-radius:24px;padding:28px 34px;background:var(--a);color:white;position:relative;overflow:hidden;isolation:isolate}svg{position:absolute;right:0;top:0;height:100%;z-index:-1;color:var(--accent)}small{font:600 12px system-ui;letter-spacing:1px}h1{font-size:30px;margin:5px 0 12px}progress{width:min(60%,380px);height:7px;display:block;margin-top:15px;appearance:none;border:0}progress::-webkit-progress-bar{background:#ffffff38}progress::-webkit-progress-value{background:var(--accent)}main{display:grid;grid-template-columns:255px 1fr;gap:22px;margin-top:22px;align-items:start}aside,article{background:white;border:1px solid #e6e8f0;border-radius:20px;padding:20px}button,select{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;color:inherit;background:white;border:1px solid #dce0ed}aside button{width:100%;border:0;text-align:left;margin-top:4px;font-size:14px;padding:10px}button:hover:not(:disabled),.on{color:var(--a);background:var(--wash);border-color:var(--a)}button:disabled{cursor:default}nav{margin:0 0 16px;gap:7px}nav button{font-size:14px;padding:8px 12px}article{padding:28px}h2{font-size:21px;font-weight:600;overflow-wrap:anywhere}big{color:var(--a);font-size:14px;font-weight:bold}.ans{width:100%;display:flex;align-items:center;text-align:left;margin:10px 0;gap:14px;font-size:17px;overflow-wrap:anywhere}.ans>span:first-child{background:#f2f4f8;min-width:32px;border-radius:9px;text-align:center;padding:4px;color:#54617c}.ok{background:#e5f8ef;color:#046b49;border-color:#42ad86}.bad{background:#fff0ef;color:#a82e2e;border-color:#de7878}summary{cursor:pointer}#note{padding:15px;border-radius:12px;margin-top:17px}footer{margin-top:24px}footer button:last-child{background:var(--a);color:white;padding-inline:23px}select{display:none;width:100%}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:5px;margin-top:12px}#grid button{padding:7px}details{margin-top:18px;color:#5c6880}p{color:#586582}button:disabled:not(.ans){opacity:.5}
 
 @media(max-width:790px){main{display:block}aside{display:none}select{display:block;margin-bottom:12px}section,article{padding:19px}svg{right:-90px;opacity:.4}header{gap:8px;font-size:13px}b{font-size:17px}h1{font-size:23px}h2{font-size:18px}nav button{padding:7px 9px}.ans{font-size:16px}i{width:35px;height:35px}footer{gap:5px}footer button{padding:9px}}
 
 #tabs{margin:0 0 16px}#tabs a{flex:1;text-align:center;border-radius:12px;background:white;padding:10px}#tabs .active{background:#722953;color:white}#written textarea{width:100%;box-sizing:border-box;font:16px/1.6 system-ui;padding:14px;border:1px solid #e4c9d9;border-radius:12px}#written article{margin:12px 0}#written summary{color:#722953;font-weight:bold}#written p{font-size:16px;line-height:1.9}body.w main,body.w section,body:not(.w) #written{display:none}#note{white-space:pre-line}</style>
 
+<style>.ans>span:first-child{flex:none}.formula-line{display:inline-block;max-width:100%;min-width:0;overflow-x:auto;vertical-align:middle;padding:.14em .05em;line-height:normal;white-space:nowrap;box-sizing:border-box}.course-math{font-size:1.09em;font-weight:400}.ans .formula-line{max-width:calc(100% - 48px)}#card,#written article,#items article{min-width:0}@media print{.formula-line{overflow:visible;max-width:none}.course-math{font-size:1em}#paper .choices{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><script>
+function formatCourseMath(root){
+ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const row=s=>'<mrow>'+s+'</mrow>', op=s=>'<mo>'+esc(s)+'</mo>'
+ const sup='⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ˣⁿᵀᵃᵉᵘᵗᵇᵏᴴ',sub='₀₁₂₃₄₅₆₇₈₉₊₋₍₎ₓₙᵢⱼₐₖ₌ₛₜₘ'
+ const normal=(v,low)=>Array.from(v,c=>(low?'0123456789+−()xnijak=stm':'0123456789+−()xnTaeutbkH')[(low?sub:sup).indexOf(c)]||c).join('')
+ function expr(src){
+ const a=src.match(/(?:arc)?(?:sin|cos|tan|cot|sec|csc)|lim|ln|log|det|diag|rank|tr|exp|max|min|[0-9]+(?:\.[0-9]+)?|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ˣⁿᵀᵃᵉᵘᵗᵇᵏᴴ]+(?:·[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?|[₀₁₂₃₄₅₆₇₈₉₊₋₍₎ₓₙᵢⱼₐₖ₌ₛₜₘ]+|[′″‴]+|[^\s]/gu)||[]
+ let i=0
+ function group(){
+ let start=i,open=a[i++],close={'(':')','[':']','{':'}'}[open],depth=1
+ while(i<a.length){let c=a[i++];if(c===open)depth++;if(c===close&&!--depth)return a.slice(start+1,i-1).join('')}
+ i=start;return null
+ }
+ function power(){
+ if(['(','{'].includes(a[i])){let g=group();if(g!==null)return expr(g)}
+ let sign=['−','-','+'].includes(a[i])?a[i++]:''
+ return expr(sign+(a[i++]||''))
+ }
+ function atom(){
+ let t=a[i],h='',kind='val'
+ if(!t)return {h:'',kind:'op'}
+ if(['(','[','{'].includes(t)){
+ let g=group()
+ if(g!==null){
+ if(t==='['&&/^\[[^\]]+\](,\[[^\]]+\])+$/.test(g)){
+ let rows=g.slice(1,-1).split('],[')
+ h=op('[')+'<mtable columnspacing=".68em" rowspacing=".22em">'+rows.map(r=>'<mtr>'+r.split(/,(?![^()]*\))/).map(v=>'<mtd>'+expr(v)+'</mtd>').join('')+'</mtr>').join('')+'</mtable>'+op(']')
+ }else h=op(t)+expr(g)+op({'(':')','[':']','{':'}'}[t])
+ h=row(h)
+ }}
+ if(!h){
+ i++
+ if((t==='|'||t==='‖')&&a.indexOf(t,i)>i){
+ let end=a.indexOf(t,i);h=row(op(t)+expr(a.slice(i,end).join(''))+op(t));i=end+1
+ }else if(t==='√'&&i<a.length){
+ let g=a[i]==='('?group():null
+ h='<msqrt>'+(g===null?atom().h:expr(g))+'</msqrt>'
+ }else if(t==='lim'&&a[i]==='('&&a.slice(i,i+10).join('').split(')')[0].includes('→')){
+ let g=group();h=g===null?'<mi>lim</mi>':'<munder><mi mathvariant="normal">lim</mi>'+row(expr(g))+'</munder>';kind='op'
+ }else if(/^\d/.test(t))h='<mn>'+t+'</mn>'
+ else if(/^[a-zA-Zα-ωΑ-Ω]/.test(t)){h='<mi>'+t+'</mi>';if(t.length>1)kind='fn'}
+ else if(t==='∞')h='<mi>∞</mi>'
+ else {h=op(t==='-'?'−':t);kind='op'}
+ }
+ if(t==='lim')kind='op'
+ if(t==='Σ')h=op('∑')
+ if(t==='*'&&i>1&&/^[A-Z)]$/.test(a[i-2]))kind='val'
+ if(t==='∫'||t==='∑'||t==='Σ')kind='op'
+ let low='',high=''
+ if(a[i]&&sub.includes(a[i][0])){low=normal(a[i++],true);if(low==='−'&&a[i]==='π')low+=a[i++];low=expr(low)}
+ else if(a[i]==='_'&&a[i+1]){i++;low=power()}
+ if(a[i]==='^'&&a[i+1]){i++;high=power()}
+ else if(a[i]&&sup.includes(a[i][0])){let v=normal(a[i++],false).replace('·','.');if(v==='+'&&a[i]==='∞')v+=a[i++];high=expr(v)}
+ else if(a[i]&&/^[′″‴]/.test(a[i]))high=op(a[i++])
+ if(high&&a[i]&&sup.includes(a[i][0]))high+=expr(normal(a[i++],false))
+ if(low||high){
+ let tag=low&&high?'msubsup':low?'msub':'msup'
+ h='<'+tag+'>'+h+(low?row(low):'')+(high?row(high):'')+'</'+tag+'>'
+ }
+ return {kind,h}
+ }
+ let out=[]
+ while(i<a.length){
+ if(a[i]==='/'&&out.length&&out.at(-1).kind!=='op'&&a[i+1]){
+ i++;let top=out.pop().h
+ while(out.length&&out.at(-1).kind!=='op')top=out.pop().h+top
+ let derivative=a[i]==='d'&&/^[a-zA-Zθ]$/.test(a[i+1]||'')
+ let neg=a[i]==='−'||a[i]==='-',ray=a.slice(i,i+3).join('')==='xᵀx'
+ if(neg)i++
+ let bot=atom()
+ if(neg)bot.h=op('−')+bot.h
+ if(ray)bot.h+=atom().h
+ if((derivative||bot.kind==='fn')&&i<a.length)bot.h+=atom().h
+ out.push({kind:'val',h:'<mfrac>'+row(top)+row(bot.h)+'</mfrac>'})
+ }else out.push(atom())
+ }
+ return out.map(x=>x.h).join('')
+ }
+ function render(s){
+ return s.replaceAll('⁰·²','^{0.2}').replaceAll('λₘₐₓ','λ_{max}').split(/([a-zA-Z0-9α-ωΑ-Ω⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ˣⁿᵀᵃᵉᵘᵗᵇᵏᴴ₀₁₂₃₄₅₆₇₈₉₊₋₍₎ₓₙᵢⱼₐₖ₌ₛₜₘ′″‴∫∑∞√∈∉∪∩∅→⇒⇔±−+×÷·≤≥≠≈∼∝∥‖|⊥∂∇∏…!~*^_=/()[\]{}.,: \-<>]+)/gu).map(chunk=>{
+ let v=chunk.trim().replace(/^[A-D]\.\s+|^\d+\.\s+|^\.[ ]+/,'').replace(/^[: ]+/,'')
+ if(!v||/^[.,:! ]+$/.test(v)||/^[A-Za-z]{4,}$/.test(v)||!/[a-zA-Z0-9α-ωΑ-Ω∫∞√]/.test(v))return esc(chunk)
+ return esc(chunk.slice(0,chunk.indexOf(v)))+('<span class="formula-line">'+'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="course-math"><mstyle displaystyle="true">'+expr(v)+'</mstyle></math></span>')+esc(chunk.slice(chunk.indexOf(v)+v.length))
+ }).join("")
+ }
+ if(typeof root==='string')return render(root)
+ const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[]
+ while(walk.nextNode())if(!walk.currentNode.parentElement.closest('math,textarea,summary,small,.db,button:not(.ans),.ans>span,.formula-line'))nodes.push(walk.currentNode)
+ for(const node of nodes){
+ const source=node.data
+ if(!source.trim())continue
+ const html=render(source)
+ if(!html.includes('<math'))continue
+ const tpl=document.createElement('template')
+ tpl.innerHTML=html
+ node.replaceWith(tpl.content)
+ }
+}
+</script>
 <header><i>λ</i><b>线代刷题器</b><em></em><a href="/">CUC 首页</a><a href="/gaoshu/">高数 ↗</a></header><div id="launch"><a href="#exam">模拟考试 · 生成打印卷</a></div><nav id="tabs"><a href="#choice">选择题 · 300</a><a href="#written">主观题 · 20</a></nav><div id="written"><b>解答题自测</b><p>共 20 题：每章 4 题（2 道基础 + 1 道中档 + 1 道困难），按章节排列并标注难度星级。写完再展开解析，草稿保存在当前浏览器。</p><article data-ch="1" data-diff="1" data-draft="0"><small>第 1 题 · 第 1 章 · <span class="db d1">★☆☆　简单</span></small><h2>计算三阶行列式 D，三行分别为 (2,1,0)、(1,2,1)、(0,1,2)。再求以 D 的元素为基础，将每个元素乘以 3 后的行列式值。</h2><textarea aria-label="第 1 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>按第一行展开，D=2(4−1)−1×2=4。三行各提出 3，故新值为 3³×4=108。</p></details></article><article data-ch="1" data-diff="1" data-draft="1"><small>第 2 题 · 第 1 章 · <span class="db d1">★☆☆　简单</span></small><h2>三阶矩阵的三行是 (1,1,1)、(1,t,2)、(1,2,t)。求其行列式并讨论何时不可逆。</h2><textarea aria-label="第 2 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>后两行分别减第一行，沿第一列展开，得 (t−1)²−1=t(t−2)。所以 t=0 或 2 时不可逆。</p></details></article><article data-ch="1" data-diff="2" data-draft="w0"><small>第 3 题 · 第 1 章 · <span class="db d2">★★☆　中档</span></small><h2>计算四阶行列式 D 的值（结果写成因式分解形式），并求方程 D = 0 的全部实根，其中 D = [[1+a, 1, 1, 1], [1, 1+a, 1, 1], [1, 1, 1+a, 1], [1, 1, 1, 1+a]]（即主对角线元素均为 1+a、其余元素均为 1）。</h2><textarea rows="4" aria-label="第 3 题作答" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>方法一（行加和法，最简洁）：各列元素之和都是 (1+a) + 1 + 1 + 1 = a + 4。把第 2、3、4 行全部加到第 1 行上（行列式值不变），第 1 行变为 (a+4, a+4, a+4, a+4)。<br>提出公因子 (a+4)，第 1 行全变为 1；再用第 1 行分别乘 −1 去减第 2、3、4 行，后三行依次变为 (0, a, 0, 0)、(0, 0, a, 0)、(0, 0, 0, a)。<br>所得为上三角行列式，故 D = (a+4)·a³。<br>方程 D = 0 的实根为 a = 0（三重根）和 a = −4。</p></details></article><article data-ch="1" data-diff="3" data-draft="w1"><small>第 4 题 · 第 1 章 · <span class="db d3">★★★　困难</span></small><h2>设四阶行列式 D = [[2, 1, 0, 3], [1, −1, 2, 0], [0, 3, 1, −1], [4, 2, −1, 1]]，求第 4 行各元素的代数余子式之和 A₄₁ + A₄₂ + A₄₃ + A₄₄。</h2><textarea rows="4" aria-label="第 4 题作答" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>核心定理：行列式按行展开有 det D = Σ aᵢⱼAᵢⱼ，而代数余子式 Aᵢⱼ 只取决于划去第 i 行第 j 列后剩下的元素，与第 i 行本身的数值无关。因此求第 4 行代数余子式之和，等价于把 D 的第 4 行全部替换成 1 后计算新行列式 D′（其余三行保持不变）。<br>D′ = [[2, 1, 0, 3], [1, −1, 2, 0], [0, 3, 1, −1], [1, 1, 1, 1]]。<br>直接按第 4 行展开验证：四个代数余子式分别为 A₄₁ = (−1)^(4+1)·M₄₁ = 23，A₄₂ = (−1)^(4+2)·M₄₂ = -1，A₄₃ = (−1)^(4+3)·M₄₃ = -12，A₄₄ = (−1)^(4+4)·M₄₄ = -15，四者相加得 23 − 1 − 12 − 15 = -5。<br>也可算新行列式 D′ 核对：对 D′ 作初等行变换化阶梯形或直接展开，可得 det D′ = -5，与上面四个代数余子式之和完全一致。<br>易错提醒：① 第 4 行代数余子式的符号因子 (−1)^(4+j) 依次为 −、+、−、+，不是全正号；② 求代数余子式之和时不要把原第 4 行数字 (4,2,−1,1) 乘进去（否则算出的 87 是原行列式 D 的值，而不是所求之和）。</p></details></article><article data-ch="2" data-diff="1" data-draft="2"><small>第 5 题 · 第 2 章 · <span class="db d1">★☆☆　简单</span></small><h2>A=[[1,2],[2,5]]，B=[[1,0],[3,1]]，求解矩阵方程 AX=B。</h2><textarea aria-label="第 3 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>det A=5−4=1。A⁻¹=[[5,−2],[−2,1]]，左乘得 X=A⁻¹B=[[−1,−2],[1,1]]。代回可得 AX=B。</p></details></article><article data-ch="2" data-diff="1" data-draft="3"><small>第 6 题 · 第 2 章 · <span class="db d1">★☆☆　简单</span></small><h2>已知方阵 A 满足 A²=A。证明 I+2A 可逆，并求其逆矩阵。</h2><textarea aria-label="第 4 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>尝试用 I+kA 与其相乘，利用 A²=A，积为 I+(2+3k)A。取 k=−2/3 即得单位阵。因此逆为 I−(2/3)A。</p></details></article><article data-ch="2" data-diff="2" data-draft="w2"><small>第 7 题 · 第 2 章 · <span class="db d2">★★☆　中档</span></small><h2>求解矩阵方程 AX = B，其中 A = [[1, 0, 1], [2, 1, 0], [−3, 2, −5]]，B = [[2, 1], [1, 3], [0, −1]]。</h2><textarea rows="4" aria-label="第 7 题作答" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>① 先判断 A 可逆：det A = 2 ≠ 0，故 A⁻¹ 存在，方程有唯一解 X = A⁻¹B。<br>② 用初等行变换求 X（避免手算复杂伴随矩阵，推荐方法）：构造分块矩阵 (A | B)，对其作初等行变换，当左边 A 化为单位矩阵 E 时，右边即为 A⁻¹B。<br>对 (A | B) = [[1,0,1,2,1],[2,1,0,1,3],[−3,2,−5,0,−1]] 作行变换：r₂ − 2r₁、r₃ + 3r₁ 得 [[1,0,1,2,1],[0,1,−2,−3,1],[0,2,−2,6,2]]；继续消元并化为行最简形，最终右边得到 X。<br>③ 精确计算结果：X = A⁻¹B = [[−4, 1], [9, 1], [6, 0]]。<br>检验：将 X 代回直接做矩阵乘法 A·X，三个列分别等于 B 的三列 (2,1,0)ᵀ、(1,3,−1)ᵀ，等式成立。</p></details></article><article data-ch="2" data-diff="3" data-draft="w3"><small>第 8 题 · 第 2 章 · <span class="db d3">★★★　困难</span></small><h2>设列向量 α = (1, −1, 2)ᵀ，行向量 βᵀ = (1, 1, −1)，矩阵 A = αβᵀ。求 A² 以及通项 Aⁿ（n 为正整数）。</h2><textarea rows="4" aria-label="第 8 题作答" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>本题技巧在于识别“列乘行”的秩 1 矩阵结构，绝对不能硬算矩阵连乘。<br>① 交换结合次序求标量因子：βᵀα 是一个数（内积），βᵀα = 1×1 + 1×(−1) + (−1)×2 = −2。<br>② 计算 A²：A² = (αβᵀ)(αβᵀ) = α(βᵀα)βᵀ = (βᵀα)·αβᵀ = −2A。直接算出 A = [[1,1,−1],[−1,−1,1],[2,2,−2]]，可验证 A² = −2A = [[−2,−2,2],[2,2,−2],[−4,−4,4]]。<br>③ 递推通项：由 A² = (−2)A 归纳得 Aⁿ = (βᵀα)ⁿ⁻¹·A = (−2)ⁿ⁻¹·A。写成显式矩阵即：<br>当 n 为奇数时 (−2)ⁿ⁻¹ = 2ⁿ⁻¹；当 n 为偶数时 (−2)ⁿ⁻¹ = −2ⁿ⁻¹。可统一写为 Aⁿ = (−2)ⁿ⁻¹·[[1,1,−1],[−1,−1,1],[2,2,−2]]。<br>易错点：βᵀα = −2 是数而 αβᵀ 是 3 阶矩阵，两者维度不同；另外 (−2)ⁿ⁻¹ 的符号由指数 n−1 决定，不要误写为 (−2)ⁿ。</p></details></article><article data-ch="3" data-diff="1" data-draft="4"><small>第 9 题 · 第 3 章 · <span class="db d1">★☆☆　简单</span></small><h2>解方程组 x+y+z=2，2x+3y+4z=5，3x+4y+5z=7，写出通解。</h2><textarea aria-label="第 5 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>第三式为前两式之和。第二式减第一式的两倍得 y+2z=1，取 z=t 得 (x,y,z)=(1,1,0)+t(1,−2,1)，t 为任意实数。</p></details></article><article data-ch="3" data-diff="1" data-draft="5"><small>第 10 题 · 第 3 章 · <span class="db d1">★☆☆　简单</span></small><h2>讨论 x+y+z=1，x+2y+3z=2，2x+3y+az=b 在什么条件下有唯一解、无解或无穷多解。</h2><textarea aria-label="第 6 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>第三式减前两式得 (a−4)z=b−3。前两式对 x,y 的系数行列式为 1。因此 a≠4 时唯一；a=4 且 b≠3 时无解；a=4 且 b=3 时有无穷多解。</p></details></article><article data-ch="3" data-diff="2" data-draft="w4"><small>第 11 题 · 第 3 章 · <span class="db d2">★★☆　中档</span></small><h2>讨论参数 λ 取何值时，线性方程组 λx₁ + x₂ + x₃ = 1，x₁ + λx₂ + x₃ = λ，x₁ + x₂ + λx₃ = λ² ① 有唯一解；② 无解；③ 有无穷多解，并在有无穷多解时求出通解。</h2><textarea rows="4" aria-label="第 11 题作答" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>① 系数行列式：D = det A。对系数矩阵 [[λ,1,1],[1,λ,1],[1,1,λ]] 将第 2、3 行加到第 1 行，第 1 行变为 (λ+2, λ+2, λ+2)，提出公因子 λ+2 后各行减去新第 1 行的适当倍数化三角，得 D = (λ + 2)(λ − 1)²。<br>② 当 λ ≠ 1 且 λ ≠ −2 时：D ≠ 0，由克拉默法则方程组有唯一解。<br>③ 当 λ = −2 时：直接把三个方程相加：第一式为 −2x₁+x₂+x₃=1，第二式 x₁−2x₂+x₃=−2，第三式 x₁+x₂−2x₃=4，左边三式之和为 0，右边之和为 1+(−2)+4 = 3 ≠ 0，产生矛盾，故方程组无解（r(A)=2 而 r(A|b)=3）。<br>④ 当 λ = 1 时：三个方程都退化为同一个方程 x₁ + x₂ + x₃ = 1。系数矩阵与增广矩阵的秩均为 1 &lt; 3，故有无穷多解。取自由变量 x₂ = k₁、x₃ = k₂（k₁,k₂∈R 为任意常数），则 x₁ = 1 − k₁ − k₂。用向量形式写出通解为：<br>x = (1, 0, 0)ᵀ + k₁(−1, 1, 0)ᵀ + k₂(−1, 0, 1)ᵀ。</p></details></article><article data-ch="3" data-diff="3" data-draft="w5"><small>第 12 题 · 第 3 章 · <span class="db d3">★★★　困难</span></small><h2>已知三元非齐次线性方程组 Ax = b 的系数矩阵 A 的秩 r(A) = 1，且它的三个解向量 α₁、α₂、α₃ 满足 α₁ + α₂ = (2, 2, 0)ᵀ，α₂ + α₃ = (0, 4, 6)ᵀ，α₁ + α₃ = (2, 0, 4)ᵀ。求该方程组的通解。</h2><textarea rows="4" aria-label="第 12 题作答" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>① 先由已知三式解出三个解向量：把三式相加再除以 2，得 S = α₁ + α₂ + α₃ = (α₁+α₂ + α₂+α₃ + α₁+α₃)/2 = (2, 3, 5)ᵀ。<br>于是分别用 S 减去三式：<br>α₁ = S − (α₂+α₃) = (2, −1, −1)ᵀ；<br>α₂ = S − (α₁+α₃) = (0, 3, 1)ᵀ；<br>α₃ = S − (α₁+α₂) = (0, 1, 5)ᵀ。<br>② 求导出组的解（齐次方程组 Ax=0 的解）：非齐次方程组的两个解之差必为对应齐次方程组的解，故<br>ξ₁ = α₁ − α₂ = (2, −4, −2)ᵀ，ξ₂ = α₁ − α₃ = (2, −2, −6)ᵀ 都是 Ax = 0 的解。<br>③ 检验是否构成基础解系：r(A) = 1，未知数个数 n = 3，故 Ax = 0 的解空间维数为 n − r(A) = 3 − 1 = 2，基础解系恰含 2 个向量。观察 ξ₁ = (2, −4, −2)ᵀ 与 ξ₂ = (2, −2, −6)ᵀ 不成比例（拼成矩阵秩为 2），二者线性无关，故它们就是导出组的一个基础解系。<br>④ 写出通解：取 α₁ = (2, −1, −1)ᵀ 为特解，通解为<br>x = (2, −1, −1)ᵀ + k₁·(2, −4, −2)ᵀ + k₂·(2, −2, −6)ᵀ（k₁、k₂ 为任意常数）。<br>注意：特解也可选 α₂ 或 α₃（结果等价），只需把通解化到同一形式即可。</p></details></article><article data-ch="4" data-diff="1" data-draft="6"><small>第 13 题 · 第 4 章 · <span class="db d1">★☆☆　简单</span></small><h2>求向量组 a=(1,0,1)，b=(0,1,1)，c=(1,1,2)，d=(2,1,3) 的秩和一个极大无关组，并表示其余向量。</h2><textarea aria-label="第 7 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>a,b 的前两分量构成单位阵，故无关。c=a+b，d=2a+b，故秩为 2，一个极大无关组是 a,b。</p></details></article><article data-ch="4" data-diff="1" data-draft="7"><small>第 14 题 · 第 4 章 · <span class="db d1">★☆☆　简单</span></small><h2>已知 α、β、γ 线性无关，证明 α+β、β+γ、γ+α 线性无关。</h2><textarea aria-label="第 8 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>令三向量的线性组合为零，系数依次为 x,y,z。按 α、β、γ 合并得 x+z=x+y=y+z=0。实数域上解得 x=y=z=0，故无关。</p></details></article><article data-ch="4" data-diff="2" data-draft="w6"><small>第 15 题 · 第 4 章 · <span class="db d2">★★☆　中档</span></small><h2>给定向量组 α₁ = (1,1,0)ᵀ，α₂ = (0,1,1)ᵀ，α₃ = (1,2,1)ᵀ，α₄ = (2,1,−1)ᵀ。求该向量组的秩，找出它的一个极大线性无关组，并用该极大线性无关组表示其余向量；同时再指出另一个不同的极大线性无关组。</h2><textarea rows="4" aria-label="第 15 题作答" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>① 求秩：把 4 个向量按列拼成 3×4 矩阵 M = [α₁, α₂, α₃, α₄]，作初等行变换化阶梯形。前两列 (1,1,0)ᵀ 与 (0,1,1)ᵀ 显然不成比例、线性无关，故秩至少为 2；计算可知所有三阶子式均为 0（向量均在平面 x₁ − x₂ + x₃ = 0 内：1−1+0=0，0−1+1=0，1−2+1=0，2−1−1=0），故 r(M) = 2，极大线性无关组恰含 2 个向量。<br>② 取极大线性无关组 {α₁, α₂}：设 α₃ = k₁α₁ + k₂α₂，比较分量得 k₁ = 1，k₁ + k₂ = 2 ⇒ k₂ = 1，第三分量 0·1 + 1·1 = 1 吻合，故 α₃ = α₁ + α₂。<br>对 α₄ = c₁α₁ + c₂α₂：第一分量 c₁ = 2，第二分量 c₁ + c₂ = 1 ⇒ c₂ = −1，第三分量 c₂ = −1 吻合，故 α₄ = 2α₁ − α₂。<br>③ 另一个极大线性无关组：例如 {α₁, α₄}。检验 α₁ = (1,1,0)ᵀ 与 α₄ = (2,1,−1)ᵀ 不成比例、线性无关，且由 α₄ = 2α₁ − α₂ 反解得 α₂ = 2α₁ − α₄（进而 α₃ = 3α₁ − α₄），能表出全部原向量，因此 {α₁, α₄} 也是极大线性无关组（说明极大线性无关组一般不唯一，但所含向量个数恒等于秩 2）。</p></details></article><article data-ch="4" data-diff="3" data-draft="w7"><small>第 16 题 · 第 4 章 · <span class="db d3">★★★　困难</span></small><h2>设向量组 α₁、α₂、α₃ 线性无关，实数 k 为参数，令 β₁ = α₁ + kα₂，β₂ = α₂ + kα₃，β₃ = kα₁ + α₃。讨论当 k 为何实数时，向量组 β₁、β₂、β₃ 线性相关，并求此时它们之间的一个非零线性关系。</h2><textarea rows="4" aria-label="第 16 题作答" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>① 利用已知无关向量组线性表出的过渡矩阵判定：把 (β₁, β₂, β₃) 写成 (α₁, α₂, α₃)·C，其中系数矩阵（按 β 为列）为<br>C = [[1, 0, k], [k, 1, 0], [0, k, 1]]（第 1 列为 β₁ 在 α 组下的坐标 (1,k,0)ᵀ，第 2 列为 (0,1,k)ᵀ，第 3 列为 (k,0,1)ᵀ）。<br>因 α₁, α₂, α₃ 线性无关，向量组 β₁, β₂, β₃ 的秩等于矩阵 C 的秩，故 β 组线性相关的充要条件是 det C = 0。<br>② 计算行列式：按第一行展开（或直接验证）det C = 1·(1·1 − 0·k) + k·(k·k − 1·0) = 1 + k³。（注意转置或行列互换不影响行列式值。）<br>③ 求实根：1 + k³ = 0 ⇒ k³ = −1 ⇒ 唯一实数解 k = −1（在实数范围内 k² − k + 1 的判别式为 (−1)² − 4 = −3 &lt; 0，无实根）。<br>④ 求非零线性关系：当 k = −1 时，β₁ = α₁ − α₂，β₂ = α₂ − α₃，β₃ = −α₁ + α₃。三式直接相加得<br>β₁ + β₂ + β₃ = (α₁−α₂) + (α₂−α₃) + (−α₁+α₃) = 0。<br>其组合系数 (1, 1, 1) 不全为零（恰为齐次方程 Cᵀx=0 的非零解），故 β₁ + β₂ + β₃ = 0，向量组线性相关；且此时矩阵 C 的秩为 2，β 组的秩也为 2。</p></details></article><article data-ch="5" data-diff="1" data-draft="8"><small>第 17 题 · 第 5 章 · <span class="db d1">★☆☆　简单</span></small><h2>将实对称矩阵 A=[[3,1],[1,3]] 正交对角化，写出正交矩阵 P 和对角阵。</h2><textarea aria-label="第 9 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>特征方程 (3−λ)²−1=0，根为 4、2。依次取单位特征向量 (1,1)/√2、(1,−1)/√2 为 P 的两列，则 PᵀAP=diag(4,2)。</p></details></article><article data-ch="5" data-diff="1" data-draft="9"><small>第 18 题 · 第 5 章 · <span class="db d1">★☆☆　简单</span></small><h2>用配方法化二次型 f=2x²+4xy+5y²−4yz+2z² 为标准形，判断正定性。</h2><textarea aria-label="第 10 题作答" rows="3" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>配方得 2(x+y)²+3(y−2z/3)²+2z²/3。令 u=x+y，v=y−2z/3，w=z，变换行列式为 1。标准形为 2u²+3v²+(2/3)w²，系数全正，故正定。</p></details></article><article data-ch="5" data-diff="2" data-draft="w8"><small>第 19 题 · 第 5 章 · <span class="db d2">★★☆　中档</span></small><h2>设矩阵 A = [[1, 2, 2], [2, 1, 2], [2, 2, 1]]。求 A 的全部特征值与对应的线性无关特征向量，并判断 A 能否相似对角化；若能，求一个可逆矩阵 P 使得 P⁻¹AP 为对角矩阵。</h2><textarea rows="4" aria-label="第 19 题作答" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>① 求特征值：特征多项式 det(λE − A) = (λ − 5)(λ + 1)²（也可利用行和相等：每行元素之和均为 5，故 5 是一个特征值、对应向量 (1,1,1)ᵀ；再由 tr A = 3 知其余两个特征值之和为 −2，计算得二重特征值 −1）。故特征值为 λ₁ = 5（单重），λ₂ = λ₃ = −1（二重）。<br>② 求特征向量：<br>对 λ = 5，解 (5E − A)x = 0 得基础解系 ξ₁ = (1,1,1)ᵀ；<br>对 λ = −1，方程 (−E − A)x = 0 化为 x₁ + x₂ + x₃ = 0（秩为 1），基础解系可取 ξ₂ = (1,−1,0)ᵀ、ξ₃ = (1,0,−1)ᵀ，二者线性无关。<br>③ 判定对角化：二重特征值 λ = −1 恰有 2 个线性无关的特征向量（几何重数 = 代数重数 2），加上 λ = 5 的 1 个，共 3 个线性无关的特征向量，故 A 可以相似对角化。<br>④ 写出 P 与对角阵：按 ξ₁、ξ₂、ξ₃ 的顺序排列，取 P = [[1, 1, 1], [1, −1, 0], [1, 0, −1]]（det P = 3 ≠ 0），则<br>P⁻¹AP = diag(5, −1, −1)（对角元顺序必须与 P 中特征向量的排列顺序一一对应）。</p></details></article><article data-ch="5" data-diff="3" data-draft="w9"><small>第 20 题 · 第 5 章 · <span class="db d3">★★★　困难</span></small><h2>用正交变换 x = Qy 将二次型 f(x₁, x₂, x₃) = 2x₁x₂ + 2x₁x₃ + 2x₂x₃ 化为标准形（写出正交矩阵 Q 和标准形），并求该二次型的正惯性指数、负惯性指数及其规范形。</h2><textarea rows="4" aria-label="第 20 题作答" placeholder="写下解题步骤，或在纸上演算…"></textarea><details><summary>查看参考答案与步骤</summary><p>① 写出对称矩阵：交叉项系数平分后得 A = [[0,1,1],[1,0,1],[1,1,0]]。<br>② 求特征值：计算特征多项式 det(λE − A) = (λ − 2)(λ + 1)²（也可由 A 每行和均为 2 得单根 2，tr A = 0 配合对称性得其余两根为 −1、−1）。故特征值为 λ₁ = 2，λ₂ = λ₃ = −1。<br>③ 求两两正交的单位特征向量（正交变换要求 Q 为正交矩阵，重根对应的特征向量必须正交化）：<br>对 λ = 2，特征子空间为直线方向 (1,1,1)ᵀ，单位化得 e₁ = (1,1,1)ᵀ/√3。<br>对 λ = −1，特征子空间满足 x₁ + x₂ + x₃ = 0。直接选取平面内两个已互相正交的向量 u₂ = (1,−1,0)ᵀ、u₃ = (1,1,−2)ᵀ（检验 u₂·u₃ = 1·1 + (−1)·1 + 0 = 0，无需再施密特正交化），分别单位化得 e₂ = (1,−1,0)ᵀ/√2，e₃ = (1,1,−2)ᵀ/√6。<br>④ 拼成正交矩阵：令 Q = [e₁, e₂, e₃]，即 Q 的三列依次为 (1/√3, 1/√3, 1/√3)ᵀ、(1/√2, −1/√2, 0)ᵀ、(1/√6, 1/√6, −2/√6)ᵀ。可验证 QᵀQ = E。<br>在正交变换 x = Qy 下，标准形为 f = 2y₁² − y₂² − y₃²（平方项系数就是特征值，顺序与 Q 的列序一致）。<br>⑤ 惯性指数与规范形：正惯性指数 p = 1（只有 1 个正系数 2），负惯性指数 q = 2（两个负系数 −1）。将 2y₁² 化为 (√2 y₁)²，令 z₁ = √2 y₁、z₂ = y₂、z₃ = y₃，得规范形为 z₁² − z₂² − z₃²。</p></details></article></div>
 <section><small>LINEAR ALGEBRA　 /　期末专项</small><h1>行列式 → 二次型</h1><div id="stats"></div><progress id="bar"></progress><svg viewBox="0 0 400 180" fill="none" stroke="currentColor" aria-hidden="true"><rect x="125" y="5" width="170" height="170" transform="rotate(0 210 90)" stroke-width="2"/><rect x="129" y="9" width="162" height="162" transform="rotate(5 210 90)" stroke-width="2"/><rect x="133" y="13" width="154" height="154" transform="rotate(10 210 90)" stroke-width="2"/><rect x="137" y="17" width="146" height="146" transform="rotate(15 210 90)" stroke-width="2"/><rect x="141" y="21" width="138" height="138" transform="rotate(20 210 90)" stroke-width="2"/><rect x="145" y="25" width="130" height="130" transform="rotate(25 210 90)" stroke-width="2"/><rect x="149" y="29" width="122" height="122" transform="rotate(30 210 90)" stroke-width="2"/><rect x="153" y="33" width="114" height="114" transform="rotate(35 210 90)" stroke-width="2"/><rect x="157" y="37" width="106" height="106" transform="rotate(40 210 90)" stroke-width="2"/><rect x="161" y="41" width="98" height="98" transform="rotate(45 210 90)" stroke-width="2"/><rect x="165" y="45" width="90" height="90" transform="rotate(50 210 90)" stroke-width="2"/><rect x="169" y="49" width="82" height="82" transform="rotate(55 210 90)" stroke-width="2"/><rect x="173" y="53" width="74" height="74" transform="rotate(60 210 90)" stroke-width="2"/><rect x="177" y="57" width="66" height="66" transform="rotate(65 210 90)" stroke-width="2"/><rect x="181" y="61" width="58" height="58" transform="rotate(70 210 90)" stroke-width="2"/><rect x="185" y="65" width="50" height="50" transform="rotate(75 210 90)" stroke-width="2"/><rect x="189" y="69" width="42" height="42" transform="rotate(80 210 90)" stroke-width="2"/><rect x="193" y="73" width="34" height="34" transform="rotate(85 210 90)" stroke-width="2"/></svg></section>
 
@@ -84,11 +184,12 @@ c.innerHTML='<big>'+names[o.ch]+' · '+(j+1)+' / '+list.length+'<span class="db 
 
 c.querySelector('h2').textContent=o.q
 
+formatCourseMath(c.querySelector('h2'))
 function star(){ $('star').textContent=state.star[o.id]?'★ 已收藏':'☆ 收藏'}
 
 star();$('star').onclick=()=>{state.star[o.id]=!state.star[o.id];star();save()}
 
-o.opts.forEach((s,k)=>{let b=button('answers','',()=>grade(k),'ans');b.innerHTML='<span>'+'ABCD'[k]+'</span>';b.append(s)})
+o.opts.forEach((s,k)=>{let b=button('answers','',()=>grade(k),'ans');b.innerHTML='<span>'+'ABCD'[k]+'</span>';b.append(s);formatCourseMath(b)})
 
 button('foot','上一题',()=>go(j-1)).disabled=!j
 
@@ -104,7 +205,7 @@ answered=true;let o=list[at],right=o.ans===k;state.log[o.id]=right;save()
 
 Array.from($('answers').children).forEach((b,n)=>{b.disabled=true;if(n===o.ans)b.classList.add('ok');else if(n===k)b.classList.add('bad')})
 
-let t=$('note');t.hidden=false;t.className=right?'ok':'bad';t.textContent=(right?'正确！':'正确答案为 '+'ABCD'[o.ans]+'。 ')+o.why;
+let t=$('note');t.hidden=false;t.className=right?'ok':'bad';t.textContent=(right?'正确！':'正确答案为 '+'ABCD'[o.ans]+'。 ')+o.why;formatCourseMath(t);
 if(!right){
  state.annotations=state.annotations||{};
  const a=state.annotations[o.id]||{kind:'',note:''};
@@ -177,6 +278,7 @@ const title=document.title.split(' ·')[0],K=key+'-mock4',box=$('exam'),letters=
 const DL=['','简单','中档','困难'],DS=['','★☆☆','★★☆','★★★'],DF=o=>+o.diff||2
 const MIXES=[['3:5:2','简单 30% · 中档 50% · 困难 20%'],['4:4:2','简单 40% · 中档 40% · 困难 20%'],['2:4:4','简单 20% · 中档 40% · 困难 40%（偏难）'],['5:3:2','简单 50% · 中档 30% · 困难 20%（偏易）']]
 const written=Array.from(document.querySelectorAll('#written article'),(a,i)=>({q:a.querySelector('h2').textContent,why:a.querySelector('details p').innerHTML,ch:+a.dataset.ch||Math.floor(i/4)+1,diff:+a.dataset.diff||1}))
+document.querySelectorAll('#written article h2,#written details p').forEach(formatCourseMath)
 let e=null
 try{e=JSON.parse(localStorage.getItem(K))}catch{}
 function persist(){try{localStorage.setItem(K,JSON.stringify(e))}catch{if($('mem'))$('mem').textContent='本次作答无法保存，请勿刷新'}}
@@ -221,12 +323,13 @@ if(e?.stage!=='run')return
 let left=Math.ceil((e.end-Date.now())/1000)
 if(left<=0)return finish()
 if($('clock'))$('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' · 已答 '+(Object.keys(e.a).length+Object.values(e.draft).filter(x=>x.trim()).length)+'/'+(e.p.length+e.w.length)}
+function fitMath(area){area.style.cssText='position:absolute;left:-10000px;display:block;width:168mm;font:11pt serif';for(let el of area.querySelectorAll('.formula-line')){let w=el.closest('.choices')?290:605;if(w&&el.scrollWidth>w)el.style.fontSize=(.94*w/el.scrollWidth)+'em'}area.style.cssText=''}
 function printSheet(ans){
 let html='<h1>'+topLine()+(ans?' · 参考答案与解析':'')+'</h1><p>限时 '+e.t+' 分钟　满分 100 分　'+(ans?'':'姓名 __________　学号 __________')+'</p><p>难度分布：'+distOf(e.p.concat(e.w))+'（配比 '+mixOf(e.mix).replace(/:/g,' : ')+'）</p><h3>一、单项选择题（共 '+(e.w.length?70:100)+' 分）</h3>'
 e.p.forEach((o,i)=>{html+='<div><strong>'+(i+1)+'. '+DS[DF(o)]+' '+DL[DF(o)]+'　'+(ans?letters[o.order.indexOf(o.ans)]+'　'+o.q:o.q)+'</strong>'+(ans?'<p>'+o.why+'</p>':'<p class="choices">'+o.order.map((k,j)=>'<span>'+letters[j]+'. '+o.opts[k]+'</span>').join('')+'</p>')+'</div>'})
 if(e.w.length)html+='<h3>二、主观题（共 30 分）</h3>'
 e.w.forEach((o,i)=>html+='<div><strong>'+(i+1)+'. '+DS[DF(o)]+' '+DL[DF(o)]+'　'+o.q+'</strong>'+(ans?'<p>'+o.why+'</p>':'<p class="space"></p>')+'</div>')
-$('paper').innerHTML=html;document.body.classList.add('printing');window.print()}
+$('paper').innerHTML=html;document.querySelectorAll('#paper strong,#paper p:not(.choices),#paper .choices>span').forEach(formatCourseMath);document.body.classList.add('printing');fitMath($('paper'));window.print()}
 window.addEventListener('afterprint',()=>document.body.classList.remove('printing'))
 function render(){
 window.scrollTo(0,0)
@@ -248,6 +351,7 @@ if(done)a.insertAdjacentHTML('beforeend','<p class="why">'+(e.a[i]===o.ans?'正�
 e.w.forEach((o,i)=>{let a=document.createElement('article');$('items').append(a);a.innerHTML='<small>主观题 · 第 '+(i+1)+' 题 · '+badge(o)+'</small><h2>'+o.q+'</h2><textarea aria-label="主观题 '+(i+1)+'" placeholder="写下过程或在纸上作答"></textarea>'
 let t=a.querySelector('textarea');t.value=e.draft[i]||'';t.readOnly=done;t.oninput=()=>{if(Date.now()>=e.end)return finish();e.draft[i]=t.value;persist();tick()}
 if(done){a.insertAdjacentHTML('beforeend','<p class="why">'+o.why+'</p><label>自评得分率（0–100%） <input type="number" min="0" max="100" value="'+(e.marks[i]??'')+'"></label>');a.querySelector('input').oninput=ev=>{let t=ev.target;if(!t.value)delete e.marks[i];else e.marks[i]=+ (t.value=Math.min(100,Math.max(0,+t.value)));persist();score()}}})
+document.querySelectorAll('#items h2,#items .pick,#items .why').forEach(formatCourseMath)
 tick()}
 function route(){let active=location.hash==='#exam';document.body.classList.toggle('exam',active);if(active)render();else box.replaceChildren()}
 window.addEventListener('hashchange',route);setInterval(tick,1000);route();tick()
