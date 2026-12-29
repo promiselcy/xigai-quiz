@@ -21,7 +21,12 @@ jobs:
       - name: Stage site files
         run: |
           mkdir -p dist
-          find . -maxdepth 1 -type f \( -name "*.html" -o -name "*.pdf" \) -exec cp {} dist/ \;
+          cp index.html dist/
+          while IFS= read -r -d '' file; do
+            target="dist/$(basename "$file")"
+            if [[ -e "$target" ]]; then echo "Duplicate: $target"; exit 1; fi
+            cp "$file" "$target"
+          done < <(find courses -type f \( -name '*.html' -o -name '*.pdf' \) -print0)
           ls -la dist
 
       - name: Deploy to Cloudflare Pages
